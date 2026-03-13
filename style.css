@@ -1,7 +1,7 @@
 :root {
-    --primary: #FFD700;
-    --primary-glow: rgba(255, 215, 0, 0.3);
-    --secondary: #00E5FF;
+    --primary: #00B4D8;
+    --primary-glow: rgba(0, 180, 216, 0.3);
+    --secondary: #90E0EF;
     --bg-deep: #0B0D17;
     --bg-card: rgba(255, 255, 255, 0.05);
     --text-main: #F8FAFC;
