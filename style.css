@@ -1,12 +1,19 @@
 :root {
-    --primary: #00B4D8;
-    --primary-glow: rgba(0, 180, 216, 0.3);
-    --secondary: #90E0EF;
-    --bg-deep: #0B0D17;
-    --bg-card: rgba(255, 255, 255, 0.05);
-    --text-main: #F8FAFC;
-    --text-muted: #94A3B8;
-    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary: #0056b3;
+    /* Royal Blue */
+    --primary-glow: rgba(0, 86, 179, 0.15);
+    --secondary: #00A8E8;
+    --bg-white: #FFFFFF;
+    --bg-light: #FFFFFF;
+    /* Total White Background */
+    --bg-card: #FFFFFF;
+    --bg-footer: #000000;
+    --text-main: #000000;
+    /* Pure Black for maximum clarity */
+    --text-muted: #2D3748;
+    /* Deep Dark Slate for secondary text */
+    --glass-border: rgba(0, 86, 179, 0.1);
+    /* Slightly blue border */
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -24,7 +31,7 @@
 }
 
 body {
-    background-color: var(--bg-deep);
+    background-color: var(--bg-light);
     color: var(--text-main);
     font-family: 'Outfit', sans-serif;
     line-height: 1.6;
@@ -39,7 +46,8 @@ body {
 
 /* Glassmorphism Utilities */
 .glass-nav {
-    background: rgba(11, 13, 23, 0.8);
+    background: rgba(255, 255, 255, 0.85);
+    /* White glass */
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--glass-border);
     position: fixed;
@@ -50,18 +58,41 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 4rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.nav-links a {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
 }
 
 .glass-panel {
     background: var(--bg-card);
-    backdrop-filter: blur(8px);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
 }
 
 /* Typography & Links */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-weight: 700;
     letter-spacing: -0.02em;
 }
@@ -69,17 +100,33 @@ h1, h2, h3 {
 .gradient-text {
     background: linear-gradient(90deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-ul { list-style: none; }
-a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul {
+    list-style: none;
+}
 
-.nav-links { display: flex; gap: 2rem; align-items: center; }
-.nav-links a:hover { color: var(--primary); }
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
 
 /* Buttons */
-.btn-primary, .btn-glow {
+.btn-primary,
+.btn-glow {
     background: var(--primary);
     color: var(--bg-deep);
     padding: 0.8rem 1.5rem;
@@ -105,45 +152,55 @@ a { text-decoration: none; color: inherit; transition: var(--transition); }
 
 /* Hero Section */
 .hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 4rem;
+    margin-top: 80px;
+    padding: 2rem 0;
+    background: var(--bg-deep);
     position: relative;
+}
+
+.hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.hero-banner {
+    position: relative;
+    border-radius: 24px;
     overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+    border: 4px solid var(--bg-white);
+    background: var(--bg-card);
 }
 
-.hero::after {
-    content: '';
+.hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-banner:hover .hero-img {
+    transform: scale(1.02);
+}
+
+.hero-overlay {
     position: absolute;
-    top: -10%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-    z-index: -1;
-}
-
-.hero-content {
-    flex: 1;
-    max-width: 600px;
-}
-
-.hero h1 {
-    font-size: 4.5rem;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-}
-
-.hero p {
-    font-size: 1.25rem;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4rem 2rem 2rem;
+    background: linear-gradient(to top, rgba(11, 13, 23, 0.9), transparent);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
 }
 
 .hero-btns {
     display: flex;
     gap: 1.5rem;
+    position: relative;
+    z-index: 20;
 }
 
 /* Vacancy Cards */
@@ -187,20 +244,34 @@ a { text-decoration: none; color: inherit; transition: var(--transition); }
 }
 
 .card-header i {
-    color: var(--primary);
+    color: var(--text-main);
+    /* Black icons */
     width: 32px;
     height: 32px;
+}
+
+.card-header h3 {
+    color: var(--text-main);
+    /* Black title */
+    font-size: 1.4rem;
 }
 
 .card-body p {
     margin-bottom: 0.8rem;
     color: var(--text-muted);
+    /* Dark slate for body */
+}
+
+.card-body p strong {
+    color: var(--text-main);
+    /* Pitch black for labels */
 }
 
 .salary {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-main);
+    /* Dark black salary */
     margin-top: 1rem;
 }
 
@@ -232,7 +303,8 @@ a { text-decoration: none; color: inherit; transition: var(--transition); }
     height: 100%;
     background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
-    overflow-y: auto; /* Enable scrolling for the modal itself */
+    overflow-y: auto;
+    /* Enable scrolling for the modal itself */
     padding: 2rem 0;
 }
 
@@ -245,7 +317,7 @@ a { text-decoration: none; color: inherit; transition: var(--transition); }
     border-radius: 24px;
     position: relative;
     border: 1px solid var(--glass-border);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .close {
@@ -284,16 +356,29 @@ a { text-decoration: none; color: inherit; transition: var(--transition); }
 /* Footer */
 footer {
     padding: 4rem 2rem;
+    background: var(--bg-footer);
+    /* Total Black */
+    color: #FFFFFF;
 }
 
 .glass-footer {
-    background: var(--bg-card);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
     padding: 3rem;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+}
+
+.footer-logo img {
+    height: 120px;
+    width: auto;
+    border-radius: 12px;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
 }
 
 .contact-info p {
@@ -301,15 +386,15 @@ footer {
     align-items: center;
     gap: 1rem;
     margin-top: 1rem;
-    color: var(--text-muted);
+    color: #CBD5E0;
 }
 
 .footer-bottom {
     margin-top: 3rem;
     text-align: center;
     font-size: 0.9rem;
-    color: var(--text-muted);
-    border-top: 1px solid var(--glass-border);
+    color: #718096;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 1.5rem;
 }
 
@@ -320,8 +405,13 @@ footer {
     animation: fadeInUp 0.8s forwards;
 }
 
-.delay-1 { animation-delay: 0.2s; }
-.delay-2 { animation-delay: 0.4s; }
+.delay-1 {
+    animation-delay: 0.2s;
+}
+
+.delay-2 {
+    animation-delay: 0.4s;
+}
 
 @keyframes fadeInUp {
     to {
@@ -336,24 +426,46 @@ footer {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: radial-gradient(circle at top right, var(--primary-glow), transparent), var(--bg-deep);
+    background: #FFFFFF;
+    /* Total White Background */
+    position: relative;
 }
 
 .login-container {
     width: 100%;
     max-width: 450px;
-    padding: 3rem;
+    padding: 3.5rem;
     text-align: center;
+    background: #b2d1f9 !important;
+    /* Subtle Blue for the form box */
+    box-shadow: 0 15px 35px rgba(0, 86, 179, 0.1);
+    border-radius: 24px;
+    border: 1px solid rgba(0, 86, 179, 0.1);
 }
 
-.login-container h2 { margin-top: 1.5rem; }
-.login-container p { color: var(--text-muted); margin-bottom: 2.5rem; }
+.login-container h2 {
+    margin-top: 1.5rem;
+}
 
-.login-footer { margin-top: 2rem; }
-.login-footer a { color: var(--text-muted); font-size: 0.9rem; }
+.login-container p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+.login-footer {
+    margin-top: 2rem;
+}
+
+.login-footer a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
 
 /* Admin Main Layout */
-.admin-main { padding: 8rem 0; }
+.admin-main {
+    padding: 8rem 0;
+}
+
 .admin-header {
     display: flex;
     justify-content: space-between;
@@ -361,7 +473,10 @@ footer {
     margin-bottom: 3rem;
 }
 
-.admin-panel { padding: 0; overflow: hidden; }
+.admin-panel {
+    padding: 0;
+    overflow: hidden;
+}
 
 /* Admin Table */
 .admin-table {
@@ -369,7 +484,8 @@ footer {
     border-collapse: collapse;
 }
 
-.admin-table th, .admin-table td {
+.admin-table th,
+.admin-table td {
     padding: 1.5rem 2rem;
     text-align: left;
     border-bottom: 1px solid var(--glass-border);
@@ -381,11 +497,21 @@ footer {
     font-weight: 600;
 }
 
-.admin-table tr:last-child td { border-bottom: none; }
-.admin-table tr:hover { background: rgba(255, 255, 255, 0.02); }
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
 
-.actions { display: flex; gap: 0.5rem; }
-.btn-edit, .btn-delete {
+.admin-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-edit,
+.btn-delete {
     background: transparent;
     border: 1px solid var(--glass-border);
     color: var(--text-muted);
@@ -395,11 +521,19 @@ footer {
     transition: var(--transition);
 }
 
-.btn-edit:hover { border-color: var(--primary); color: var(--primary); }
-.btn-delete:hover { border-color: #FF5252; color: #FF5252; }
+.btn-edit:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-delete:hover {
+    border-color: #FF5252;
+    color: #FF5252;
+}
 
 /* Responsive Login */
 @media (max-width: 480px) {
-    .login-container { padding: 2rem; }
+    .login-container {
+        padding: 2rem;
+    }
 }
-
