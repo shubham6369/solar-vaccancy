@@ -24,7 +24,7 @@
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" required placeholder="••••••••">
+                <input type="password" id="password" required placeholder="•••••" maxlength="5">
             </div>
             <button type="submit" class="btn-glow">Login to Dashboard</button>
         </form>
@@ -41,12 +41,12 @@
             const user = document.getElementById('username').value.trim();
             const pass = document.getElementById('password').value.trim();
             
-            // Basic mock authentication
-            if (user === 'admin' && pass === 'admin123') {
+            // Updated to 5-digit password
+            if (user === 'admin' && pass === '12345') {
                 sessionStorage.setItem('isLoggedIn', 'true');
                 window.location.href = 'admin.html';
             } else {
-                alert('Invalid credentials. Hint: admin / admin123');
+                alert('Invalid credentials. Hint: admin / 12345');
             }
         });
     </script>
