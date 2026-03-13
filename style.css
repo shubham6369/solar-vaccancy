@@ -341,7 +341,7 @@ a {
 
 .form-group input {
     width: 100%;
-    background: rgba(255, 255, 255, 0.05);
+    background: #FFFFFF;
     border: 1px solid var(--glass-border);
     padding: 1rem;
     border-radius: 12px;
@@ -436,7 +436,7 @@ footer {
     max-width: 450px;
     padding: 3.5rem;
     text-align: center;
-    background: #b2d1f9 !important;
+    background: rgba(153, 201, 238, 0.533) !important;
     /* Subtle Blue for the form box */
     box-shadow: 0 15px 35px rgba(0, 86, 179, 0.1);
     border-radius: 24px;
