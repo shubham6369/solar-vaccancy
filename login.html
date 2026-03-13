@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Earth Light Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+    <div class="login-container glass-panel animate-up">
+        <div class="logo">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <span>Earth Light Admin</span>
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Please enter your credentials to access the dashboard.</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-glow">Login to Dashboard</button>
+        </form>
+        <div class="login-footer">
+            <a href="index.html">← Back to Website</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            // Basic mock authentication
+            if (user === 'admin' && pass === 'earthlight2026') {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                alert('Invalid credentials. Hint: admin / earthlight2026');
+            }
+        });
+    </script>
+</body>
+</html>

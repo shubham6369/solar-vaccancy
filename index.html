@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Light | Solar Installation Experts</title>
+    <meta name="description" content="Earth Light - Providing professional solar installation services. Apply for vacancies or get a quote for high-quality solar panels in Ballia.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <nav class="glass-nav">
+            <div class="logo">
+                <i data-lucide="sun" class="sun-icon"></i>
+                <span>Earth Light</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#vacancies">Vacancies</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="login.html" class="nav-admin">Admin</a></li>
+                <li><a href="#contact" class="btn-primary">Connect</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1 class="animate-up">Energy for the <span class="gradient-text">Future</span></h1>
+                <p class="animate-up delay-1">Earth Light is committed to empowering the world with clean energy. Join our professional installation team today.</p>
+                <div class="hero-btns animate-up delay-2">
+                    <a href="#vacancies" class="btn-glow">View Openings</a>
+                    <a href="#about" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="solar-panel-graphic"></div>
+            </div>
+        </section>
+
+        <section id="vacancies" class="vacancies">
+            <div class="container">
+                <h2 class="section-title">Current Openings</h2>
+                <div id="vacancyGrid" class="vacancy-grid">
+                    <!-- Population handled by app.js -->
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container glass-panel">
+                <div class="about-content">
+                    <h2>About Earth Light</h2>
+                    <p class="hindi-note">हमारे यहाँ सभी प्रकार के सोलर पैनल उचित मूल्य पर लगाया जाता है।</p>
+                    <p>Owned and operated by **Angad Prajapati**, we are committed to making renewable energy accessible to everyone. Our mission is to build a skilled workforce that can drive the solar revolution across Ballia and beyond.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content glass-footer">
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p><i data-lucide="user"></i> <strong>Prop:</strong> Angad Prajapati</p>
+                <p><i data-lucide="file-text"></i> <strong>GSTIN:</strong> 09CZSPP9514R1ZZ</p>
+                <p><i data-lucide="map-pin"></i> Mishrauli, Garwar, Ballia, Uttar Pradesh - 277121</p>
+                <p><i data-lucide="mail"></i> earthlight@solartech.in</p>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Earth Light. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Modal -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content glass-modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Apply for Position</h2>
+            <form id="applyForm">
+                <input type="hidden" id="positionInput" name="position">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="+91 0000000000">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+                <button type="submit" class="btn-glow">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
