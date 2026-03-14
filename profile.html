@@ -64,24 +64,24 @@
             <div class="info-section">
                 <div class="section-header">
                     <h4>Personal Information</h4>
-                    <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Edit Profile</button>
+                    <button class="btn-secondary" onclick="toggleEditModal(true)" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Edit Profile</button>
                 </div>
                 <div class="info-grid">
                     <div class="info-item">
                         <label>Full Name</label>
-                        <span id="detailName">User Name</span>
+                        <span id="detailNameDisplay">User Name</span>
                     </div>
                     <div class="info-item">
                         <label>Email Address</label>
-                        <span id="detailEmail">user@example.com</span>
+                        <span id="detailEmailDisplay">user@example.com</span>
                     </div>
                     <div class="info-item">
                         <label>Phone Number</label>
-                        <span>+91 98765 43210</span>
+                        <span id="detailPhoneDisplay">+91 98765 43210</span>
                     </div>
                     <div class="info-item">
                         <label>Location</label>
-                        <span>Ballia, Uttar Pradesh</span>
+                        <span id="detailLocationDisplay">Ballia, Uttar Pradesh</span>
                     </div>
                     <div class="info-item">
                         <label>Member Since</label>
@@ -123,18 +123,56 @@
                 <div class="section-header">
                     <h4>Professional Summary</h4>
                 </div>
-                <p style="color: var(--text-muted); line-height: 1.8;">
+                <p id="detailSummaryDisplay" style="color: var(--text-muted); line-height: 1.8;">
                     Dedicated professional with a strong interest in renewable energy. Experienced in technical installations and site management. Looking to contribute to Earth Light's mission of solar expansion in Uttar Pradesh. Expertise in solar panel alignment, battery maintenance, and client communication.
                 </p>
             </div>
         </section>
     </main>
 
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <span class="close" onclick="toggleEditModal(false)">&times;</span>
+            <h3>Edit Personal Profile</h3>
+            <p style="margin-bottom: 2rem;">Update your information to keep your profile current.</p>
+            
+            <form id="editProfileForm" class="grid-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="tel" id="editPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editLocation">Location</label>
+                    <input type="text" id="editLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="editSummary">Professional Summary</label>
+                    <textarea id="editSummary" rows="4" style="width: 100%; border-radius: 12px; border: 1px solid var(--glass-border); padding: 1rem; font-family: inherit;"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn-glow" style="flex: 1;">Save Changes</button>
+                    <button type="button" class="btn-secondary" onclick="toggleEditModal(false)" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         lucide.createIcons();
 
-        // Check Authentication
+        // Check Authentication and Load Data
         document.addEventListener('DOMContentLoaded', () => {
+            loadProfileData();
+        });
+
+        function loadProfileData() {
             const email = localStorage.getItem('userEmail');
             const isLoggedIn = localStorage.getItem('isUserLoggedIn');
 
@@ -143,24 +181,81 @@
                 return;
             }
 
-            // Update UI with stored data
-            const cleanName = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1);
-            
+            // Get user specific data or defaults
+            const userData = JSON.parse(localStorage.getItem(`profile_${email}`)) || {
+                name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                phone: '+91 98765 43210',
+                location: 'Ballia, Uttar Pradesh',
+                summary: "Dedicated professional with a strong interest in renewable energy. Experienced in technical installations and site management. Looking to contribute to Earth Light's mission of solar expansion in Uttar Pradesh."
+            };
+
+            // Update UI
             document.getElementById('navUserEmail').textContent = email;
             document.getElementById('profileEmail').textContent = email;
-            document.getElementById('detailEmail').textContent = email;
-            document.getElementById('profileName').textContent = cleanName;
-            document.getElementById('detailName').textContent = cleanName;
+            document.getElementById('detailEmailDisplay').textContent = email;
+            
+            document.getElementById('profileName').textContent = userData.name;
+            document.getElementById('detailNameDisplay').textContent = userData.name;
+            document.getElementById('detailPhoneDisplay').textContent = userData.phone;
+            document.getElementById('detailLocationDisplay').textContent = userData.location;
+            document.getElementById('detailSummaryDisplay').textContent = userData.summary;
             
             // Randomize avatar based on name
-            const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${cleanName}`;
+            const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${userData.name}`;
             document.getElementById('profileImg').src = avatarUrl;
+        }
+
+        function toggleEditModal(show) {
+            const modal = document.getElementById('editProfileModal');
+            modal.style.display = show ? 'block' : 'none';
+            document.body.style.overflow = show ? 'hidden' : 'auto';
+
+            if (show) {
+                // Populate form
+                const email = localStorage.getItem('userEmail');
+                const userData = JSON.parse(localStorage.getItem(`profile_${email}`)) || {
+                    name: document.getElementById('detailNameDisplay').textContent,
+                    phone: document.getElementById('detailPhoneDisplay').textContent,
+                    location: document.getElementById('detailLocationDisplay').textContent,
+                    summary: document.getElementById('detailSummaryDisplay').textContent
+                };
+
+                document.getElementById('editName').value = userData.name;
+                document.getElementById('editPhone').value = userData.phone;
+                document.getElementById('editLocation').value = userData.location;
+                document.getElementById('editSummary').value = userData.summary;
+            }
+        }
+
+        document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = localStorage.getItem('userEmail');
+            
+            const newUserData = {
+                name: document.getElementById('editName').value,
+                phone: document.getElementById('editPhone').value,
+                location: document.getElementById('editLocation').value,
+                summary: document.getElementById('editSummary').value
+            };
+
+            localStorage.setItem(`profile_${email}`, JSON.stringify(newUserData));
+            loadProfileData();
+            toggleEditModal(false);
+            
+            // Re-render icons and indicators
+            lucide.createIcons();
         });
 
         function logout() {
             localStorage.removeItem('userEmail');
             localStorage.removeItem('isUserLoggedIn');
             window.location.href = 'index.html';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('editProfileModal');
+            if (event.target == modal) toggleEditModal(false);
         }
     </script>
 </body>
