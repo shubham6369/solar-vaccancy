@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Earth Light</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="profile-page">
+    <header>
+        <nav class="glass-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
+                <span>Earth Light</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#vacancies">Vacancies</a></li>
+                <li class="profile-indicator">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Angad" alt="User" style="width: 32px; border-radius: 50%;">
+                    <span id="navUserEmail">User</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="profile-container animate-up">
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="user-card">
+                <div class="profile-avatar-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Angad" alt="Avatar" class="profile-avatar" id="profileImg">
+                    <div class="avatar-edit-btn">
+                        <i data-lucide="camera" style="width: 16px;"></i>
+                    </div>
+                </div>
+                <h3 id="profileName">User Name</h3>
+                <p id="profileEmail">user@example.com</p>
+                <div class="profile-nav-menu">
+                    <div class="profile-nav-item active">
+                        <i data-lucide="user"></i> Personal Info
+                    </div>
+                    <div class="profile-nav-item">
+                        <i data-lucide="briefcase"></i> My Applications
+                    </div>
+                    <div class="profile-nav-item">
+                        <i data-lucide="settings"></i> Account Settings
+                    </div>
+                    <div class="profile-nav-item">
+                        <i data-lucide="bell"></i> Notifications
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i data-lucide="log-out"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="profile-main-content">
+            <!-- Personal Information Section -->
+            <div class="info-section">
+                <div class="section-header">
+                    <h4>Personal Information</h4>
+                    <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Edit Profile</button>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <span id="detailName">User Name</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <span id="detailEmail">user@example.com</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Location</label>
+                        <span>Ballia, Uttar Pradesh</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Member Since</label>
+                        <span>March 2026</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Account Type</label>
+                        <span>Candidate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application History Section -->
+            <div class="info-section">
+                <div class="section-header">
+                    <h4>My Applications</h4>
+                    <a href="index.html#vacancies" class="google-link" style="margin-top: 0;">Explore More</a>
+                </div>
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="job-info">
+                            <h5>Solar Installer (Technician)</h5>
+                            <p>Applied on: March 12, 2026</p>
+                        </div>
+                        <span class="status-badge status-pending">Pending Review</span>
+                    </div>
+                    <div class="history-item">
+                        <div class="job-info">
+                            <h5>Site Supervisor</h5>
+                            <p>Applied on: Feb 28, 2026</p>
+                        </div>
+                        <span class="status-badge status-accepted">Shortlisted</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Summary -->
+            <div class="info-section">
+                <div class="section-header">
+                    <h4>Professional Summary</h4>
+                </div>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    Dedicated professional with a strong interest in renewable energy. Experienced in technical installations and site management. Looking to contribute to Earth Light's mission of solar expansion in Uttar Pradesh. Expertise in solar panel alignment, battery maintenance, and client communication.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Check Authentication
+        document.addEventListener('DOMContentLoaded', () => {
+            const email = localStorage.getItem('userEmail');
+            const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+
+            if (!isLoggedIn || !email) {
+                window.location.href = 'google-login.html';
+                return;
+            }
+
+            // Update UI with stored data
+            const cleanName = email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1);
+            
+            document.getElementById('navUserEmail').textContent = email;
+            document.getElementById('profileEmail').textContent = email;
+            document.getElementById('detailEmail').textContent = email;
+            document.getElementById('profileName').textContent = cleanName;
+            document.getElementById('detailName').textContent = cleanName;
+            
+            // Randomize avatar based on name
+            const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${cleanName}`;
+            document.getElementById('profileImg').src = avatarUrl;
+        });
+
+        function logout() {
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('isUserLoggedIn');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

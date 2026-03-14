@@ -221,4 +221,14 @@ document.addEventListener('DOMContentLoaded', () => {
     renderLandingVacancies();
     renderAdminTable();
     renderAdminApplications();
+
+    // Handle User Auth Navigation
+    const navUserLink = document.querySelector('.nav-user');
+    if (navUserLink) {
+        const isLoggedIn = localStorage.getItem('isUserLoggedIn');
+        if (isLoggedIn === 'true') {
+            navUserLink.textContent = 'My Profile';
+            navUserLink.href = 'profile.html';
+        }
+    }
 });
