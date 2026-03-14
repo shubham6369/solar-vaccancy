@@ -352,6 +352,24 @@ a {
     border-color: var(--primary);
 }
 
+.grid-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Footer */
 footer {
     padding: 4rem 2rem;

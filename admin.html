@@ -35,7 +35,7 @@
                 <button class="btn-glow" onclick="showAddModal()">+ Add New Vacancy</button>
             </div>
 
-            <div class="glass-panel admin-panel">
+            <div class="glass-panel admin-panel" style="margin-bottom: 4rem;">
                 <table class="admin-table">
                     <thead>
                         <tr>
@@ -47,6 +47,28 @@
                     </thead>
                     <tbody id="adminVacancyBody">
                         <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-header">
+                <h1>Applications Received</h1>
+            </div>
+
+            <div class="glass-panel admin-panel">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Position</th>
+                            <th>Mobile</th>
+                            <th>Education</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminApplicationBody">
+                        <!-- Populated by JS -->
                     </tbody>
                 </table>
             </div>

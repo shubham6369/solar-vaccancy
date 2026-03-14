@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Position | Earth Light</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="apply-page">
+    <header>
+        <nav class="glass-nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
+                <span>Earth Light</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 10rem 0 5rem;">
+        <div class="glass-panel" style="max-width: 800px; margin: 0 auto; background: white;">
+            <h1 id="applyTitle" style="margin-bottom: 2rem; color: var(--primary);">Application Form</h1>
+            <form id="vacancyApplyForm" class="grid-form">
+                <input type="hidden" id="applyPosition">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="applName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="applDob" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Complete Address</label>
+                    <textarea id="applAddress" required placeholder="Enter full correspondence address" style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); min-height: 100px;"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Education Qualification</label>
+                        <input type="text" id="applEdu" required placeholder="Highest Qualification (e.g. ITI, Diploma)">
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Number</label>
+                        <input type="text" id="applAadhar" required placeholder="12 digit aadhar number" pattern="\d{12}">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="applMobile" required placeholder="10 digit mobile number" pattern="\d{10}">
+                    </div>
+                    <div class="form-group">
+                        <label>Email ID</label>
+                        <input type="email" id="applEmail" required placeholder="example@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Passport Size Photo</label>
+                        <input type="file" id="applPhoto" required accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Card Image (Front & Back)</label>
+                        <input type="file" id="applAadharImg" required accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Upload Document (ID/Qualification)</label>
+                        <input type="file" id="applDoc" required accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Resume</label>
+                        <input type="file" id="applResume" required accept=".pdf,.doc,.docx">
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn-glow" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Get position from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const position = urlParams.get('position');
+        if (position) {
+            document.getElementById('applyTitle').textContent = `Apply for ${position}`;
+            document.getElementById('applyPosition').value = position;
+        }
+
+        document.getElementById('vacancyApplyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const applicationData = {
+                id: Date.now().toString(),
+                position: document.getElementById('applyPosition').value,
+                name: document.getElementById('applName').value,
+                dob: document.getElementById('applDob').value,
+                address: document.getElementById('applAddress').value,
+                education: document.getElementById('applEdu').value,
+                aadhar: document.getElementById('applAadhar').value,
+                mobile: document.getElementById('applMobile').value,
+                email: document.getElementById('applEmail').value,
+                photo: document.getElementById('applPhoto').files[0]?.name || 'Not uploaded',
+                aadharImg: document.getElementById('applAadharImg').files[0]?.name || 'Not uploaded',
+                status: 'Pending',
+                submittedAt: new Date().toLocaleString()
+            };
+
+            // In a real app we'd handle the file upload separately. 
+            // For now, we'll store the record in localstorage for the admin to see.
+            let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
+            applications.push(applicationData);
+            localStorage.setItem('solar_applications', JSON.stringify(applications));
+
+            alert('Application submitted successfully! We will contact you soon.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

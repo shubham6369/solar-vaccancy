@@ -95,16 +95,9 @@ function renderLandingVacancies() {
     if (window.lucide) lucide.createIcons();
 }
 
-// Modal Logic
+// Modal Logic (Now redirect logic)
 function openModal(position) {
-    const modal = document.getElementById('applyModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const positionInput = document.getElementById('positionInput');
-    
-    if (modalTitle) modalTitle.textContent = `Apply for ${position}`;
-    if (positionInput) positionInput.value = position;
-    if (modal) modal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
+    window.location.href = `apply.html?position=${encodeURIComponent(position)}`;
 }
 
 function closeModal() {
@@ -160,8 +153,72 @@ function renderAdminTable() {
     if (window.lucide) lucide.createIcons();
 }
 
+// Admin Applications Rendering
+function renderAdminApplications() {
+    const tbody = document.getElementById('adminApplicationBody');
+    if (!tbody) return;
+
+    const applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
+    
+    if (applications.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No applications received yet.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = applications.map(app => `
+        <tr>
+            <td>
+                <div style="font-weight:700;">${app.name}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">DOB: ${app.dob}</div>
+            </td>
+            <td>${app.position}</td>
+            <td>${app.mobile}</td>
+            <td>${app.education}</td>
+            <td><span class="status-badge">${app.status}</span></td>
+            <td class="actions">
+                <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
+                <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
+            </td>
+        </tr>
+    `).join('');
+
+    if (window.lucide) lucide.createIcons();
+}
+
+function deleteApplication(id) {
+    if (confirm('Are you sure you want to delete this application?')) {
+        let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
+        applications = applications.filter(app => app.id !== id);
+        localStorage.setItem('solar_applications', JSON.stringify(applications));
+        renderAdminApplications();
+    }
+}
+
+function viewApplication(id) {
+    const applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
+    const app = applications.find(a => a.id === id);
+    if (app) {
+        alert(`
+            FULL APPLICATION DETAILS:
+            --------------------------------
+            Name: ${app.name}
+            DOB: ${app.dob}
+            Position: ${app.position}
+            Education: ${app.education}
+            Aadhar: ${app.aadhar}
+            Mobile: ${app.mobile}
+            Email: ${app.email}
+            Photo: ${app.photo || 'N/A'}
+            Aadhar Image: ${app.aadharImg || 'N/A'}
+            Address: ${app.address}
+            Submitted: ${app.submittedAt}
+        `);
+    }
+}
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
     renderLandingVacancies();
     renderAdminTable();
+    renderAdminApplications();
 });
