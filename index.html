@@ -10,163 +10,110 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <div class="top-tricolor-bar">
-        <div class="stripe saffron"></div>
-        <div class="stripe white"></div>
-        <div class="stripe green"></div>
-    </div>
-
-    <header class="main-header">
-        <div class="logo-bar">
-            <div class="container logo-flex">
-                <div class="gov-logo">
-                    <img src="images/logo.png" alt="Earth Light Logo" class="main-logo">
-                    <div class="logo-text">
-                        <span class="brand-name">Earth Light Solar</span>
-                        <span class="tagline">An Initiative for Muft Bijli</span>
-                    </div>
+    <header class="utl-header">
+        <div class="header-top">
+            <div class="container top-flex">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
+                    <span class="brand-title">EARTH LIGHT SOLAR</span>
                 </div>
-                <div class="scheme-branding">
-                    <div class="scheme-text">
-                        <h3>PM Surya Ghar</h3>
-                        <p>Muft Bijli Yojana</p>
+                <div class="call-action">
+                    <i data-lucide="phone-call"></i>
+                    <div>
+                        <span>Sales Helpline:</span>
+                        <strong>+91 9250 885 885</strong>
                     </div>
                 </div>
             </div>
         </div>
         
-        <nav class="sticky-nav">
+        <nav class="utl-nav">
             <div class="container nav-flex">
                 <ul class="nav-links">
                     <li><a href="#hero">Home</a></li>
-                    <li><a href="#quick-apply">Quick Apply</a></li>
-                    <li><a href="#how-it-works">How to Apply</a></li>
-                    <li><a href="#vacancies">Vacancies</a></li>
+                    <li><a href="#product-range">Products</a></li>
+                    <li><a href="#packages">Deals</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="apply.html">Installation</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="apply.html?dealership=1">Dealership</a></li>
                 </ul>
-                <div class="nav-auth">
-                    <a href="google-login.html" class="nav-user btn-auth"><i data-lucide="user"></i> <span>Login</span></a>
-                </div>
             </div>
         </nav>
     </header>
 
     <main>
-        <section id="hero" class="hero-portal">
-            <div class="hero-bg-overlay"></div>
-            <div class="container hero-content-flex">
-                <div class="hero-portal-text animate-up">
-                    <span class="badge">Government Scheme Support</span>
-                    <h1>Apply for Rooftop Solar Subsidy</h1>
-                    <p>Harness the power of the sun and reduce your electricity bill to zero. We help you navigate the PM Surya Ghar Yojana from registration to installation.</p>
-                    <div class="hero-actions">
-                        <a href="apply.html?position=Rooftop%20Solar" class="btn-saffron">Apply Now <i data-lucide="arrow-right"></i></a>
-                        <a href="#how-it-works" class="btn-outline-white">Track Application</a>
+        <section id="hero" class="utl-hero">
+            <div class="container hero-split">
+                <div class="hero-sales-text animate-up">
+                    <span class="sale-badge">Inclusive of all Taxes</span>
+                    <h1 style="font-size: 3rem; line-height: 1.2;">Install UTL Solar Power Plant and <br><span>Lacs will be save</span></h1>
+                    <p>India's Most Trusted Solar Brand. Transform your rooftop into a powerhouse with our cutting-edge solar solutions.</p>
+                    <div class="hero-stats">
+                        <div class="stat"><i data-lucide="shield-check"></i> 100+ Happy Clients</div>
+                        <div class="stat"><i data-lucide="zap"></i> 1MW+ Capacity Installed</div>
                     </div>
+                </div>
+                <div class="hero-enquiry-box animate-up">
+                    <div class="form-header">Quick Enquiry form</div>
+                    <form id="heroEnquiry">
+                        <input type="text" placeholder="Your Full Name" required>
+                        <input type="tel" placeholder="Mobile Number" required>
+                        <select required>
+                            <option value="">Solar Plant Type</option>
+                            <option>Home Solar Plant (On-Grid)</option>
+                            <option>Office Solar Plant (Hybrid)</option>
+                            <option>Solar Water Pump</option>
+                        </select>
+                        <button type="submit" class="btn-submit-red">GET FREE SITE SURVEY</button>
+                    </form>
+                    <p class="form-footer">Trusted by Thousands across UP & Bihar</p>
                 </div>
             </div>
         </section>
 
-        <!-- Quick Links Grid -->
-        <section id="quick-links" class="quick-links">
-            <div class="container">
-                <div class="quick-grid">
-                    <a href="apply.html?position=Rooftop%20Solar" class="quick-card saffron-card animate-up">
-                        <div class="icon-circle"><i data-lucide="clipboard-list"></i></div>
-                        <h4>Apply for Rooftop Solar</h4>
-                        <p>Direct portal for home solar installation</p>
-                    </a>
-                    <a href="javascript:void(0)" onclick="showCalcModal()" class="quick-card green-card animate-up" style="animation-delay: 0.1s;">
-                        <div class="icon-circle"><i data-lucide="calculator"></i></div>
-                        <h4>Subsidy Calculator</h4>
-                        <p>Check how much discount you get</p>
-                    </a>
-                    <a href="profile.html" class="quick-card navy-card animate-up" style="animation-delay: 0.2s;">
-                        <div class="icon-circle"><i data-lucide="search"></i></div>
-                        <h4>Track Status</h4>
-                        <p>Check your application progress</p>
-                    </a>
-                    <a href="login.html" class="quick-card dark-card animate-up" style="animation-delay: 0.3s;">
-                        <div class="icon-circle"><i data-lucide="shield-check"></i></div>
-                        <h4>Admin Portal</h4>
-                        <p>For verified partners and vendors</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" class="how-it-works">
-            <div class="container">
-                <h2 class="section-title">How to Apply</h2>
-                <div class="process-steps">
-                    <div class="step">
-                        <div class="step-num">01</div>
-                        <h5>Registration</h5>
-                        <p>Sign in with your email and mobile.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">02</div>
-                        <h5>Application</h5>
-                        <p>Fill the form with your electricity bill details.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">03</div>
-                        <h5>Feasibility</h5>
-                        <p>Our team visits your site for survey.</p>
-                    </div>
-                    <div class="step">
-                        <div class="step-num">04</div>
-                        <h5>Installation</h5>
-                        <p>Professional setup by Earth Light Experts.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="vacancies" class="vacancies">
-            <div class="container">
-                <h2 class="section-title">Current Openings</h2>
-                <div id="vacancyGrid" class="vacancy-grid">
-                    <!-- Population handled by app.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Solar Packages Section (Inspired by UTL) -->
-        <section id="packages" class="solar-packages">
+        <!-- UTL Range of Solar Plants -->
+        <section id="packages" class="utl-products">
             <div class="container">
                 <div class="section-center animate-up">
                     <span class="badge green">Recommended for You</span>
-                    <h2 class="section-title">Standard Solar Packages</h2>
+                    <h2 class="section-title" style="text-transform: none;">PM Suryoday Yojana के अंतर्गत Subsidy</h2>
                     <p>Choose the best fit for your home needs and get maximum subsidy benefits.</p>
                 </div>
                 <div class="package-grid">
                     <div class="package-card">
+                        <img src="images/1kw.png" alt="1kW Solar Package" style="width: 100%; height: 250px; object-fit: contain; padding: 1rem; background: #fff; border-radius: 8px; margin-bottom: 1rem;">
                         <div class="p-header">1 kW System</div>
                         <div class="p-price">₹30,000* Subsidy</div>
                         <ul class="p-features">
                             <li><i data-lucide="check-circle"></i> 3 Solar Panels (330W)</li>
                             <li><i data-lucide="check-circle"></i> 1.5 kVA Solar Inverter</li>
+                            <li><i data-lucide="check-circle"></i> Save up to ₹3,500/Month</li>
                             <li><i data-lucide="check-circle"></i> 5+ Years Warranty</li>
                         </ul>
                         <a href="apply.html?position=1kW%20Solar" class="btn-saffron small">Book Survey</a>
                     </div>
                     <div class="package-card featured">
                         <div class="corner-badge">Most Popular</div>
+                        <img src="images/3kw.png" alt="3kW Solar Package" style="width: 100%; height: 250px; object-fit: contain; padding: 1rem; background: #fff; border-radius: 8px; margin-bottom: 1rem;">
                         <div class="p-header">3 kW System</div>
                         <div class="p-price">₹78,000* Subsidy</div>
                         <ul class="p-features">
-                            <li><i data-lucide="check-circle"></i> 9 High-Efficiency Panels</li>
+                            <li><i data-lucide="check-circle"></i> 8 High-Efficiency Panels</li>
                             <li><i data-lucide="check-circle"></i> 3.5 kVA Smart Inverter</li>
+                            <li><i data-lucide="check-circle"></i> Save up to ₹8,000/Month</li>
                             <li><i data-lucide="check-circle"></i> 25 Years Panel Life</li>
                         </ul>
                         <a href="apply.html?position=3kW%20Solar" class="btn-saffron small">Book Survey</a>
                     </div>
                     <div class="package-card">
+                        <img src="images/5kw.png" alt="5kW Solar Package" style="width: 100%; height: 250px; object-fit: contain; padding: 1rem; background: #fff; border-radius: 8px; margin-bottom: 1rem;">
                         <div class="p-header">5 kW System</div>
                         <div class="p-price">₹78,000* Max Subsidy</div>
                         <ul class="p-features">
-                            <li><i data-lucide="check-circle"></i> 15+ Advanced Panels</li>
+                            <li><i data-lucide="check-circle"></i> 12+ Advanced Panels</li>
                             <li><i data-lucide="check-circle"></i> 5 kVA Hybrid Inverter</li>
+                            <li><i data-lucide="check-circle"></i> Save up to ₹14,000/Month</li>
                             <li><i data-lucide="check-circle"></i> Professional Site Design</li>
                         </ul>
                         <a href="apply.html?position=5kW%20Solar" class="btn-saffron small">Book Survey</a>
@@ -202,43 +149,142 @@
             </div>
         </section>
 
-        <section id="about" class="about">
-            <div class="container glass-panel">
-                <div class="about-content">
-                    <h2>About Earth Light</h2>
-                    <p class="hindi-note">हमारे यहाँ सभी प्रकार के सोलर पैनल उचित मूल्य पर लगाया जाता है।</p>
-                    <p>Owned and operated by **Angad Prajapati**, we are committed to making renewable energy accessible to everyone. Our mission is to build a skilled workforce that can drive the solar revolution across Ballia and beyond.</p>
+        <!-- Comparison Section -->
+        <section class="comparison">
+            <div class="container animate-up">
+                <div class="section-center">
+                    <h2 class="section-title">SOLAR VS. TRADITIONAL POWER</h2>
+                    <p>See how much you save by switching to Earth Light Solar Solutions</p>
+                </div>
+                <div class="table-container">
+                    <table class="utl-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>सस्ता (Cheap)</th>
+                                <th class="highlight-red">किफायती (Economical - UTL)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Earthing</td>
+                                <td>कुछ लोग 2 अर्थिंग से काम चला लेते हैं।</td>
+                                <td class="highlight-red">कड़कती बिजली से बचाव के लिए 3 अर्थिंग करनी आवश्यक हैं। UTL सोलर हर इंस्टालेशन में 3 अर्थिंग ही करता है। हमारे पास दोनों है।</td>
+                            </tr>
+                            <tr>
+                                <td>Brands & Responsibility</td>
+                                <td>साधारणतया इन्वर्टर, सोलर पैनल अलग-अलग ब्रांड के और इंस्टालेशन करने वाले लोग अलग होते हैं।</td>
+                                <td class="highlight-red">तकलीफ के समय अलग अलग ब्रांड वाले एक दूसरे की चीज़ पर आरोप लगते हैं। UTL की हर इंस्टालेशन में सभी तीनो चीज़ें UTL की होती हैं और भारत में ही UTL द्वारा स्वयं निर्मित होती है। सभी तरह की सारी जिम्मेवारी हमारी होगी।</td>
+                            </tr>
+                            <tr>
+                                <td>Structure Quality</td>
+                                <td>Pre GI स्ट्रक्चर जब साइट पर ही कटता है तो कटिंग वाली जगह से गलना शुरू हो जाता है। 2 से 3 साल तक सही चल जाता है।</td>
+                                <td class="highlight-red">UTL हॉट डिप स्ट्रक्चर साइट के अनुसार ही फैक्ट्री से बन कर आता है और बाद में कटता ही नहीं। 160 किलोमीटर / घंटा की तेज़ हवा तक के लिए टेस्टेड है। इस स्ट्रक्चर की UTL सोलर 10 साल की वारंटी देते हैं।</td>
+                            </tr>
+                             <tr>
+                                <td>Maintenance</td>
+                                <td>सोलर पैनल पर डस्ट आने से पैनल की क्षमता कम हो जाती है</td>
+                                <td class="highlight-red">यदि सोलर प्लांट UTL शॉपी से लगवाया गया है तो 12 महीने तक हर माह सोलर पैनल सफाई का काम शॉपी ही करके देंगे।</td>
+                            </tr>
+                            <tr>
+                                <td>Pipes & Fittings</td>
+                                <td>इस इंस्टालेशन में लगने वाले पाइप साधारण फिटिंग वाले होते हैं जो 2-3 साल में खराब हो सकते हैं।</td>
+                                <td class="highlight-red">UTL सोलर इंस्टालेशन में डिज़ाइन किये गए HDPE पाइप इस्तेमाल किये जाते हैं (10 साल की वारंटी के साथ). हमारे पास दोनों है।</td>
+                            </tr>
+                            <tr>
+                                <td>Cables</td>
+                                <td>कुछ लोकल इंस्टालर इसमें साधारण वायर इस्तेमाल करते हैं।</td>
+                                <td class="highlight-red">UTL की इंस्टालेशन में सिर्फ Armoured केबल इस्तेमाल होती है जो लम्बी और सुरक्षित चलती है।</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- detailed product types -->
+        <section id="product-range" class="utl-products" style="background: #fff;">
+            <div class="container">
+                <div class="section-center animate-up">
+                    <h2 class="section-title" style="text-transform: none;">सोलर सिस्टम तीन प्रकार के होते है</h2>
+                    <p>Your ideal solar system specifically designed for Indian conditions.</p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card animate-up">
+                        <img src="images/on-grid.jpg" alt="ONGRID SYSTEM" style="width: 100%; height: 220px; object-fit: cover; margin-bottom: 2rem; border-radius: 4px;">
+                        <h3>ONGRID SYSTEM</h3>
+                        <p><strong>(बैटरीलेस एक्सपोर्ट Inverter)</strong></p>
+                        <ul class="feat-list">
+                            <li><i data-lucide="check"></i> Warranty: 10 year Onsite Warranty</li>
+                            <li><i data-lucide="check"></i> Reduce Electricity Bills</li>
+                            <li><i data-lucide="check"></i> High Quality UTL Products</li>
+                        </ul>
+                        <a href="#hero" class="btn-outline-red">Internal Details</a>
+                    </div>
+                    <div class="product-card featured animate-up">
+                        <img src="images/off-grid.jpg" alt="OFFGRID SYSTEM" style="width: 100%; height: 220px; object-fit: cover; margin-bottom: 2rem; border-radius: 4px;">
+                        <h3>OFFGRID SYSTEM</h3>
+                        <p><strong>(बैटरी के साथ)</strong></p>
+                        <ul class="feat-list">
+                            <li><i data-lucide="check"></i> Freedom from Power Cuts</li>
+                            <li><i data-lucide="check"></i> High Capacity Battery Storage</li>
+                            <li><i data-lucide="check"></i> Complete Energy Independence</li>
+                        </ul>
+                        <a href="#hero" class="btn-outline-red">Internal Details</a>
+                    </div>
+                    <div class="product-card animate-up">
+                        <img src="images/hybrid.jpg" alt="HYBRID SYSTEM" style="width: 100%; height: 220px; object-fit: cover; margin-bottom: 2rem; border-radius: 4px;">
+                        <h3>HYBRID SYSTEM</h3>
+                        <p><strong>(एक्सपोर्ट + बैटरी)</strong></p>
+                        <ul class="feat-list">
+                            <li><i data-lucide="check"></i> हाइर्बिड सोलर सिस्टम काम कैसे करता है ?</li>
+                            <li><i data-lucide="check"></i> ऑन ग्रिड और ऑफ ग्रिड दोनों के गुण</li>
+                            <li><i data-lucide="check"></i> PM Suryoday Yojana के अंतर्गत Subsidy</li>
+                        </ul>
+                        <a href="#hero" class="btn-outline-red">Internal Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Offgrid Explainer Section -->
+        <section class="offgrid-explainer" style="padding: 6rem 0; background: #fdfdfd; text-align: center; border-top: 1px solid #eee;">
+            <div class="container animate-up">
+                <div class="red-banner-box" style="background: linear-gradient(135deg, #e31e24, #b71317); color: #fff; padding: 1.5rem 3rem; display: inline-block; border-radius: 50px; font-size: 2rem; font-weight: 700; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(227, 30, 36, 0.2);">
+                    OFFGRID सोलर सिस्टम काम कैसे करता है ?
+                </div>
+                <p style="max-width: 800px; margin: 0 auto 3rem; font-size: 1.3rem; line-height: 1.8; color: #444; font-weight: 600;">ऑफ ग्रिड सोलर सिस्टम को stand alone सोलर सिस्टम भी कहा जाता है। ऑफ ग्रिड सोलर सिस्टम से दिन के समय सोलर पैनल की मदद से हमारे घर के सभी उपकरण चलते रहते है, और सोलर से बनने वाली एक्स्ट्रा बिजली से हमारी सोलर बैटरी चार्ज हो जाती है।</p>
+                <div class="diagram-contain" style="max-width: 900px; margin: 0 auto; padding: 2rem; background: #fff; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.03);">
+                    <img src="images/offgrid-diagram.png" alt="Off-Grid Solar Operation Diagram" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about" style="padding: 8rem 0; background: #fff;">
+            <div class="container glass-panel" style="background: #f8f9fa; border: none;">
+                <div class="about-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <h2 style="color: var(--navy); font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem;">Ballia's Solar Leaders</h2>
+                    <p class="hindi-note" style="color: var(--primary); font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;">हमारे यहाँ सभी प्रकार के सोलर पैनल उचित मूल्य पर लगाया जाता है।</p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted);">Owned and operated by **Angad Prajapati**, Earth Light is committed to bringing affordable renewable energy to UP & Bihar. We use high-efficiency MNRE approved panels and UTL technology to ensure your home stays powered for 25+ years.</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer id="contact" class="gov-footer">
-        <div class="footer-accent">
-            <div class="strip saffron"></div>
-            <div class="strip white"></div>
-            <div class="strip green"></div>
+    <footer class="utl-footer">
+        <div class="container footer-flex">
+            <div class="f-info">
+                <h3>Earth Light Solar</h3>
+                <p>Mishrauli, Garwar, Ballia, UP - 277121</p>
+                <p>Prop: Angad Prajapati | GSTIN: 09CZSPP9514R1ZZ</p>
+            </div>
+            <div class="f-links">
+                <a href="#hero">Home</a>
+                <a href="profile.html">Track Status</a>
+                <a href="admin.html">Partner Login</a>
+            </div>
         </div>
-        <div class="container footer-content-new">
-            <div class="footer-sections">
-                <div class="footer-about">
-                    <img src="images/logo.png" alt="Earth Light Logo" class="footer-logo-img">
-                    <p>Harnessing Ballia's sunlight to empower every home with clean, free energy.</p>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contact Details</h4>
-                    <p><i data-lucide="user"></i> <strong>Prop:</strong> Angad Prajapati</p>
-                    <p><i data-lucide="file-text"></i> <strong>GSTIN:</strong> 09CZSPP9514R1ZZ</p>
-                    <p><i data-lucide="map-pin"></i> Mishrauli, Garwar, Ballia, UP - 277121</p>
-                </div>
-            </div>
-            <div class="footer-legal">
-                <p>&copy; 2026 Earth Light Solar Solar Specialists. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms & Conditions</a>
-                </div>
-            </div>
+        <div class="f-bottom">
+            &copy; 2026 Earth Light Solar Solar Specialists. All rights reserved.
         </div>
     </footer>
 

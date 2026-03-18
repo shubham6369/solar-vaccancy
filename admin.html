@@ -15,40 +15,32 @@
         }
     </script>
 
-    <div class="top-tricolor-bar">
-        <div class="stripe saffron"></div>
-        <div class="stripe white"></div>
-        <div class="stripe green"></div>
-    </div>
-
-    <header class="main-header">
-        <div class="logo-bar">
-            <div class="container logo-flex">
-                <div class="gov-logo">
-                    <img src="images/logo.png" alt="Earth Light Logo" class="main-logo">
-                    <div class="logo-text">
-                        <span class="brand-name">Earth Light Solar</span>
-                        <span class="tagline">Admin Control Panel</span>
-                    </div>
+    <header class="utl-header">
+        <div class="header-top">
+            <div class="container top-flex">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
+                    <span class="brand-title">EARTH LIGHT SOLAR</span>
                 </div>
-                <div class="scheme-branding">
-                    <div class="scheme-text">
-                        <h3>PM Surya Ghar</h3>
-                        <p>Vendor Management</p>
+                <div class="call-action">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                        <span>Admin Access:</span>
+                        <strong>BALLIA-09-VNDR</strong>
                     </div>
                 </div>
             </div>
         </div>
         
-        <nav class="sticky-nav">
+        <nav class="utl-nav">
             <div class="container nav-flex">
                 <ul class="nav-links">
                     <li><a href="index.html">View Main Site</a></li>
                     <li><a href="#vacancies">Manage Jobs</a></li>
                     <li><a href="#applications">Applications</a></li>
                 </ul>
-                <div class="nav-auth">
-                    <a href="#" onclick="logout()" class="btn-auth"><i data-lucide="log-out"></i> <span>Logout</span></a>
+                <div class="nav-ctrls">
+                    <a href="#" onclick="logout()" class="btn-enquiry" style="background: #333;"><i data-lucide="log-out"></i> LOGOUT</a>
                 </div>
             </div>
         </nav>
@@ -203,27 +195,20 @@
         });
     </script>
 
-    <footer id="contact" class="gov-footer">
-        <div class="footer-accent">
-            <div class="strip saffron"></div>
-            <div class="strip white"></div>
-            <div class="strip green"></div>
+    <footer class="utl-footer">
+        <div class="container footer-flex">
+            <div class="f-info">
+                <h3>Earth Light Admin</h3>
+                <p>Internal Control Panel</p>
+                <p>Mishrauli, Ballia, UP</p>
+            </div>
+            <div class="f-links">
+                <a href="index.html">Main Website</a>
+                <a href="profile.html">Test User Profile</a>
+            </div>
         </div>
-        <div class="container footer-content-new">
-            <div class="footer-sections">
-                <div class="footer-about">
-                    <img src="images/logo.png" alt="Earth Light Logo" class="footer-logo-img">
-                    <p>Internal Administration: Earth Light Solar Specialist Network.</p>
-                </div>
-                <div class="footer-contact">
-                    <h4>Internal Support</h4>
-                    <p><i data-lucide="user"></i> <strong>Admin:</strong> Angad Prajapati</p>
-                    <p><i data-lucide="help-circle"></i> Support: +91 000 000 0000</p>
-                </div>
-            </div>
-            <div class="footer-legal">
-                <p>&copy; 2026 Earth Light Solar Admin Portal. Restricted Access.</p>
-            </div>
+        <div class="f-bottom">
+            &copy; 2026 Earth Light Solar Admin Portal. Restricted Access.
         </div>
     </footer>
 
