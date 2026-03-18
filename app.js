@@ -222,13 +222,22 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAdminTable();
     renderAdminApplications();
 
-    // Handle User Auth Navigation
+    // Handle User Auth Navigation with Firebase Listener
     const navUserLink = document.querySelector('.nav-user');
     if (navUserLink) {
-        const isLoggedIn = localStorage.getItem('isUserLoggedIn');
-        if (isLoggedIn === 'true') {
-            navUserLink.textContent = 'My Profile';
-            navUserLink.href = 'profile.html';
-        }
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                navUserLink.textContent = 'My Profile';
+                navUserLink.href = 'profile.html';
+                // Optional: Sync legacy localStorage for consistency
+                localStorage.setItem('isUserLoggedIn', 'true');
+                localStorage.setItem('userEmail', user.email);
+            } else {
+                navUserLink.textContent = 'Login';
+                navUserLink.href = 'google-login.html';
+                localStorage.removeItem('isUserLoggedIn');
+                localStorage.removeItem('userEmail');
+            }
+        });
     }
 });
