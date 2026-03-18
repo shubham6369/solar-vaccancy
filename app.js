@@ -119,6 +119,52 @@ function closeModal() {
 }
 window.closeModal = closeModal;
 
+// Subsidy Calculator Logic
+window.showCalcModal = () => {
+    document.getElementById('calcModal').style.display = 'block';
+};
+
+window.closeCalcModal = () => {
+    document.getElementById('calcModal').style.display = 'none';
+    document.getElementById('calcResults').style.display = 'none';
+    document.getElementById('solarCapacity').value = '';
+};
+
+window.calculateSubsidy = () => {
+    const capacity = parseFloat(document.getElementById('solarCapacity').value);
+    if (!capacity || capacity < 1) {
+        alert("Please enter a valid capacity (minimum 1 kW)");
+        return;
+    }
+
+    const costPerKw = 50000;
+    const totalCost = capacity * costPerKw;
+    
+    let subsidy = 0;
+    if (capacity >= 3) {
+        subsidy = 78000;
+    } else if (capacity >= 2) {
+        subsidy = 60000;
+    } else if (capacity >= 1) {
+        subsidy = 30000 * Math.floor(capacity);
+    }
+
+    const netCost = totalCost - subsidy;
+
+    document.getElementById('totalCost').innerText = `₹${totalCost.toLocaleString()}`;
+    document.getElementById('subsidyAmt').innerText = `₹${subsidy.toLocaleString()}`;
+    document.getElementById('netCost').innerText = `₹${netCost.toLocaleString()}`;
+    document.getElementById('calcResults').style.display = 'block';
+};
+
+// Global click to close modals
+window.onclick = (event) => {
+    const calcModal = document.getElementById('calcModal');
+    const applyModal = document.getElementById('applyModal');
+    if (event.target == calcModal) window.closeCalcModal();
+    if (event.target == applyModal) window.closeModal();
+};
+
 // Admin Logic
 async function renderAdminTable() {
     const tbody = document.getElementById('adminVacancyBody');

@@ -75,7 +75,7 @@
                         <h4>Apply for Rooftop Solar</h4>
                         <p>Direct portal for home solar installation</p>
                     </a>
-                    <a href="#" class="quick-card green-card animate-up" style="animation-delay: 0.1s;">
+                    <a href="javascript:void(0)" onclick="showCalcModal()" class="quick-card green-card animate-up" style="animation-delay: 0.1s;">
                         <div class="icon-circle"><i data-lucide="calculator"></i></div>
                         <h4>Subsidy Calculator</h4>
                         <p>Check how much discount you get</p>
@@ -131,6 +131,77 @@
             </div>
         </section>
 
+        <!-- Solar Packages Section (Inspired by UTL) -->
+        <section id="packages" class="solar-packages">
+            <div class="container">
+                <div class="section-center animate-up">
+                    <span class="badge green">Recommended for You</span>
+                    <h2 class="section-title">Standard Solar Packages</h2>
+                    <p>Choose the best fit for your home needs and get maximum subsidy benefits.</p>
+                </div>
+                <div class="package-grid">
+                    <div class="package-card">
+                        <div class="p-header">1 kW System</div>
+                        <div class="p-price">₹30,000* Subsidy</div>
+                        <ul class="p-features">
+                            <li><i data-lucide="check-circle"></i> 3 Solar Panels (330W)</li>
+                            <li><i data-lucide="check-circle"></i> 1.5 kVA Solar Inverter</li>
+                            <li><i data-lucide="check-circle"></i> 5+ Years Warranty</li>
+                        </ul>
+                        <a href="apply.html?position=1kW%20Solar" class="btn-saffron small">Book Survey</a>
+                    </div>
+                    <div class="package-card featured">
+                        <div class="corner-badge">Most Popular</div>
+                        <div class="p-header">3 kW System</div>
+                        <div class="p-price">₹78,000* Subsidy</div>
+                        <ul class="p-features">
+                            <li><i data-lucide="check-circle"></i> 9 High-Efficiency Panels</li>
+                            <li><i data-lucide="check-circle"></i> 3.5 kVA Smart Inverter</li>
+                            <li><i data-lucide="check-circle"></i> 25 Years Panel Life</li>
+                        </ul>
+                        <a href="apply.html?position=3kW%20Solar" class="btn-saffron small">Book Survey</a>
+                    </div>
+                    <div class="package-card">
+                        <div class="p-header">5 kW System</div>
+                        <div class="p-price">₹78,000* Max Subsidy</div>
+                        <ul class="p-features">
+                            <li><i data-lucide="check-circle"></i> 15+ Advanced Panels</li>
+                            <li><i data-lucide="check-circle"></i> 5 kVA Hybrid Inverter</li>
+                            <li><i data-lucide="check-circle"></i> Professional Site Design</li>
+                        </ul>
+                        <a href="apply.html?position=5kW%20Solar" class="btn-saffron small">Book Survey</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Trust Markers -->
+        <section class="trust-banner">
+            <div class="container trust-grid">
+                <div class="trust-item animate-up">
+                    <i data-lucide="award"></i>
+                    <div>
+                        <h4>#1 IN BALLIA</h4>
+                        <p>Most Trusted Solar Partner</p>
+                    </div>
+                </div>
+                <div class="trust-item animate-up" style="animation-delay: 0.1s;">
+                    <i data-lucide="badge-check"></i>
+                    <div>
+                        <h4>GOVT APPROVED</h4>
+                        <p>Verified Vendor for Subsidy</p>
+                    </div>
+                </div>
+                <div class="trust-item animate-up" style="animation-delay: 0.2s;">
+                    <i data-lucide="headset"></i>
+                    <div>
+                        <h4>EXPERT SUPPORT</h4>
+                        <p>24/7 After-Sales Service</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="about" class="about">
             <div class="container glass-panel">
                 <div class="about-content">
@@ -171,6 +242,45 @@
         </div>
     </footer>
 
+    <!-- Subsidy Calculator Modal -->
+    <div id="calcModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCalcModal()">&times;</span>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="icon-circle" style="background: var(--green); color: white; margin-bottom: 1rem;">
+                    <i data-lucide="calculator"></i>
+                </div>
+                <h2>Subsidy Calculator</h2>
+                <p>Estimate your savings & government subsidy</p>
+            </div>
+            
+            <div class="form-group">
+                <label>Proposed Solar System Capacity (in kW)</label>
+                <input type="number" id="solarCapacity" placeholder="e.g. 3" min="1" max="10" step="0.5">
+            </div>
+            
+            <div id="calcResults" class="calc-results" style="display: none;">
+                <div class="result-row">
+                    <span>Total Estimated Cost:</span>
+                    <strong id="totalCost">₹0</strong>
+                </div>
+                <div class="result-row accent">
+                    <span>Govt. Subsidy (Approx):</span>
+                    <strong id="subsidyAmt">₹0</strong>
+                </div>
+                <div class="result-row primary">
+                    <span>Your Net Cost:</span>
+                    <strong id="netCost">₹0</strong>
+                </div>
+                <div class="subsidy-note">
+                    <p>*Estimated at ₹50,000 per kW. Actual costs vary by brand & installation.</p>
+                </div>
+            </div>
+            
+            <button onclick="calculateSubsidy()" class="btn-saffron" style="width: 100%; border: none; cursor: pointer;">Calculate Savings</button>
+        </div>
+    </div>
+
     <!-- Application Modal -->
     <div id="applyModal" class="modal">
         <div class="modal-content glass-modal">
@@ -194,6 +304,11 @@
             </form>
         </div>
     </div>
+
+    <!-- WhatsApp Support Floating Button -->
+    <a href="https://wa.me/910000000000?text=I%20am%20interested%20in%20Solar%20Installation" class="whatsapp-btn" target="_blank">
+        <i data-lucide="message-circle" style="width: 30px; height: 30px;"></i>
+    </a>
 
     <script type="module" src="app.js"></script>
     <script>

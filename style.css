@@ -1277,3 +1277,150 @@ footer {
     .footer-sections { grid-template-columns: 1fr; gap: 2rem; }
     .footer-legal { flex-direction: column; gap: 1.5rem; text-align: center; }
 }
+
+/* Solar Packages Section (Inspired by UTL) */
+.solar-packages {
+    background: #fff;
+    padding: 6rem 0;
+}
+
+.section-center { text-align: center; margin-bottom: 4rem; }
+.badge { display: inline-block; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+.badge.green { background: #e8f5e9; color: var(--green); }
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.package-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.package-card:hover {
+    transform: scale(1.05);
+    border-color: var(--saffron);
+}
+
+.package-card.featured {
+    border: 2px solid var(--saffron);
+    transform: scale(1.08);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.corner-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--saffron);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 0 20px 0 20px;
+}
+
+.p-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+}
+
+.p-price {
+    font-size: 1.1rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 1.5rem;
+}
+
+.p-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.p-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.p-features i { color: var(--green); width: 18px; }
+
+/* Trust Banner */
+.trust-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 3rem 0;
+}
+
+.trust-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.trust-item i {
+    font-size: 2.5rem;
+    color: var(--saffron);
+}
+
+.trust-item h4 {
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+
+.trust-item p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+@media (max-width: 992px) {
+    .package-grid { grid-template-columns: 1fr; gap: 4rem; width: 80%; margin: 0 auto; }
+    .package-card.featured { transform: scale(1); }
+    .trust-grid { flex-direction: column; align-items: center; text-align: center; }
+}
