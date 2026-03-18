@@ -8,20 +8,47 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="apply-page">
-    <header>
-        <nav class="glass-nav">
-            <div class="logo">
-                <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
-                <span>Earth Light</span>
+    <div class="top-tricolor-bar">
+        <div class="stripe saffron"></div>
+        <div class="stripe white"></div>
+        <div class="stripe green"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-bar">
+            <div class="container logo-flex">
+                <div class="gov-logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="main-logo">
+                    <div class="logo-text">
+                        <span class="brand-name">Earth Light Solar</span>
+                        <span class="tagline">An Initiative for Muft Bijli</span>
+                    </div>
+                </div>
+                <div class="scheme-branding">
+                    <div class="scheme-text">
+                        <h3>PM Surya Ghar</h3>
+                        <p>Muft Bijli Yojana</p>
+                    </div>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-            </ul>
+        </div>
+        
+        <nav class="sticky-nav">
+            <div class="container nav-flex">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#quick-links">Quick Apply</a></li>
+                    <li><a href="index.html#how-it-works">How to Apply</a></li>
+                    <li><a href="index.html#vacancies">Vacancies</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="profile.html" class="nav-user btn-auth"><i data-lucide="user"></i> <span>Profile</span></a>
+                </div>
+            </div>
         </nav>
     </header>
 
-    <main class="container" style="padding: 10rem 0 5rem;">
+    <main class="container" style="padding: 5rem 0 5rem;">
         <div class="glass-panel" style="max-width: 800px; margin: 0 auto; background: white;">
             <h1 id="applyTitle" style="margin-bottom: 2rem; color: var(--primary);">Application Form</h1>
             <form id="vacancyApplyForm" class="grid-form">
@@ -155,6 +182,35 @@
                 submitBtn.disabled = false;
             }
         });
+    </script>
+
+    <footer id="contact" class="gov-footer">
+        <div class="footer-accent">
+            <div class="strip saffron"></div>
+            <div class="strip white"></div>
+            <div class="strip green"></div>
+        </div>
+        <div class="container footer-content-new">
+            <div class="footer-sections">
+                <div class="footer-about">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="footer-logo-img">
+                    <p>Harnessing Ballia's sunlight to empower every home with clean, free energy.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Details</h4>
+                    <p><i data-lucide="user"></i> <strong>Prop:</strong> Angad Prajapati</p>
+                    <p><i data-lucide="file-text"></i> <strong>GSTIN:</strong> 09CZSPP9514R1ZZ</p>
+                    <p><i data-lucide="map-pin"></i> Mishrauli, Garwar, Ballia, UP - 277121</p>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2026 Earth Light Solar Solar Specialists. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
     </script>
 </body>
 </html>

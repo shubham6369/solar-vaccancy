@@ -15,16 +15,42 @@
         }
     </script>
 
-    <header>
-        <nav class="glass-nav">
-            <div class="logo">
-                <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
-                <span>Earth Light Admin</span>
+    <div class="top-tricolor-bar">
+        <div class="stripe saffron"></div>
+        <div class="stripe white"></div>
+        <div class="stripe green"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-bar">
+            <div class="container logo-flex">
+                <div class="gov-logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="main-logo">
+                    <div class="logo-text">
+                        <span class="brand-name">Earth Light Solar</span>
+                        <span class="tagline">Admin Control Panel</span>
+                    </div>
+                </div>
+                <div class="scheme-branding">
+                    <div class="scheme-text">
+                        <h3>PM Surya Ghar</h3>
+                        <p>Vendor Management</p>
+                    </div>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">View Site</a></li>
-                <li><a href="#" onclick="logout()" class="btn-secondary">Logout</a></li>
-            </ul>
+        </div>
+        
+        <nav class="sticky-nav">
+            <div class="container nav-flex">
+                <ul class="nav-links">
+                    <li><a href="index.html">View Main Site</a></li>
+                    <li><a href="#vacancies">Manage Jobs</a></li>
+                    <li><a href="#applications">Applications</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="#" onclick="logout()" class="btn-auth"><i data-lucide="log-out"></i> <span>Logout</span></a>
+                </div>
+            </div>
         </nav>
     </header>
 
@@ -175,6 +201,34 @@
             btn.disabled = false;
             btn.textContent = 'Save Vacancy';
         });
+    </script>
+
+    <footer id="contact" class="gov-footer">
+        <div class="footer-accent">
+            <div class="strip saffron"></div>
+            <div class="strip white"></div>
+            <div class="strip green"></div>
+        </div>
+        <div class="container footer-content-new">
+            <div class="footer-sections">
+                <div class="footer-about">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="footer-logo-img">
+                    <p>Internal Administration: Earth Light Solar Specialist Network.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Internal Support</h4>
+                    <p><i data-lucide="user"></i> <strong>Admin:</strong> Angad Prajapati</p>
+                    <p><i data-lucide="help-circle"></i> Support: +91 000 000 0000</p>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2026 Earth Light Solar Admin Portal. Restricted Access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
     </script>
 </body>
 </html>
