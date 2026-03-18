@@ -3,16 +3,16 @@
     /* Royal Blue */
     --primary-glow: rgba(0, 86, 179, 0.15);
     --secondary: #00A8E8;
+    --saffron: #FF9933;
+    --green: #128807;
+    --navy: #000080;
     --bg-white: #FFFFFF;
-    --bg-light: #B9CEEB; /* 20% More Blue - Richer Royal Light Blue */
+    --bg-light: #f8f9fa; 
     --bg-card: #FFFFFF;
-    --bg-footer: #000000;
-    --text-main: #000000;
-    /* Pure Black for maximum clarity */
-    --text-muted: #2D3748;
-    /* Deep Dark Slate for secondary text */
-    --glass-border: rgba(0, 86, 179, 0.1);
-    /* Slightly blue border */
+    --bg-footer: #1a1a1a;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --glass-border: rgba(0, 0, 0, 0.08);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -893,4 +893,387 @@ footer {
 .logout-btn:hover {
     background: #fff5f5;
     border-color: #ff5252;
+}
+
+/* --- PM SURYA GHAR STYLE REFRESH --- */
+
+.top-tricolor-bar {
+    height: 6px;
+    width: 100%;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2001;
+}
+
+.stripe { height: 100%; flex: 1; }
+.saffron { background: var(--saffron); }
+.stripe.white { background: #fff; }
+.stripe.green { background: var(--green); }
+
+.main-header {
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-top: 6px;
+}
+
+.logo-bar {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.logo-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gov-logo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.main-logo {
+    height: 60px;
+    width: auto;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    color: var(--saffron);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scheme-branding {
+    text-align: right;
+    border-left: 3px solid var(--saffron);
+    padding-left: 1.5rem;
+}
+
+.scheme-text h3 {
+    font-size: 1.5rem;
+    color: var(--navy);
+}
+
+.scheme-text p {
+    font-size: 0.9rem;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.sticky-nav {
+    background: var(--navy);
+    color: #fff;
+    padding: 0.8rem 0;
+    position: sticky;
+    top: 6px;
+    z-index: 1000;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: var(--saffron);
+}
+
+.btn-auth {
+    background: rgba(255,255,255,0.1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.btn-auth:hover {
+    background: var(--saffron);
+    color: #fff;
+}
+
+/* Hero Portal */
+.hero-portal {
+    height: 500px;
+    background: url('images/hero-banner.jpg') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,128,0.85) 0%, rgba(0,0,128,0.4) 100%);
+}
+
+.hero-content-flex {
+    position: relative;
+    z-index: 10;
+    color: #fff;
+}
+
+.hero-portal-text {
+    max-width: 650px;
+}
+
+.hero-portal-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin: 1.5rem 0;
+}
+
+.badge {
+    background: var(--saffron);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.btn-saffron {
+    background: var(--saffron);
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 20px rgba(255, 153, 51, 0.3);
+}
+
+.btn-outline-white {
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* Quick Links Grid */
+.quick-links {
+    margin-top: -60px;
+    position: relative;
+    z-index: 20;
+    padding-bottom: 5rem;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.quick-card {
+    background: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: var(--transition);
+    border-bottom: 5px solid transparent;
+}
+
+.quick-card:hover {
+    transform: translateY(-10px);
+}
+
+.quick-card h4 {
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.8rem;
+    color: var(--navy);
+}
+
+.quick-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle i {
+    width: 32px;
+    height: 32px;
+}
+
+.saffron-card { border-bottom-color: var(--saffron); }
+.green-card { border-bottom-color: var(--green); }
+.navy-card { border-bottom-color: var(--navy); }
+.dark-card { border-bottom-color: #333; }
+
+/* How It Works */
+.how-it-works {
+    padding: 5rem 0;
+    background: #fff;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+}
+
+.step-num {
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(0,0,0,0.05);
+    line-height: 1;
+    margin-bottom: -2rem;
+}
+
+.step h5 {
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+.step p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .logo-flex { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .scheme-branding { border-left: none; border-top: 3px solid var(--saffron); padding: 1.5rem 0 0; text-align: center; }
+    .hero-portal-text h1 { font-size: 2.5rem; }
+    .sticky-nav .nav-links { display: none; }
+}
+
+/* Gov Footer Styles */
+.gov-footer {
+    background: #f8f9fa;
+    color: var(--navy);
+    padding: 0;
+    border-top: 1px solid #ddd;
+}
+
+.footer-accent {
+    display: flex;
+    height: 4px;
+    width: 100%;
+}
+
+.strip { flex: 1; height: 100%; }
+.strip.saffron { background: var(--saffron); }
+.strip.white { background: #fff; }
+.strip.green { background: var(--green); }
+
+.footer-content-new {
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.footer-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3rem;
+}
+
+.footer-logo-img {
+    height: 60px;
+    margin-bottom: 1rem;
+}
+
+.footer-contact h4 {
+    margin-bottom: 1.5rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-contact i {
+    color: var(--saffron);
+    width: 18px;
+}
+
+.footer-legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a:hover {
+    color: var(--navy);
+}
+
+@media (max-width: 600px) {
+    .footer-sections { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-legal { flex-direction: column; gap: 1.5rem; text-align: center; }
 }

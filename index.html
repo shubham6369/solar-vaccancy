@@ -10,33 +10,113 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <header>
-        <nav class="glass-nav">
-            <div class="logo">
-                <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
-                <span>Earth Light</span>
+    <div class="top-tricolor-bar">
+        <div class="stripe saffron"></div>
+        <div class="stripe white"></div>
+        <div class="stripe green"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-bar">
+            <div class="container logo-flex">
+                <div class="gov-logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="main-logo">
+                    <div class="logo-text">
+                        <span class="brand-name">Earth Light Solar</span>
+                        <span class="tagline">An Initiative for Muft Bijli</span>
+                    </div>
+                </div>
+                <div class="scheme-branding">
+                    <div class="scheme-text">
+                        <h3>PM Surya Ghar</h3>
+                        <p>Muft Bijli Yojana</p>
+                    </div>
+                </div>
             </div>
-            <ul class="nav-links">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#vacancies">Vacancies</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="google-login.html" class="nav-user">Login</a></li>
-                <li><a href="login.html" class="nav-admin">Admin</a></li>
-                <li><a href="#vacancies" class="btn-primary">Connect</a></li>
-            </ul>
+        </div>
+        
+        <nav class="sticky-nav">
+            <div class="container nav-flex">
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#quick-apply">Quick Apply</a></li>
+                    <li><a href="#how-it-works">How to Apply</a></li>
+                    <li><a href="#vacancies">Vacancies</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="google-login.html" class="nav-user btn-auth"><i data-lucide="user"></i> <span>Login</span></a>
+                </div>
+            </div>
         </nav>
     </header>
 
     <main>
-        <section id="hero" class="hero">
-            <div class="hero-container">
-                <div class="hero-banner animate-up">
-                    <img src="images/hero-banner.jpg" alt="PM Surya Ghar: Muft Bijli Yojana" class="hero-img">
-                    <div class="hero-overlay">
-                        <div class="hero-btns">
-                            <a href="#vacancies" class="btn-glow">View Openings</a>
-                            <a href="#about" class="btn-secondary">Learn More</a>
-                        </div>
+        <section id="hero" class="hero-portal">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-content-flex">
+                <div class="hero-portal-text animate-up">
+                    <span class="badge">Government Scheme Support</span>
+                    <h1>Apply for Rooftop Solar Subsidy</h1>
+                    <p>Harness the power of the sun and reduce your electricity bill to zero. We help you navigate the PM Surya Ghar Yojana from registration to installation.</p>
+                    <div class="hero-actions">
+                        <a href="apply.html?position=Rooftop%20Solar" class="btn-saffron">Apply Now <i data-lucide="arrow-right"></i></a>
+                        <a href="#how-it-works" class="btn-outline-white">Track Application</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links Grid -->
+        <section id="quick-links" class="quick-links">
+            <div class="container">
+                <div class="quick-grid">
+                    <a href="apply.html?position=Rooftop%20Solar" class="quick-card saffron-card animate-up">
+                        <div class="icon-circle"><i data-lucide="clipboard-list"></i></div>
+                        <h4>Apply for Rooftop Solar</h4>
+                        <p>Direct portal for home solar installation</p>
+                    </a>
+                    <a href="#" class="quick-card green-card animate-up" style="animation-delay: 0.1s;">
+                        <div class="icon-circle"><i data-lucide="calculator"></i></div>
+                        <h4>Subsidy Calculator</h4>
+                        <p>Check how much discount you get</p>
+                    </a>
+                    <a href="profile.html" class="quick-card navy-card animate-up" style="animation-delay: 0.2s;">
+                        <div class="icon-circle"><i data-lucide="search"></i></div>
+                        <h4>Track Status</h4>
+                        <p>Check your application progress</p>
+                    </a>
+                    <a href="login.html" class="quick-card dark-card animate-up" style="animation-delay: 0.3s;">
+                        <div class="icon-circle"><i data-lucide="shield-check"></i></div>
+                        <h4>Admin Portal</h4>
+                        <p>For verified partners and vendors</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How to Apply</h2>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-num">01</div>
+                        <h5>Registration</h5>
+                        <p>Sign in with your email and mobile.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">02</div>
+                        <h5>Application</h5>
+                        <p>Fill the form with your electricity bill details.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">03</div>
+                        <h5>Feasibility</h5>
+                        <p>Our team visits your site for survey.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">04</div>
+                        <h5>Installation</h5>
+                        <p>Professional setup by Earth Light Experts.</p>
                     </div>
                 </div>
             </div>
@@ -62,22 +142,31 @@
         </section>
     </main>
 
-    <footer id="contact">
-        <div class="footer-content glass-footer">
-            <div class="footer-main">
-                <div class="footer-logo">
-                    <img src="images/logo.png" alt="Earth Light Logo">
+    <footer id="contact" class="gov-footer">
+        <div class="footer-accent">
+            <div class="strip saffron"></div>
+            <div class="strip white"></div>
+            <div class="strip green"></div>
+        </div>
+        <div class="container footer-content-new">
+            <div class="footer-sections">
+                <div class="footer-about">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="footer-logo-img">
+                    <p>Harnessing Ballia's sunlight to empower every home with clean, free energy.</p>
                 </div>
-                <div class="contact-info">
-                    <h3>Contact Us</h3>
+                <div class="footer-contact">
+                    <h4>Contact Details</h4>
                     <p><i data-lucide="user"></i> <strong>Prop:</strong> Angad Prajapati</p>
                     <p><i data-lucide="file-text"></i> <strong>GSTIN:</strong> 09CZSPP9514R1ZZ</p>
-                    <p><i data-lucide="map-pin"></i> Mishrauli, Garwar, Ballia, Uttar Pradesh - 277121</p>
-                    <p><i data-lucide="mail"></i> earthlight@solartech.in</p>
+                    <p><i data-lucide="map-pin"></i> Mishrauli, Garwar, Ballia, UP - 277121</p>
                 </div>
             </div>
-            <div class="footer-bottom">
-                &copy; 2026 Earth Light. All rights reserved.
+            <div class="footer-legal">
+                <p>&copy; 2026 Earth Light Solar Solar Specialists. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
             </div>
         </div>
     </footer>
