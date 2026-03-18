@@ -107,27 +107,27 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
-    <script>
+    <script type="module" src="app.js"></script>
+    <script type="module">
         lucide.createIcons();
 
-        function logout() {
+        window.logout = function() {
             sessionStorage.removeItem('isLoggedIn');
             window.location.href = 'login.html';
         }
 
-        function showAddModal() {
+        window.showAddModal = function() {
             document.getElementById('vModalTitle').textContent = 'Add New Vacancy';
             document.getElementById('vacancyForm').reset();
             document.getElementById('vIdInput').value = '';
             document.getElementById('vacancyModal').style.display = 'block';
         }
 
-        function closeVacancyModal() {
+        window.closeVacancyModal = function() {
             document.getElementById('vacancyModal').style.display = 'none';
         }
 
-        function editVacancy(id) {
+        window.editVacancy = function(id) {
             const vacancy = manager.getVacancies().find(v => v.id === id);
             if (vacancy) {
                 document.getElementById('vModalTitle').textContent = 'Edit Vacancy';
@@ -141,14 +141,14 @@
             }
         }
 
-        function deleteVacancy(id) {
+        window.deleteVacancy = async function(id) {
             if (confirm('Are you sure you want to delete this vacancy?')) {
-                manager.deleteVacancy(id);
+                await manager.deleteVacancy(id);
                 renderAdminTable();
             }
         }
 
-        document.getElementById('vacancyForm').addEventListener('submit', function(e) {
+        document.getElementById('vacancyForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const id = document.getElementById('vIdInput').value;
             const data = {
@@ -159,14 +159,21 @@
                 icon: document.getElementById('vIcon').value
             };
 
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
             if (id) {
-                manager.updateVacancy(id, data);
+                await manager.updateVacancy(id, data);
             } else {
-                manager.addVacancy(data);
+                await manager.addVacancy(data);
             }
 
-            closeVacancyModal();
+            window.closeVacancyModal();
             renderAdminTable();
+            
+            btn.disabled = false;
+            btn.textContent = 'Save Vacancy';
         });
     </script>
 </body>

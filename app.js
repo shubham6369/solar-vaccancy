@@ -1,81 +1,90 @@
-// Vacancy Management Logic
+import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy } from './firebase-config.js';
+
+// Vacancy Management Logic (Firebase Integrated)
 const DEFAULT_VACANCIES = [
-    {
-        id: '1',
-        title: 'Solar Technician',
-        qualification: '10th + ITI or NCVT/SCVT',
-        posts: '572',
-        salary: '₹19,600 / month',
-        icon: 'wrench'
-    },
-    {
-        id: '2',
-        title: 'Solar Supervisor',
-        qualification: 'Intermediate',
-        posts: '276',
-        salary: '₹19,000 / month',
-        icon: 'users'
-    },
-    {
-        id: '3',
-        title: 'Solar Engineer',
-        qualification: 'Diploma',
-        posts: '143',
-        salary: '₹27,000 / month',
-        icon: 'hard-hat'
-    },
-    {
-        id: '4',
-        title: 'District Coordinator',
-        qualification: 'Bachelor\'s Degree',
-        posts: 'District-wise per Client',
-        salary: '₹26,500 / month',
-        icon: 'map-pin'
-    }
+    { title: 'Solar Technician', qualification: '10th + ITI or NCVT/SCVT', posts: '572', salary: '₹19,600 / month', icon: 'wrench' },
+    { title: 'Solar Supervisor', qualification: 'Intermediate', posts: '276', salary: '₹19,000 / month', icon: 'users' },
+    { title: 'Solar Engineer', qualification: 'Diploma', posts: '143', salary: '₹27,000 / month', icon: 'hard-hat' },
+    { title: 'District Coordinator', qualification: 'Bachelor\'s Degree', posts: 'District-wise per Client', salary: '₹26,500 / month', icon: 'map-pin' }
 ];
 
 class VacancyManager {
     constructor() {
-        this.vacancies = JSON.parse(localStorage.getItem('solar_vacancies')) || DEFAULT_VACANCIES;
-        if (!localStorage.getItem('solar_vacancies')) {
-            this.save();
-        }
+        this.vacancies = [];
+        this.initialized = false;
     }
 
-    save() {
-        localStorage.setItem('solar_vacancies', JSON.stringify(this.vacancies));
+    async init() {
+        if (this.initialized) return;
+        await this.syncFromFirestore();
+        this.initialized = true;
+    }
+
+    async syncFromFirestore() {
+        try {
+            const q = query(collection(db, "vacancies"), orderBy("title"));
+            const querySnapshot = await getDocs(q);
+            this.vacancies = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            // Seed if empty
+            if (this.vacancies.length === 0) {
+                console.log("Seeding initial vacancies...");
+                for (const v of DEFAULT_VACANCIES) {
+                    await this.addVacancy(v);
+                }
+                await this.syncFromFirestore();
+            }
+        } catch (e) {
+            console.error("Error syncing vacancies:", e);
+        }
     }
 
     getVacancies() {
         return this.vacancies;
     }
 
-    addVacancy(vacancy) {
-        vacancy.id = Date.now().toString();
-        this.vacancies.push(vacancy);
-        this.save();
-    }
-
-    updateVacancy(id, updatedVacancy) {
-        const index = this.vacancies.findIndex(v => v.id === id);
-        if (index !== -1) {
-            this.vacancies[index] = { ...this.vacancies[index], ...updatedVacancy };
-            this.save();
+    async addVacancy(vacancy) {
+        try {
+            const docRef = await addDoc(collection(db, "vacancies"), vacancy);
+            this.vacancies.push({ id: docRef.id, ...vacancy });
+            return docRef.id;
+        } catch (e) {
+            console.error("Error adding vacancy:", e);
         }
     }
 
-    deleteVacancy(id) {
-        this.vacancies = this.vacancies.filter(v => v.id !== id);
-        this.save();
+    async updateVacancy(id, updatedVacancy) {
+        try {
+            const vRef = doc(db, "vacancies", id);
+            await updateDoc(vRef, updatedVacancy);
+            const index = this.vacancies.findIndex(v => v.id === id);
+            if (index !== -1) {
+                this.vacancies[index] = { ...this.vacancies[index], ...updatedVacancy };
+            }
+        } catch (e) {
+            console.error("Error updating vacancy:", e);
+        }
+    }
+
+    async deleteVacancy(id) {
+        try {
+            await deleteDoc(doc(db, "vacancies", id));
+            this.vacancies = this.vacancies.filter(v => v.id !== id);
+        } catch (e) {
+            console.error("Error deleting vacancy:", e);
+        }
     }
 }
 
 const manager = new VacancyManager();
+window.manager = manager; // Export for compatibility
 
 // UI Rendering Logic (for index.html)
-function renderLandingVacancies() {
+async function renderLandingVacancies() {
     const grid = document.getElementById('vacancyGrid');
     if (!grid) return;
+
+    await manager.init();
 
     grid.innerHTML = manager.getVacancies().map(v => `
         <div class="vacancy-card" data-aos="fade-up">
@@ -95,48 +104,27 @@ function renderLandingVacancies() {
     if (window.lucide) lucide.createIcons();
 }
 
-// Modal Logic (Now redirect logic)
+window.renderLandingVacancies = renderLandingVacancies;
+
+// Modal Logic
 function openModal(position) {
     window.location.href = `apply.html?position=${encodeURIComponent(position)}`;
 }
+window.openModal = openModal;
 
 function closeModal() {
     const modal = document.getElementById('applyModal');
     if (modal) modal.style.display = 'none';
     document.body.style.overflow = 'auto';
 }
+window.closeModal = closeModal;
 
-window.onclick = function(event) {
-    const modal = document.getElementById('applyModal');
-    if (event.target == modal) closeModal();
-}
-
-// Form Submission
-const applyForm = document.getElementById('applyForm');
-if (applyForm) {
-    applyForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        const position = document.getElementById('positionInput').value;
-        const submitBtn = e.target.querySelector('button');
-        
-        submitBtn.textContent = 'Submitting...';
-        submitBtn.disabled = true;
-        
-        setTimeout(() => {
-            alert(`Thank you, ${name}! Your application for ${position} has been submitted successfully.`);
-            closeModal();
-            e.target.reset();
-            submitBtn.textContent = 'Submit Application';
-            submitBtn.disabled = false;
-        }, 1500);
-    });
-}
-
-// Admin Logic (will be used by admin.html)
-function renderAdminTable() {
+// Admin Logic
+async function renderAdminTable() {
     const tbody = document.getElementById('adminVacancyBody');
     if (!tbody) return;
+
+    await manager.init();
 
     tbody.innerHTML = manager.getVacancies().map(v => `
         <tr>
@@ -152,51 +140,63 @@ function renderAdminTable() {
 
     if (window.lucide) lucide.createIcons();
 }
+window.renderAdminTable = renderAdminTable;
 
 // Admin Applications Rendering
-function renderAdminApplications() {
+async function renderAdminApplications() {
     const tbody = document.getElementById('adminApplicationBody');
     if (!tbody) return;
 
-    const applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
-    
-    if (applications.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No applications received yet.</td></tr>';
-        return;
+    try {
+        const querySnapshot = await getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc")));
+        const applications = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        
+        if (applications.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No applications received yet.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = applications.map(app => `
+            <tr>
+                <td>
+                    <div style="font-weight:700;">${app.name}</div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">DOB: ${app.dob}</div>
+                </td>
+                <td>${app.position}</td>
+                <td>${app.mobile}</td>
+                <td>${app.education}</td>
+                <td><span class="status-badge">${app.status}</span></td>
+                <td class="actions">
+                    <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
+                    <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
+                </td>
+            </tr>
+        `).join('');
+
+        // Store globally for viewApplication to work
+        window._latestApplications = applications;
+
+        if (window.lucide) lucide.createIcons();
+    } catch (e) {
+        console.error("Error loading applications:", e);
     }
-
-    tbody.innerHTML = applications.map(app => `
-        <tr>
-            <td>
-                <div style="font-weight:700;">${app.name}</div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">DOB: ${app.dob}</div>
-            </td>
-            <td>${app.position}</td>
-            <td>${app.mobile}</td>
-            <td>${app.education}</td>
-            <td><span class="status-badge">${app.status}</span></td>
-            <td class="actions">
-                <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
-                <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
-            </td>
-        </tr>
-    `).join('');
-
-    if (window.lucide) lucide.createIcons();
 }
+window.renderAdminApplications = renderAdminApplications;
 
-function deleteApplication(id) {
+async function deleteApplication(id) {
     if (confirm('Are you sure you want to delete this application?')) {
-        let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
-        applications = applications.filter(app => app.id !== id);
-        localStorage.setItem('solar_applications', JSON.stringify(applications));
-        renderAdminApplications();
+        try {
+            await deleteDoc(doc(db, "applications", id));
+            renderAdminApplications();
+        } catch (e) {
+            console.error("Error deleting application:", e);
+        }
     }
 }
+window.deleteApplication = deleteApplication;
 
 function viewApplication(id) {
-    const applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
-    const app = applications.find(a => a.id === id);
+    const app = window._latestApplications?.find(a => a.id === id);
     if (app) {
         alert(`
             FULL APPLICATION DETAILS:
@@ -208,13 +208,13 @@ function viewApplication(id) {
             Aadhar: ${app.aadhar}
             Mobile: ${app.mobile}
             Email: ${app.email}
-            Photo: ${app.photo || 'N/A'}
-            Aadhar Image: ${app.aadharImg || 'N/A'}
             Address: ${app.address}
-            Submitted: ${app.submittedAt}
+            Submitted: ${new Date(app.submittedAt).toLocaleString()}
+            User UID: ${app.userUid}
         `);
     }
 }
+window.viewApplication = viewApplication;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {

@@ -164,56 +164,81 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { auth, db, onAuthStateChanged, signOut, doc, getDocs, collection, query, orderBy } from './firebase-config.js';
+
         lucide.createIcons();
 
         // Check Authentication and Load Data
-        document.addEventListener('DOMContentLoaded', () => {
-            loadProfileData();
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loadProfileData(user);
+                loadApplicationHistory(user);
+            } else {
+                window.location.href = 'google-login.html';
+            }
         });
 
-        function loadProfileData() {
-            const email = localStorage.getItem('userEmail');
-            const isLoggedIn = localStorage.getItem('isUserLoggedIn');
-
-            if (!isLoggedIn || !email) {
-                window.location.href = 'google-login.html';
-                return;
-            }
-
-            // Get user specific data or defaults
-            const userData = JSON.parse(localStorage.getItem(`profile_${email}`)) || {
-                name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+        async function loadProfileData(user) {
+            // Update UI with Auth Data
+            document.getElementById('navUserEmail').textContent = user.email;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('detailEmailDisplay').textContent = user.email;
+            
+            // Use display name if available, otherwise email prefix
+            const displayName = user.displayName || user.email.split('@')[0].charAt(0).toUpperCase() + user.email.split('@')[0].slice(1);
+            document.getElementById('profileName').textContent = displayName;
+            document.getElementById('detailNameDisplay').textContent = displayName;
+            
+            // Try to get more info from localStorage tied to UID (or could use Firestore)
+            const userData = JSON.parse(localStorage.getItem(`profile_${user.uid}`)) || {
                 phone: '+91 98765 43210',
                 location: 'Ballia, Uttar Pradesh',
                 summary: "Dedicated professional with a strong interest in renewable energy. Experienced in technical installations and site management. Looking to contribute to Earth Light's mission of solar expansion in Uttar Pradesh."
             };
 
-            // Update UI
-            document.getElementById('navUserEmail').textContent = email;
-            document.getElementById('profileEmail').textContent = email;
-            document.getElementById('detailEmailDisplay').textContent = email;
-            
-            document.getElementById('profileName').textContent = userData.name;
-            document.getElementById('detailNameDisplay').textContent = userData.name;
             document.getElementById('detailPhoneDisplay').textContent = userData.phone;
             document.getElementById('detailLocationDisplay').textContent = userData.location;
             document.getElementById('detailSummaryDisplay').textContent = userData.summary;
             
-            // Randomize avatar based on name
-            const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${userData.name}`;
+            // Use Google Photo if available
+            const avatarUrl = user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${displayName}`;
             document.getElementById('profileImg').src = avatarUrl;
+            document.querySelector('.profile-indicator img').src = avatarUrl;
         }
 
-        function toggleEditModal(show) {
+        async function loadApplicationHistory(user) {
+            const historyList = document.querySelector('.history-list');
+            if (!historyList) return;
+
+            // In a real app, we'd fetch from Firestore: 
+            // const q = query(collection(db, "applications"), where("userUid", "==", user.uid));
+            
+            // For now, let's keep showing the static ones or fetch from local storage filtered by email
+            const apps = JSON.parse(localStorage.getItem('solar_applications')) || [];
+            const userApps = apps.filter(a => a.email === user.email);
+
+            if (userApps.length > 0) {
+                historyList.innerHTML = userApps.map(app => `
+                    <div class="history-item">
+                        <div class="job-info">
+                            <h5>${app.position}</h5>
+                            <p>Applied on: ${app.submittedAt}</p>
+                        </div>
+                        <span class="status-badge status-pending">${app.status}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        window.toggleEditModal = function(show) {
             const modal = document.getElementById('editProfileModal');
             modal.style.display = show ? 'block' : 'none';
             document.body.style.overflow = show ? 'hidden' : 'auto';
 
             if (show) {
-                // Populate form
-                const email = localStorage.getItem('userEmail');
-                const userData = JSON.parse(localStorage.getItem(`profile_${email}`)) || {
+                const user = auth.currentUser;
+                const userData = JSON.parse(localStorage.getItem(`profile_${user.uid}`)) || {
                     name: document.getElementById('detailNameDisplay').textContent,
                     phone: document.getElementById('detailPhoneDisplay').textContent,
                     location: document.getElementById('detailLocationDisplay').textContent,
@@ -229,7 +254,7 @@
 
         document.getElementById('editProfileForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const email = localStorage.getItem('userEmail');
+            const user = auth.currentUser;
             
             const newUserData = {
                 name: document.getElementById('editName').value,
@@ -238,24 +263,26 @@
                 summary: document.getElementById('editSummary').value
             };
 
-            localStorage.setItem(`profile_${email}`, JSON.stringify(newUserData));
-            loadProfileData();
-            toggleEditModal(false);
-            
-            // Re-render icons and indicators
+            localStorage.setItem(`profile_${user.uid}`, JSON.stringify(newUserData));
+            loadProfileData(user);
+            window.toggleEditModal(false);
             lucide.createIcons();
         });
 
-        function logout() {
-            localStorage.removeItem('userEmail');
-            localStorage.removeItem('isUserLoggedIn');
-            window.location.href = 'index.html';
+        window.logout = async function() {
+            try {
+                await signOut(auth);
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('isUserLoggedIn');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
         }
 
-        // Close modal on outside click
         window.onclick = function(event) {
             const modal = document.getElementById('editProfileModal');
-            if (event.target == modal) toggleEditModal(false);
+            if (event.target == modal) window.toggleEditModal(false);
         }
     </script>
 </body>

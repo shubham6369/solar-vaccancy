@@ -95,7 +95,9 @@
     </main>
 
     <script src="app.js"></script>
-    <script>
+    <script type="module">
+        import { auth, db, onAuthStateChanged, collection, addDoc } from './firebase-config.js';
+
         // Get position from URL
         const urlParams = new URLSearchParams(window.location.search);
         const position = urlParams.get('position');
@@ -104,11 +106,23 @@
             document.getElementById('applyPosition').value = position;
         }
 
-        document.getElementById('vacancyApplyForm').addEventListener('submit', function(e) {
+        // Auto-fill email if logged in
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('applEmail').value = user.email;
+                document.getElementById('applName').value = user.displayName || '';
+            }
+        });
+
+        document.getElementById('vacancyApplyForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const submitBtn = e.target.querySelector('button');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            const user = auth.currentUser;
             
             const applicationData = {
-                id: Date.now().toString(),
                 position: document.getElementById('applyPosition').value,
                 name: document.getElementById('applName').value,
                 dob: document.getElementById('applDob').value,
@@ -117,20 +131,29 @@
                 aadhar: document.getElementById('applAadhar').value,
                 mobile: document.getElementById('applMobile').value,
                 email: document.getElementById('applEmail').value,
-                photo: document.getElementById('applPhoto').files[0]?.name || 'Not uploaded',
-                aadharImg: document.getElementById('applAadharImg').files[0]?.name || 'Not uploaded',
                 status: 'Pending',
-                submittedAt: new Date().toLocaleString()
+                submittedAt: new Date().toISOString(),
+                userUid: user ? user.uid : 'guest'
             };
 
-            // In a real app we'd handle the file upload separately. 
-            // For now, we'll store the record in localstorage for the admin to see.
-            let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
-            applications.push(applicationData);
-            localStorage.setItem('solar_applications', JSON.stringify(applications));
+            try {
+                // Save to Firestore
+                const docRef = await addDoc(collection(db, "applications"), applicationData);
+                console.log("Application submitted with ID: ", docRef.id);
 
-            alert('Application submitted successfully! We will contact you soon.');
-            window.location.href = 'index.html';
+                // Fallback/Legacy: Also save to localStorage for immediate admin view if not yet migrated
+                let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
+                applications.push({ ...applicationData, id: docRef.id, submittedAt: new Date().toLocaleString() });
+                localStorage.setItem('solar_applications', JSON.stringify(applications));
+
+                alert('Application submitted successfully! Our team will contact you soon.');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert('Submission failed. Please try again.');
+                submitBtn.textContent = 'Submit Application';
+                submitBtn.disabled = false;
+            }
         });
     </script>
 </body>

@@ -51,21 +51,38 @@
         </div>
     </div>
 
-    <script>
-        document.getElementById('googleLoginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            // Save user session
-            localStorage.setItem('userEmail', email);
-            localStorage.setItem('isUserLoggedIn', 'true');
-            // Redirect to profile
-            window.location.href = 'profile.html';
-        });
+    <script type="module">
+        import { auth, googleProvider, signInWithPopup } from './firebase-config.js';
 
-        document.querySelector('.google-auth-btn').addEventListener('click', function() {
-            localStorage.setItem('userEmail', 'angad.prajapati@gmail.com');
-            localStorage.setItem('isUserLoggedIn', 'true');
-            window.location.href = 'profile.html';
+        // Real Google Sign-in handler
+        const googleAuthBtn = document.querySelector('.google-auth-btn');
+        const nextBtn = document.querySelector('.btn-google-next');
+
+        const handleAuth = async () => {
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                // The signed-in user info.
+                const user = result.user;
+                console.log('Login Success:', user);
+                
+                // Save session for UI consistency (optional legacy support)
+                localStorage.setItem('userEmail', user.email);
+                localStorage.setItem('isUserLoggedIn', 'true');
+                
+                // Redirect to profile
+                window.location.href = 'profile.html';
+            } catch (error) {
+                console.error('Login Error:', error);
+                alert('Login failed: ' + error.message);
+            }
+        };
+
+        googleAuthBtn.addEventListener('click', handleAuth);
+        
+        // Mock Form Submission for "Next" button too
+        document.getElementById('googleLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleAuth();
         });
     </script>
 </body>
