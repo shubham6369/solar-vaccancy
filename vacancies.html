@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Registration & Vacancies | Earth Light Solar</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .vacancies-sc { padding: 6rem 0; background: #fff; }
+        @media (max-width: 768px) { .criteria-container { grid-template-columns: 1fr !important; } }
+    </style>
+</head>
+<body>
+    <header class="utl-header">
+        <div class="header-top">
+            <div class="container top-flex">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Earth Light Logo" class="nav-logo-img">
+                    <span class="brand-title">EARTH LIGHT SOLAR</span>
+                </div>
+                <div class="call-action">
+                    <i data-lucide="phone-call"></i>
+                    <div>
+                        <span>Sales Helpline:</span>
+                        <strong>+91 9250 885 885</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="utl-nav">
+            <div class="container nav-flex">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="vacancies.html" class="active" style="background: #22c55e; color: #fff; padding: 0.3rem 0.8rem; border-radius: 4px; font-weight: 600;">Register</a></li>
+                    <li><a href="index.html#product-range">Products</a></li>
+                    <li><a href="index.html#packages">Deals</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="apply.html">Installation</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="apply.html?dealership=1">Dealership</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Job Vacancies & Registration Section -->
+        <section class="vacancies-sc">
+            <div class="container">
+                <div class="section-center animate-up" style="text-align: center; margin-bottom: 3rem;">
+                    <span class="badge blue" style="background: #e0f2fe; color: #0284c7; padding: 0.3rem 0.8rem; border-radius: 30px; font-size: 0.85rem; font-weight: 600;">Available Positions</span>
+                    <h2 class="section-title" style="color: var(--navy); font-size: 2.5rem; font-weight: 800; margin-top: 0.5rem; text-transform: none;">Registration & Job Application</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0.5rem auto 0;">Select your role below to apply directly to join Earthlights Solar.</p>
+                </div>
+                
+                <div class="package-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem;">
+                    <div class="package-card" style="border-top: 4px solid #e31e24; text-align: center; padding: 2rem;">
+                        <i data-lucide="wrench" style="width: 45px; height: 45px; color: #e31e24; margin: 0 auto 1rem;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--navy);">Solar Technician</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">Required for Solar plant installation and maintenance works.</p>
+                        <a href="apply.html?position=Solar%20Technician" class="btn-saffron small" style="width: 100%; justify-content: center;">Apply Now</a>
+                    </div>
+                    
+                    <div class="package-card" style="border-top: 4px solid #22c55e; text-align: center; padding: 2rem;">
+                        <i data-lucide="briefcase" style="width: 45px; height: 45px; color: #22c55e; margin: 0 auto 1rem;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--navy);">Solar Supervisor</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">Site supervision and team management for installations.</p>
+                        <a href="apply.html?position=Solar%20Supervisor" class="btn-saffron small" style="width: 100%; justify-content: center;">Apply Now</a>
+                    </div>
+                    
+                    <div class="package-card featured" style="border-top: 4px solid #3b82f6; text-align: center; padding: 2rem;">
+                        <i data-lucide="hard-hat" style="width: 45px; height: 45px; color: #3b82f6; margin: 0 auto 1rem;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--navy);">Solar Engineer</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">System designing, energy mapping, and technical audits.</p>
+                        <a href="apply.html?position=Solar%20Engineer" class="btn-saffron small" style="width: 100%; justify-content: center;">Apply Now</a>
+                    </div>
+                    
+                    <div class="package-card" style="border-top: 4px solid #f97316; text-align: center; padding: 2rem;">
+                        <i data-lucide="map-pin" style="width: 45px; height: 45px; color: #f97316; margin: 0 auto 1rem;"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--navy);">District Coordinator</h3>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">Sales, dealership relations, and coordination locally.</p>
+                        <a href="apply.html?position=District%20Coordinator" class="btn-saffron small" style="width: 100%; justify-content: center;">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Eligibility & Selection Criteria -->
+                <div class="criteria-container" style="margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                    
+                    <!-- Eligibility & Fees -->
+                    <div style="background: #f8fafc; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0;">
+                         <h3 style="color: var(--navy); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="award" style="color: #0284c7; width: 22px; height: 22px;"></i> Eligibility Criteria & Fees</h3>
+                         <div style="overflow-x: auto;">
+                              <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                                   <thead>
+                                        <tr style="border-bottom: 2px solid #e2e8f0;">
+                                             <th style="padding: 0.8rem 0.5rem; color: #475569; font-weight: 600;">Post Name</th>
+                                             <th style="padding: 0.8rem 0.5rem; color: #475569; font-weight: 600;">Eligibility</th>
+                                             <th style="padding: 0.8rem 0.5rem; color: #475569; font-weight: 600;">Age Limit</th>
+                                             <th style="padding: 0.8rem 0.5rem; color: #475569; font-weight: 600;">Fee</th>
+                                        </tr>
+                                   </thead>
+                                   <tbody>
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                             <td style="padding: 0.8rem 0.5rem; font-weight: 600; color: var(--navy);">Solar Tech</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b;">ITI Any Stream</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b; font-weight: 600;">18-35 Years</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #e31e24; font-weight: 700;">₹ 250</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                             <td style="padding: 0.8rem 0.5rem; font-weight: 600; color: var(--navy);">Solar Engineer</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b;">Diploma</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b; font-weight: 600;">18-40 Years</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #e31e24; font-weight: 700;">₹ 350</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                                             <td style="padding: 0.8rem 0.5rem; font-weight: 600; color: var(--navy);">Supervisor</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b;">12th Pass</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b; font-weight: 600;">18-40 Years</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #e31e24; font-weight: 700;">₹ 250</td>
+                                        </tr>
+                                        <tr>
+                                             <td style="padding: 0.8rem 0.5rem; font-weight: 600; color: var(--navy);">District Coordinator</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b;">Bachelor Degree</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #64748b; font-weight: 600;">18-40 Years</td>
+                                             <td style="padding: 0.8rem 0.5rem; color: #e31e24; font-weight: 700;">₹ 350</td>
+                                        </tr>
+                                   </tbody>
+                              </table>
+                         </div>
+                    </div>
+
+                    <!-- Selection Process -->
+                    <div style="background: #fff; border-radius: 12px; padding: 2rem; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
+                        <h3 style="color: var(--navy); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="color: #22c55e; width: 22px; height: 22px;"></i> Post Selection Process</h3>
+                        <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1rem;">
+                            <li style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; color: #334155; font-weight: 600;"><span style="color: #22c55e; font-size: 1.2rem;">★</span> Merit Based</li>
+                            <li style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; color: #334155; font-weight: 600;"><span style="color: #22c55e; font-size: 1.2rem;">★</span> Skill Test</li>
+                            <li style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; color: #334155; font-weight: 600;"><span style="color: #22c55e; font-size: 1.2rem;">★</span> Document Verification</li>
+                            <li style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; color: #334155; font-weight: 600;"><span style="color: #22c55e; font-size: 1.2rem;">★</span> Medical Fitness Test</li>
+                            <li style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.05rem; color: #334155; font-weight: 600;"><span style="color: #22c55e; font-size: 1.2rem;">★</span> Final Selection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="utl-footer" style="padding: 3rem 0; background: var(--navy); color: #fff; text-align: center;">
+        <div class="container">
+            <h3 style="margin-bottom: 0.5rem;">Earth Light Solar</h3>
+            <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Mishrauli, Garwar, Ballia, UP - 277121</p>
+            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 1rem;">&copy; 2026 Earth Light. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
