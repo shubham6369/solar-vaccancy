@@ -8,7 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-    <header class="utl-header">
+<body style="background: #f8fafc;">
+    <header class="earthlights-header">
         <div class="header-top">
             <div class="container top-flex">
                 <div class="logo">
@@ -25,7 +26,7 @@
             </div>
         </div>
         
-        <nav class="utl-nav">
+        <nav class="earthlights-nav">
             <div class="container nav-flex">
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
@@ -38,8 +39,8 @@
     </header>
 
     <main class="container" style="padding: 5rem 0 5rem;">
-        <div class="glass-panel" style="max-width: 800px; margin: 0 auto; background: white;">
-            <h1 id="applyTitle" style="margin-bottom: 2rem; color: var(--primary);">Application Form</h1>
+        <div class="glass-panel animate-up" style="max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%); padding: 3rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(14, 165, 233, 0.2); border: 1px solid rgba(14, 165, 233, 0.3);">
+            <h1 id="applyTitle" style="margin-bottom: 2rem; color: #0284c7; font-weight: 800;">Application Form</h1>
             <form id="vacancyApplyForm" class="grid-form">
                 <input type="hidden" id="applyPosition">
                 
@@ -50,7 +51,7 @@
                     </div>
                     <div class="form-group">
                         <label>Date of Birth</label>
-                        <input type="date" id="applDob" required>
+                        <input type="text" id="applDob" required placeholder="DD / MM / YYYY" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" style="padding: 1rem; border-radius: 8px; border: 1px solid rgba(14, 165, 233, 0.2);">
                     </div>
                 </div>
 
@@ -130,6 +131,14 @@
             }
         });
 
+        // Auto Slash for Date of Birth Typing
+        document.getElementById('applDob').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+            if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+            if (v.length > 5) v = v.slice(0, 5) + '/' + v.slice(5);
+            e.target.value = v;
+        });
+
         document.getElementById('vacancyApplyForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const submitBtn = e.target.querySelector('button');
@@ -173,7 +182,7 @@
         });
     </script>
 
-    <footer class="utl-footer">
+    <footer class="earthlights-footer">
         <div class="container footer-flex">
             <div class="f-info">
                 <h3>Earth Light Solar</h3>

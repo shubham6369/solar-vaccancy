@@ -268,6 +268,20 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAdminTable();
     renderAdminApplications();
 
+    // Intersection Observer for Animations
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-up, .animate-fade').forEach(el => {
+        observer.observe(el);
+    });
+
     // Handle User Auth Navigation with Firebase Listener
     const navUserLink = document.querySelector('.nav-user');
     if (navUserLink) {

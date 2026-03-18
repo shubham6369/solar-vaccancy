@@ -1,7 +1,7 @@
 :root {
-    --primary: #ed1c24; /* UTL Bold Red */
+    --primary: #ed1c24; /* Earthlights Bold Red */
     --primary-dark: #cc0000;
-    --secondary: #f7941d; /* UTL Orange */
+    --secondary: #f7941d; /* Earthlights Orange */
     --accent: #25d366; /* WhatsApp Green */
     --navy: #1a1a1a; /* Dark Text */
     --saffron: #ed1c24; /* Replaced with Bold Red */
@@ -893,9 +893,9 @@ footer {
     border-color: #ff5252;
 }
 
-/* --- UTL SOLAR BRAND IDENTITY --- */
+/* --- Earthlights SOLAR BRAND IDENTITY --- */
 
-.utl-header {
+.earthlights-header {
     background: #fff;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     position: sticky;
@@ -934,7 +934,7 @@ footer {
     color: var(--primary);
 }
 
-.utl-nav {
+.earthlights-nav {
     padding: 0.4rem 0;
 }
 
@@ -968,7 +968,7 @@ footer {
 .btn-enquiry:hover { background: var(--primary-dark); transform: translateY(-2px); }
 
 /* Hero Section */
-.utl-hero {
+.earthlights-hero {
     background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%), url('images/hero-bg.jpg');
     background-size: cover;
     background-position: center;
@@ -1055,7 +1055,7 @@ footer {
 .btn-submit-red:hover { background: var(--primary-dark); }
 
 /* Product Range */
-.utl-products { padding: 8rem 0; background: #fff; }
+.earthlights-products { padding: 8rem 0; background: #fff; }
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 
 .product-card {
@@ -1094,21 +1094,21 @@ footer {
 .comparison { padding: 8rem 0; background: #f8f9fa; }
 .table-container { max-width: 900px; margin: 4rem auto 0; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.05); }
 
-.utl-table { width: 100%; border-collapse: collapse; }
-.utl-table th, .utl-table td { padding: 1.8rem; text-align: left; border-bottom: 1px solid #eee; }
-.utl-table th { background: #f1f1f1; color: var(--navy); font-weight: 900; text-transform: uppercase; font-size: 0.9rem; }
-.utl-table td.highlight-red { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
-.utl-table th.highlight-red { background: var(--primary); color: #fff; }
+.earthlights-table { width: 100%; border-collapse: collapse; }
+.earthlights-table th, .earthlights-table td { padding: 1.8rem; text-align: left; border-bottom: 1px solid #eee; }
+.earthlights-table th { background: #f1f1f1; color: var(--navy); font-weight: 900; text-transform: uppercase; font-size: 0.9rem; }
+.earthlights-table td.highlight-red { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
+.earthlights-table th.highlight-red { background: var(--primary); color: #fff; }
 
 /* Trust Banner */
-.trust-banner { background: var(--primary); color: #fff; padding: 5rem 0; }
+.trust-banner { background: linear-gradient(135deg, #a7f3d0, #6ee7b7); color: #064e3b; padding: 1.5rem 0; }
 .trust-grid { display: flex; justify-content: space-around; text-align: center; }
 .trust-item i { font-size: 3.5rem; margin-bottom: 1.5rem; }
 .trust-item h4 { font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; }
 .trust-item p { opacity: 0.9; font-weight: 600; }
 
 /* Footer */
-.utl-footer { background: var(--navy); color: #fff; padding: 6rem 0 2rem; }
+.earthlights-footer { background: var(--navy); color: #fff; padding: 6rem 0 2rem; }
 .footer-flex { display: flex; justify-content: space-between; margin-bottom: 5rem; }
 .f-info h3 { font-size: 2rem; font-weight: 900; color: var(--primary); margin-bottom: 1.5rem; }
 .f-info p { opacity: 0.7; margin-bottom: 0.5rem; font-size: 1rem; }
@@ -1117,7 +1117,7 @@ footer {
 .f-links a { color: #fff; opacity: 0.6; text-decoration: none; font-weight: 600; }
 .f-links a:hover { opacity: 1; color: var(--primary); }
 
-.f-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; opacity: 0.5; }
+.f-bottom { text-align: center; font-size: 0.9rem; opacity: 0.5; }
 
 /* WhatsApp Floating */
 .whatsapp-btn {
@@ -1149,3 +1149,136 @@ footer {
     .footer-flex { flex-direction: column; gap: 4rem; text-align: center; }
     .nav-links { display: none; }
 }
+
+/* --- JOB & PACKAGE CARDS SHADOW & LIFT --- */
+.package-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1.0);
+}
+
+.package-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2) !important;
+}
+
+/* --- SOLAR PRODUCT CARDS 3D EFFECT --- */
+.product-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    border: none !important; /* Clear any residual border node streams */
+}
+
+.product-card:hover {
+    transform: translateY(-12px) rotateX(3deg) rotateY(-2deg);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.1) !important;
+}
+
+.product-card img {
+    transition: all 0.5s ease;
+    transform: translateZ(5px);
+}
+
+.product-card:hover img {
+    transform: translateZ(25px) scale(1.02);
+}
+
+.product-card h3 {
+    transition: all 0.4s ease;
+    transform: translateZ(10px);
+}
+
+.product-card:hover h3 {
+    transform: translateZ(30px);
+}
+
+.btn-blue {
+    background: #0ea5e9; /* Sky Blue */
+    color: #fff !important;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-blue:hover { background: #0284c7; }
+
+/* === BUTTONS ANIMATIONS SYSTEM === */
+.btn-saffron, .btn-submit-red, .btn-primary, .btn-glow, .btn-apply, .btn-outline-red, .btn-blue {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-saffron:hover, .btn-submit-red:hover, .btn-primary:hover, .btn-glow:hover, .btn-apply:hover, .btn-outline-red:hover, .btn-blue:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+}
+
+/* Shine Hover effect */
+.btn-saffron::after, .btn-submit-red::after, .btn-primary::after, .btn-glow::after, .btn-apply::after, .btn-outline-red::after, .btn-blue::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+}
+
+.btn-saffron:hover::after, .btn-submit-red:hover::after, .btn-primary:hover::after, .btn-glow:hover::after, .btn-apply:hover::after, .btn-outline-red:hover::after, .btn-blue:hover::after {
+    left: 125%;
+}
+
+/* === ANIMATIONS SYSTEM === */
+.animate-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1.0);
+}
+
+.animate-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-fade {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.animate-fade.show {
+    opacity: 1;
+}
+
+/* Fade In Directionals */
+.animate-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: 0.8s ease-out;
+}
+.animate-left.show { opacity: 1; transform: translateX(0); }
+
+.animate-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: 0.8s ease-out;
+}
+.animate-right.show { opacity: 1; transform: translateX(0); }
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.6s; }
