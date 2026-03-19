@@ -197,8 +197,21 @@ async function renderAdminApplications() {
         const querySnapshot = await getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc")));
         const applications = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         
+        // Calculate Stats
+        const stats = { Total: applications.length, Selected: 0, Pending: 0, Rejected: 0 };
+        applications.forEach(app => {
+            const status = app.status || 'Pending';
+            if (stats[status] !== undefined) stats[status]++;
+        });
+
+        // Update Stats DOM
+        if (document.getElementById('statTotal')) document.getElementById('statTotal').innerText = stats.Total;
+        if (document.getElementById('statSelected')) document.getElementById('statSelected').innerText = stats.Selected;
+        if (document.getElementById('statPending')) document.getElementById('statPending').innerText = stats.Pending;
+        if (document.getElementById('statRejected')) document.getElementById('statRejected').innerText = stats.Rejected;
+
         if (applications.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No applications received yet.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications received yet.</td></tr>';
             return;
         }
 
@@ -212,7 +225,14 @@ async function renderAdminApplications() {
                 <td>${app.mobile}</td>
                 <td>${app.education}</td>
                 <td><span style="color: ${app.paymentId ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentId ? 'Paid' : 'Unpaid'}</span></td>
-                <td><span class="status-badge">${app.status}</span></td>
+                <td>
+                    <select onchange="updateAppStatus('${app.id}', this.value)" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: #1e293b; color: #fff; font-size: 0.85rem;">
+                        <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>Pending</option>
+                        <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+                        <option value="Selected" ${app.status === 'Selected' ? 'selected' : ''}>Selected</option>
+                        <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                    </select>
+                </td>
                 <td class="actions">
                     <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
                     <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
@@ -229,6 +249,18 @@ async function renderAdminApplications() {
     }
 }
 window.renderAdminApplications = renderAdminApplications;
+
+async function updateAppStatus(id, newStatus) {
+    try {
+        const appRef = doc(db, "applications", id);
+        await updateDoc(appRef, { status: newStatus });
+        renderAdminApplications(); // Refresh table and stats
+    } catch (e) {
+        console.error("Error updating application status:", e);
+        alert("Failed to update status.");
+    }
+}
+window.updateAppStatus = updateAppStatus;
 
 async function deleteApplication(id) {
     if (confirm('Are you sure you want to delete this application?')) {
