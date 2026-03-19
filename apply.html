@@ -107,7 +107,6 @@
                         <input type="file" id="applResume" required accept=".pdf,.doc,.docx">
                     </div>
                 </div>
-
                 <div style="margin-top: 2rem;">
                     <button type="submit" class="btn-glow" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">Submit Application</button>
                 </div>
@@ -115,17 +114,51 @@
         </div>
     </main>
 
-    <script src="app.js"></script>
-    <script type="module">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <script src="app.js"></script>
+        <script type="module">
         import { auth, db, onAuthStateChanged, collection, addDoc } from './firebase-config.js';
+
+        // --- Razorpay Setup ---
+        // REPLACE THIS with your Razorpay Key ID from dashboard setting (starts with rzp_live_ or rzp_test_)
+        const RAZORPAY_KEY = 'rzp_test_ST3OJgunsRI6xI'; 
+
+        const FEE_MAP = {
+            'solar technician': 250,
+            'solar supervisor': 250,
+            'solar engineer': 350,
+            'district coordinator': 350
+        };
 
         // Get position from URL
         const urlParams = new URLSearchParams(window.location.search);
-        const position = urlParams.get('position');
-        if (position) {
-            document.getElementById('applyTitle').textContent = `Apply for ${position}`;
-            document.getElementById('applyPosition').value = position;
-        }
+        let position = urlParams.get('position') || 'Solar General';
+        
+        // Render Position Title
+        document.getElementById('applyTitle').textContent = `Apply for ${position}`;
+        document.getElementById('applyPosition').value = position;
+
+        // Render Fee Panel dynamically
+        const normPos = position.trim().toLowerCase();
+        const feeAmount = FEE_MAP[normPos] || 250; // default 250 fallback
+
+        const breakdown = document.createElement('div');
+        breakdown.id = "feeBreakdown";
+        breakdown.style = "background: #fff; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; border: 1px solid rgba(14, 165, 233, 0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.03);";
+        breakdown.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Outfit', sans-serif;">
+                <div>
+                    <strong style="color: var(--navy); font-size: 1.1rem;">Application Registration Fee:</strong>
+                    <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Post: ${position}</div>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: #ef4444;">₹ ${feeAmount}</div>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 0.8rem;">
+                * Secure payment processed independently via Razorpay.
+            </div>
+        `;
+        const form = document.getElementById('vacancyApplyForm');
+        form.insertBefore(breakdown, form.querySelector('div[style*="margin-top: 2rem"]'));
 
         // Auto-fill email if logged in
         onAuthStateChanged(auth, (user) => {
@@ -143,13 +176,57 @@
             e.target.value = v;
         });
 
-        document.getElementById('vacancyApplyForm').addEventListener('submit', async function(e) {
+        form.addEventListener('submit', function(e) {
             e.preventDefault();
+            
             const submitBtn = e.target.querySelector('button');
-            submitBtn.textContent = 'Submitting...';
+            submitBtn.textContent = 'Opening Payment...';
             submitBtn.disabled = true;
 
+            const name = document.getElementById('applName').value;
+            const mobile = document.getElementById('applMobile').value;
+            const email = document.getElementById('applEmail').value;
+
+            // Trigger Razorpay Modal
+            var options = {
+                "key": RAZORPAY_KEY, 
+                "amount": feeAmount * 100, // Amount is in currency subunits
+                "currency": "INR",
+                "name": "Earth Light Solar",
+                "description": `Application Fee for ${position}`,
+                "image": "images/logo.png",
+                "handler": async function (response) {
+                    submitBtn.textContent = 'Saving Application...';
+                    await saveApplicationData(response.razorpay_payment_id);
+                },
+                "prefill": {
+                    "name": name,
+                    "email": email,
+                    "contact": mobile
+                },
+                "theme": { "color": "#0ea5e9" }, // Match template blue accents
+                "modal": {
+                    "ondismiss": function() {
+                         submitBtn.textContent = 'Submit Application';
+                         submitBtn.disabled = false;
+                    }
+                }
+            };
+
+            if (RAZORPAY_KEY === 'YOUR_RAZORPAY_KEY') {
+                alert('Razorpay Payment Key has not been set up yet. Please provide a valid Key ID to trigger payments.');
+                submitBtn.textContent = 'Submit Application';
+                submitBtn.disabled = false;
+                return;
+            }
+
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        });
+
+        async function saveApplicationData(paymentId) {
             const user = auth.currentUser;
+            const submitBtn = document.querySelector('#vacancyApplyForm button');
             
             const applicationData = {
                 position: document.getElementById('applyPosition').value,
@@ -161,29 +238,29 @@
                 mobile: document.getElementById('applMobile').value,
                 email: document.getElementById('applEmail').value,
                 status: 'Pending',
+                paymentId: paymentId,
+                paymentAmount: feeAmount,
                 submittedAt: new Date().toISOString(),
                 userUid: user ? user.uid : 'guest'
             };
 
             try {
-                // Save to Firestore
                 const docRef = await addDoc(collection(db, "applications"), applicationData);
                 console.log("Application submitted with ID: ", docRef.id);
 
-                // Fallback/Legacy: Also save to localStorage for immediate admin view if not yet migrated
                 let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
                 applications.push({ ...applicationData, id: docRef.id, submittedAt: new Date().toLocaleString() });
                 localStorage.setItem('solar_applications', JSON.stringify(applications));
 
-                alert('Application submitted successfully! Our team will contact you soon.');
+                alert('Application & Payment submitted successfully!');
                 window.location.href = 'index.html';
             } catch (error) {
                 console.error("Error adding document: ", error);
-                alert('Submission failed. Please try again.');
+                alert('Submission failed saving. Contact support with payment ID: ' + paymentId);
                 submitBtn.textContent = 'Submit Application';
                 submitBtn.disabled = false;
             }
-        });
+        }
     </script>
 
     <footer class="earthlights-footer">

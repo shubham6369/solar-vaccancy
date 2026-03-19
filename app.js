@@ -211,6 +211,7 @@ async function renderAdminApplications() {
                 <td>${app.position}</td>
                 <td>${app.mobile}</td>
                 <td>${app.education}</td>
+                <td><span style="color: ${app.paymentId ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentId ? 'Paid' : 'Unpaid'}</span></td>
                 <td><span class="status-badge">${app.status}</span></td>
                 <td class="actions">
                     <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
