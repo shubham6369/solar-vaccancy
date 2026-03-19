@@ -1140,14 +1140,206 @@ footer {
 .whatsapp-btn:hover { transform: scale(1.1) rotate(15deg); }
 
 /* Responsive Adjustments */
+/* --- COMPREHENSIVE RESPONSIVE DESIGN --- */
+
+/* Navigation Menu Toggle (Hidden by Default) */
+.menu-toggle { display: none; }
+.menu-checkbox { display: none; }
+
 @media (max-width: 992px) {
-    .hero-split { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
-    .hero-sales-text h1 { font-size: 3rem; }
-    .hero-stats { justify-content: center; flex-wrap: wrap; }
-    .product-grid { grid-template-columns: 1fr; }
-    .trust-grid { flex-direction: column; gap: 4rem; }
-    .footer-flex { flex-direction: column; gap: 4rem; text-align: center; }
-    .nav-links { display: none; }
+    /* Header & Navigation */
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 2rem;
+        color: var(--primary);
+        padding: 0.5rem;
+    }
+    
+    .nav-flex {
+        display: flex;
+        justify-content: space-between !important;
+        align-items: center;
+        width: 100%;
+        position: relative;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+        border-top: 1px solid #f1f5f9;
+        z-index: 1000;
+        padding: 0.5rem 0;
+    }
+    
+    .nav-links li {
+        width: 100%;
+    }
+    
+    .nav-links li:last-child {
+        margin-left: 0 !important; /* Reset margin-left: auto */
+        padding: 0.8rem 1.5rem;
+        text-align: center;
+    }
+    
+    .nav-links li a {
+        display: block;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 1rem;
+        width: 100%;
+        font-weight: 700;
+    }
+    
+    .nav-links li a:hover {
+        background: #f8fafc;
+    }
+    
+    /* Pure CSS Toggle Hack */
+    .menu-checkbox:checked ~ .nav-links {
+        display: flex !important;
+    }
+
+    /* Layout Sections */
+    .hero-split { 
+        grid-template-columns: 1fr; 
+        gap: 3rem; 
+        text-align: center; 
+    }
+    
+    .hero-sales-text h1 { 
+        font-size: 2.8rem; 
+    }
+    
+    .hero-stats { 
+        justify-content: center; 
+        flex-wrap: wrap; 
+        gap: 1.5rem;
+    }
+    
+    .product-grid { 
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+    
+    .trust-grid { 
+        flex-direction: column; 
+        gap: 2.5rem; 
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    /* Top Bar */
+    .top-flex {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+    
+    .call-action {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Modal Adjustment */
+    .modal-content {
+        padding: 2rem 1.5rem;
+        margin: 1rem auto;
+        width: 95%;
+    }
+
+    /* Section Headers */
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Table Fix */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 8px;
+    }
+    
+    .earthlights-table th, .earthlights-table td {
+        padding: 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    /* About Section */
+    .glass-panel {
+        padding: 2rem 1.5rem;
+    }
+    
+    .about-content h2 {
+        font-size: 2rem !important;
+    }
+    
+    .hindi-note {
+        font-size: 1.3rem;
+    }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center !important;
+        gap: 2.5rem;
+    }
+    
+    .earthlights-footer {
+         padding: 3rem 0;
+    }
+    
+    .f-links {
+         align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-sales-text h1 { 
+        font-size: 2.2rem; 
+    }
+    
+    .red-banner-box {
+        padding: 1rem 1.5rem !important;
+        font-size: 1.4rem !important;
+    }
+    
+    .diagram-contain {
+        padding: 1rem !important;
+    }
+    
+    .whatsapp-btn {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-btn i {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+    
+    .brand-title {
+        font-size: 1.2rem;
+    }
 }
 
 /* --- JOB & PACKAGE CARDS SHADOW & LIFT --- */
