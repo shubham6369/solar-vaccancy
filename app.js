@@ -87,7 +87,7 @@ async function renderLandingVacancies() {
     await manager.init();
 
     grid.innerHTML = manager.getVacancies().map(v => `
-        <div class="vacancy-card" data-aos="fade-up">
+        <div class="vacancy-card swiper-slide" data-aos="fade-up">
             <div class="card-header">
                 <i data-lucide="${v.icon || 'sun'}"></i>
                 <h3>${v.title}</h3>
@@ -102,6 +102,28 @@ async function renderLandingVacancies() {
     `).join('');
 
     if (window.lucide) lucide.createIcons();
+
+    // Initialize Swiper after rendering
+    if (typeof Swiper !== 'undefined') {
+        new Swiper('.mySwiperVacancies', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+                1200: { slidesPerView: 3 }
+            }
+        });
+    }
 }
 
 window.renderLandingVacancies = renderLandingVacancies;

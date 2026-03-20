@@ -1,0 +1,2 @@
+origin	https://github.com/shubham6369/solar-vaccancy.git (fetch)
+origin	https://github.com/shubham6369/solar-vaccancy.git (push)

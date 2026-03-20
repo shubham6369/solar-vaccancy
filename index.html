@@ -8,6 +8,68 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        .earthlights-hero {
+            position: relative; /* Ensure anchor */
+        }
+        .hero-banner-notice {
+            position: absolute;
+            top: 4.5rem;
+            right: 0;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            padding: 3.5rem 1.5rem;
+            border-radius: 16px 0 0 16px;
+            box-shadow: -8px 12px 40px rgba(239, 68, 68, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 99;
+            width: 220px;
+        }
+        .hero-banner-notice i {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            color: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .hero-banner-notice .text h4 {
+            font-size: 0.92rem;
+            color: #ffffff;
+            margin: 0 0 0.1rem;
+            font-weight: 800;
+        }
+        .hero-banner-notice .text p {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.9);
+            margin: 0;
+        }
+        .hero-banner-notice:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 45px rgba(239,68,68,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-banner-notice {
+                position: relative;
+                top: unset;
+                right: unset;
+                margin: 0 auto 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="earthlights-header">
@@ -47,7 +109,15 @@
     </header>
 
     <main>
+
+
         <section id="hero" class="earthlights-hero">
+            <div class="hero-banner-notice" onclick="openNotifyModal()">
+                <i data-lucide="bell"></i>
+                <div class="text">
+                    <h4>Special Announcements</h4>
+                </div>
+            </div>
             <div class="container hero-split">
                 <div class="hero-sales-text animate-up">
                     <h1 style="font-size: 3rem; line-height: 1.2;">Install Earthlights Solar Power Plant and <br><span>Lacs will be save</span></h1>
@@ -55,6 +125,9 @@
                     <div class="hero-stats">
                         <div class="stat"><i data-lucide="shield-check"></i> 100+ Happy Clients</div>
                         <div class="stat"><i data-lucide="zap"></i> 1MW+ Capacity Installed</div>
+                    </div>
+                    <div class="hero-actions" style="margin-top: 2rem;">
+                        <a href="apply.html" class="btn-enquiry" style="display: inline-block;">Apply Now</a>
                     </div>
                 </div>
                 <!-- Form removed -->
@@ -65,29 +138,21 @@
 
         <!-- Packages removed -->
 
-        <!-- Why Choose Us Trust Markers -->
-        <section class="trust-banner">
-            <div class="container trust-grid">
-                <div class="trust-item animate-up">
-                    <i data-lucide="award"></i>
-                    <div>
-                        <h4>#1 IN BALLIA</h4>
-                        <p>Most Trusted Solar Partner</p>
-                    </div>
+
+
+        <!-- Hiring Slider Section -->
+        <section id="hiring" class="vacancies" style="background: #f8fafc; padding: 0 0 4rem; border-bottom: 1px solid #e2e8f0;">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 class="section-title" style="margin-bottom: 0.5rem; color: var(--navy); font-size: 2.5rem; font-weight: 800;">WE ARE HIRING</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Build your career with Earth Light Solar. Join our mission to power homes sustainably.</p>
                 </div>
-                <div class="trust-item animate-up" style="animation-delay: 0.1s;">
-                    <i data-lucide="badge-check"></i>
-                    <div>
-                        <h4>GOVT APPROVED</h4>
-                        <p>Verified Vendor for Subsidy</p>
+                <!-- Swiper Container -->
+                <div class="swiper mySwiperVacancies" style="padding-bottom: 3rem;">
+                    <div id="vacancyGrid" class="swiper-wrapper">
+                        <!-- Populated by app.js -->
                     </div>
-                </div>
-                <div class="trust-item animate-up" style="animation-delay: 0.2s;">
-                    <i data-lucide="headset"></i>
-                    <div>
-                        <h4>EXPERT SUPPORT</h4>
-                        <p>24/7 After-Sales Service</p>
-                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </section>
@@ -240,7 +305,61 @@
                 </div>
             </div>
         </section>
+
+
+        <!-- Why Choose Us Trust Markers -->
+        <section class="trust-banner">
+            <div class="container trust-grid">
+                <div class="trust-item animate-up">
+                    <i data-lucide="award"></i>
+                    <div>
+                        <h4>#1 IN BALLIA</h4>
+                        <p>Most Trusted Solar Partner</p>
+                    </div>
+                </div>
+                <div class="trust-item animate-up" style="animation-delay: 0.1s;">
+                    <i data-lucide="badge-check"></i>
+                    <div>
+                        <h4>GOVT APPROVED</h4>
+                        <p>Verified Vendor for Subsidy</p>
+                    </div>
+                </div>
+                <div class="trust-item animate-up" style="animation-delay: 0.2s;">
+                    <i data-lucide="headset"></i>
+                    <div>
+                        <h4>EXPERT SUPPORT</h4>
+                        <p>24/7 After-Sales Service</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Notification Announcements Modal -->
+    <div id="notifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNotifyModal()">&times;</span>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="icon-circle" style="background: #ef4444; color: white; margin-bottom: 1rem;">
+                    <i data-lucide="bell"></i>
+                </div>
+                <h2>Announcements & Updates</h2>
+                <p>Stay updated with our latest offers & solar schemes</p>
+            </div>
+            <div class="notify-list" style="margin-top: 1.5rem;">
+                <div class="notify-item" style="padding: 1.2rem; border-bottom: 1px solid #f1f5f9;">
+                    <span class="date" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">MARCH 20, 2026</span>
+                    <h4 style="margin: 0.4rem 0 0.2rem; color: var(--navy); font-size: 1rem;">PM Surya Ghar Muft Bijli Yojana</h4>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.5;">Get up to ₹78,000 Subsidy on 3kW Solar Plant layouts instantly today safely.</p>
+                </div>
+                <div class="notify-item" style="padding: 1.2rem;">
+                    <span class="date" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">MARCH 15, 2026</span>
+                    <h4 style="margin: 0.4rem 0 0.2rem; color: var(--navy); font-size: 1rem;">Special Discounts Ongoing</h4>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.5;">Get flat 10% off on hybrid inverter deployments before vacancy updates deadline logs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer class="earthlights-footer" style="padding: 5rem 0 3rem; background: #000000; color: #fff; border-top: 4px solid var(--primary);">
         <div class="container footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: left;">
@@ -345,9 +464,16 @@
         <i data-lucide="message-circle" style="width: 30px; height: 30px;"></i>
     </a>
 
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="module" src="app.js"></script>
     <script>
         lucide.createIcons();
+        function openNotifyModal() {
+            document.getElementById('notifyModal').style.display = "block";
+        }
+        function closeNotifyModal() {
+            document.getElementById('notifyModal').style.display = "none";
+        }
     </script>
 </body>
 </html>

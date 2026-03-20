@@ -1,17 +1,18 @@
 :root {
-    --primary: #ed1c24; /* Earthlights Bold Red */
-    --primary-dark: #cc0000;
-    --secondary: #f7941d; /* Earthlights Orange */
-    --accent: #25d366; /* WhatsApp Green */
+    --primary: #0ea5e9; /* Solar Sky Blue */
+    --primary-dark: #0284c7;
+    --secondary: #06b6d4; /* Solar Cyan */
+    --accent: #3b82f6; /* Electric Blue Accent */
     --navy: #1a1a1a; /* Dark Text */
-    --saffron: #ed1c24; /* Replaced with Bold Red */
+    --saffron: #0ea5e9;
     --green: #25d366;
-    --background: #ffffff;
-    --card-bg: #f8f9fa;
+    --background: #f0f9ff; /* Very Light Sky Blue */
+    --bg-light: #f0f9ff;
+    --card-bg: #ffffff; /* White cards on light blue pops nicely */
     --text-main: #333333;
     --text-muted: #666666;
-    --glass: rgba(255, 255, 255, 0.95);
-    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --glass: rgba(255, 255, 255, 0.98);
+    --shadow: 0 10px 30px rgba(14, 165, 233, 0.05); /* Blue-ish subtle shadow glow */
 }
 
 .hindi-note {
@@ -978,6 +979,8 @@ footer {
     display: flex;
     align-items: center;
 }
+
+
 
 .hero-split {
     display: grid;
