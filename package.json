@@ -1,0 +1,9 @@
+{
+  "name": "solar-recruitment-backend",
+  "version": "1.0.0",
+  "description": "Vercel serverless backend for Cashfree integration",
+  "main": "api/createOrder.js",
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

@@ -5,13 +5,13 @@ import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, q
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBmKUZ9Jryv1Q3ScZSQul-FS-xUt2jgI8c",
-  authDomain: "earth-lights.firebaseapp.com",
-  projectId: "earth-lights",
-  storageBucket: "earth-lights.firebasestorage.app",
-  messagingSenderId: "894844762653",
-  appId: "1:894844762653:web:19ab02b14a64cdf9a224f4",
-  measurementId: "G-L8MYGPXMCG"
+  apiKey: "AIzaSyDrjjY-Qso-46RZPXhOQTHmCUtjaWiRnQ8",
+  authDomain: "earthlights-2b7e0.firebaseapp.com",
+  projectId: "earthlights-2b7e0",
+  storageBucket: "earthlights-2b7e0.firebasestorage.app",
+  messagingSenderId: "900634747302",
+  appId: "1:900634747302:web:2e0d7df272aeb5ad20af67",
+  measurementId: "G-FS79JE9KEM"
 };
 
 // Initialize Firebase

@@ -201,7 +201,7 @@
 
             try {
                 // Adjust Firebase Region if needed in deploy step (default us-central1)
-                const functionUrl = 'https://us-central1-earth-lights.cloudfunctions.net/createCashfreeOrder'; 
+                const functionUrl = '/api/createOrder'; 
                 
                 const response = await fetch(functionUrl, {
                     method: 'POST',
