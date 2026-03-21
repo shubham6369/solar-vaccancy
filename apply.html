@@ -380,8 +380,7 @@
 
                 localStorage.removeItem('solar_application_draft'); 
 
-                alert('Application & Payment submitted successfully!');
-                window.location.href = 'index.html';
+                window.location.href = 'confirmation.html?id=' + docRef.id;
             } catch (error) {
                 console.error("Error adding document: ", error);
                 alert('Submission failed saving. Contact support with payment ID: ' + paymentId);

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Submitted | Earth Light</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Use html2pdf.js bundle CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .confirmation-card {
+            background: #fff;
+            max-width: 600px;
+            margin: 4rem auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(14, 165, 233, 0.1);
+        }
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        .receipt-details {
+            margin: 2rem 0;
+            text-align: left;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+            font-family: 'Outfit', sans-serif;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .receipt-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .value {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .btn-download {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .btn-download:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body style="background: #f1f5f9; font-family: 'Outfit', sans-serif;">
+    <main class="container">
+        <div class="confirmation-card animate-up" id="receiptContent">
+            <div class="success-icon">
+                <i data-lucide="check-circle" style="width: 40px; height: 40px;"></i>
+            </div>
+            <h1 style="color: #0284c7; font-weight: 800; margin-bottom: 0.5rem;">Payment Successful!</h1>
+            <p style="color: #64748b; margin-bottom: 2rem;">Your application has been received & processed.</p>
+
+            <div class="receipt-details" id="receiptCard">
+                <!-- Receipt Header for PDF -->
+                <div style="text-align: center; margin-bottom: 1.5rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 1rem;">
+                    <h3 style="color: #0284c7; font-weight: 800; margin: 0;">EARTH LIGHT SOLAR</h3>
+                    <p style="font-size: 0.85rem; color: #64748b; margin: 0.2rem 0 0;">Official Application Registration Receipt</p>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Receipt No / Code:</span>
+                    <span class="value" id="rCode">Generating...</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Date:</span>
+                    <span class="value" id="rDate">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Applicant Name:</span>
+                    <span class="value" id="rName">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Position:</span>
+                    <span class="value" id="rPos">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Transaction ID:</span>
+                    <span class="value" id="rTxn">-</span>
+                </div>
+                <div class="receipt-row" style="background: #bae6fd; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <span class="label" style="color: #0369a1;">Amount Paid:</span>
+                    <span class="value" style="color: #0369a1; font-size: 1.25rem;" id="rAmount">₹ -</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                <!-- Download Button remains inside card for render setup, but outside receipt data frame if layout changes -->
+                <button class="btn-download" onclick="downloadReceipt()">
+                    <i data-lucide="download"></i> Download PDF Receipt
+                </button>
+                <a href="index.html" style="background: #e2e8f0; color: #475569; text-decoration: none; padding: 1rem 1.5rem; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; margin-top: 1.5rem;">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Get ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const appId = params.get('id');
+
+        window.addEventListener('load', () => {
+            const apps = JSON.parse(localStorage.getItem('solar_applications')) || [];
+            let currentApp = apps.find(a => a.id === appId);
+
+            if (!currentApp && apps.length > 0) {
+                // Fallback to latest
+                currentApp = apps[apps.length - 1];
+            }
+
+            if (currentApp) {
+                document.getElementById('rCode').textContent = currentApp.id || 'N/A';
+                document.getElementById('rDate').textContent = currentApp.submittedAt || new Date().toLocaleString();
+                document.getElementById('rName').textContent = currentApp.name || '-';
+                document.getElementById('rPos').textContent = currentApp.position || '-';
+                document.getElementById('rTxn').textContent = currentApp.paymentId || 'N/A';
+                document.getElementById('rAmount').textContent = `₹ ${currentApp.paymentAmount || '250'}`;
+            } else {
+                alert('Application Details Not Found.');
+            }
+        });
+
+        function downloadReceipt() {
+             const element = document.getElementById('receiptCard'); 
+             const opt = {
+                 margin:       [0.5, 0.5, 0.5, 0.5],
+                 filename:     'EarthLight_Application_Receipt.pdf',
+                 image:        { type: 'jpeg', quality: 0.98 },
+                 html2canvas:  { scale: 2 },
+                 jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+             };
+             html2pdf().from(element).set(opt).save();
+        }
+    </script>
+</body>
+</html>
