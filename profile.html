@@ -181,7 +181,7 @@
     </div>
 
     <script type="module">
-        import { auth, db, onAuthStateChanged, signOut, doc, getDocs, collection, query, orderBy } from './firebase-config.js';
+        import { auth, db, onAuthStateChanged, signOut, doc, getDocs, collection, query, orderBy, where } from './firebase-config.js';
 
         lucide.createIcons();
 
@@ -227,23 +227,46 @@
             const historyList = document.querySelector('.history-list');
             if (!historyList) return;
 
-            // In a real app, we'd fetch from Firestore: 
-            // const q = query(collection(db, "applications"), where("userUid", "==", user.uid));
-            
-            // For now, let's keep showing the static ones or fetch from local storage filtered by email
-            const apps = JSON.parse(localStorage.getItem('solar_applications')) || [];
-            const userApps = apps.filter(a => a.email === user.email);
+            try {
+                const q = query(collection(db, "applications"), where("email", "==", user.email));
+                const querySnapshot = await getDocs(q);
+                const userApps = [];
+                querySnapshot.forEach((doc) => {
+                    userApps.push({ id: doc.id, ...doc.data() });
+                });
 
-            if (userApps.length > 0) {
-                historyList.innerHTML = userApps.map(app => `
-                    <div class="history-item">
-                        <div class="job-info">
-                            <h5>${app.position}</h5>
-                            <p>Applied on: ${app.submittedAt}</p>
+                if (userApps.length === 0) {
+                    const localApps = JSON.parse(localStorage.getItem('solar_applications')) || [];
+                    const localUserApps = localApps.filter(a => a.email === user.email);
+                    userApps.push(...localUserApps);
+                }
+
+                if (userApps.length > 0) {
+                    historyList.innerHTML = userApps.map(app => `
+                        <div class="history-item" style="display: block; padding: 1.5rem; border-bottom: 1px solid #e2e8f0;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <h5 style="color: var(--navy); font-size: 1.1rem; font-weight: 700;">${app.position}</h5>
+                                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Applied: ${app.submittedAt ? new Date(app.submittedAt).toLocaleDateString() : 'N/A'}</p>
+                                </div>
+                                <span class="status-badge status-${app.status?.toLowerCase() || 'pending'}" style="padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">${app.status || 'Pending'}</span>
+                            </div>
+                            <div class="app-details" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; font-size: 0.9rem; background: #f8fafc; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                                <div><label style="color: #64748b; font-weight: 600;">Applicant:</label> <span style="font-weight: 500;">${app.name}</span></div>
+                                <div><label style="color: #64748b; font-weight: 600;">District:</label> <span style="font-weight: 500;">${app.district || '-'}</span></div>
+                                <div><label style="color: #64748b; font-weight: 600;">Payment:</label> <span style="font-weight: 500;">₹${app.paymentAmount || '250'}</span></div>
+                                <div><label style="color: #64748b; font-weight: 600;">Aadhar:</label> <span style="font-weight: 500;">${app.aadhar ? 'xxxx-xxxx-' + app.aadhar.slice(-4) : '-'}</span></div>
+                                <div><label style="color: #64748b; font-weight: 600;">Mobile:</label> <span style="font-weight: 500;">${app.mobile || '-'}</span></div>
+                                <div><label style="color: #64748b; font-weight: 600;">Education:</label> <span style="font-weight: 500;">${app.education || '-'}</span></div>
+                            </div>
                         </div>
-                        <span class="status-badge status-pending">${app.status}</span>
-                    </div>
-                `).join('');
+                    `).join('');
+                } else {
+                    historyList.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">No applications found.</p>';
+                }
+            } catch (error) {
+                console.error("Error loading application history:", error);
+                historyList.innerHTML = '<p style="text-align: center; color: red; padding: 2rem;">Failed to load history.</p>';
             }
         }
 

@@ -14,10 +14,10 @@ service cloud.firestore {
       // Allow applicants to submit application forms
       allow create: if true;
       
-      // 🚨 SECURITY WARNING 🚨
-      // Candidate data is sensitive (Aadhar, Address, Mobile). 
-      // Change `false` to `request.auth != null` once you use Firebase Auth for Admin Login.
-      allow read, update, delete: if false; 
+      // Allow authenticated users to read their own applications based on email or uid
+      allow read: if request.auth != null && (resource.data.email == request.auth.token.email || resource.data.userUid == request.auth.uid);
+      
+      allow update, delete: if false; 
     }
 
     // 3. SETTINGS: Public can read and write (Required for Client-Side Admin Panel)
