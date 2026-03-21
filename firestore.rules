@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. VACANCIES: Visitors can read job postings, only Admin can edit
+    match /vacancies/{vacancyId} {
+      allow read: if true;
+      // Recommended: lock down edits so hackers can't change your posts
+      allow write: if false; // Change to `true` or introduce Admin Auth when editing
+    }
+
+    // 2. APPLICATIONS: Anyone can APPLY, but ONLY the Admin should READ
+    match /applications/{applicationId} {
+      // Allow applicants to submit application forms
+      allow create: if true;
+      
+      // 🚨 SECURITY WARNING 🚨
+      // Candidate data is sensitive (Aadhar, Address, Mobile). 
+      // Change `false` to `request.auth != null` once you use Firebase Auth for Admin Login.
+      allow read, update, delete: if false; 
+    }
+  }
+}
