@@ -92,11 +92,6 @@ async function renderLandingVacancies() {
                 <i data-lucide="${v.icon || 'sun'}"></i>
                 <h3>${v.title}</h3>
             </div>
-            <div class="card-body">
-                <p><strong>Qualification:</strong> ${v.qualification}</p>
-                <p><strong>Available Posts:</strong> ${v.posts}</p>
-                <p class="salary">${v.salary}</p>
-            </div>
             <button class="btn-apply" onclick="openModal('${v.title}')">Apply Now</button>
         </div>
     `).join('');
