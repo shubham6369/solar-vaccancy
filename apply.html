@@ -325,11 +325,10 @@
                             return;
                         }
                         const reader = new FileReader();
-                        reader.readAsDataURL(file);
                         reader.onload = (e) => {
                             const img = new Image();
-                            img.src = e.target.result;
                             img.onload = () => {
+                                try {
                                 const canvas = document.createElement('canvas');
                                 let width = img.width;
                                 let height = img.height;
@@ -345,26 +344,58 @@
                                 const ctx = canvas.getContext('2d');
                                 ctx.drawImage(img, 0, 0, width, height);
 
-                                canvas.toBlob((blob) => {
+                                try {
+                                    const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                                    const arr = dataUrl.split(',');
+                                    const mime = arr[0].match(/:(.*?);/)[1];
+                                    const bstr = atob(arr[1]);
+                                    let n = bstr.length;
+                                    const u8arr = new Uint8Array(n);
+                                    while (n--) {
+                                        u8arr[n] = bstr.charCodeAt(n);
+                                    }
+                                    const blob = new Blob([u8arr], {type: mime});
+
                                     const compressed = new File([blob], file.name, {
                                         type: 'image/jpeg',
                                         lastModified: Date.now()
                                     });
                                     resolve(compressed);
-                                }, 'image/jpeg', quality);
+                                } catch (err) {
+                                    console.error("Canvas parse error:", err);
+                                    resolve(file); // fallback
+                                }
+                                } catch (err) {
+                                    console.error("Compression error:", err);
+                                    resolve(file); // fallback
+                                }
                             };
+                            img.onerror = (err) => { console.error("Img fallback:", err); resolve(file); };
+                            img.src = e.target.result;
                         };
+                        reader.onerror = (err) => { console.error("Reader fallback:", err); resolve(file); };
+                        reader.readAsDataURL(file);
                     });
                 };
 
                 const uploadFile = async (file, type) => {
                     if (!file) return '';
-                    const compressedFile = await compressImage(file);
-                    const timestamp = Date.now();
-                    const cleanEmail = email.replace(/[^a-zA-Z0-9]/g, '_');
-                    const storageRef = ref(storage, `applications/${cleanEmail}_${timestamp}/${type}_${file.name}`);
-                    const snapshot = await uploadBytes(storageRef, compressedFile);
-                    return await getDownloadURL(snapshot.ref);
+                    try {
+                        console.log(`Starting upload for ${type}:`, file.name);
+                        const compressedFile = await compressImage(file);
+                        const timestamp = Date.now();
+                        const cleanEmail = email.replace(/[^a-zA-Z0-9]/g, '_');
+                        const storageRef = ref(storage, `applications/${cleanEmail}_${timestamp}/${type}_${file.name}`);
+                        
+                        console.log(`Pushing bytes for ${type}...`);
+                        const snapshot = await uploadBytes(storageRef, compressedFile);
+                        const url = await getDownloadURL(snapshot.ref);
+                        console.log(`Upload complete for ${type}:`, url);
+                        return url;
+                    } catch (err) {
+                        console.error(`Error uploading ${type}:`, err);
+                        throw err; // propagates to Promise.all
+                    }
                 };
 
                 const results = await Promise.all([
