@@ -183,6 +183,18 @@
                         document.getElementById('pageNoticeTitle').textContent = data.text || 'Announcement';
                         document.getElementById('pageNoticeBody').innerHTML = data.content || '<p>No detailed content provided.</p>';
                         
+                        if (data.pdfUrl) {
+                            const pdfBtn = document.createElement('a');
+                            pdfBtn.href = data.pdfUrl;
+                            pdfBtn.target = '_blank';
+                            pdfBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 0.5rem; background: #f43f5e; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 2rem; justify-content: center;';
+                            pdfBtn.innerHTML = '<i data-lucide="file-text"></i> Download PDF Attachment';
+                            document.getElementById('pageNoticeBody').appendChild(pdfBtn);
+                            
+                            // Re-trigger icon creation for the new element
+                            if (window.lucide) lucide.createIcons();
+                        }
+
                         if (data.updatedAt) {
                             const date = new Date(data.updatedAt);
                             document.getElementById('pageNoticeDate').textContent = "Updated on: " + date.toLocaleDateString('en-IN', {

@@ -19,5 +19,10 @@ service cloud.firestore {
       // Change `false` to `request.auth != null` once you use Firebase Auth for Admin Login.
       allow read, update, delete: if false; 
     }
+
+    // 3. SETTINGS: Public can read and write (Required for Client-Side Admin Panel)
+    match /settings/notification {
+      allow read, write: if true;
+    }
   }
 }

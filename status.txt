@@ -1,0 +1,32 @@
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   admin.html
+	modified:   apply.html
+	modified:   blog.html
+	modified:   contact.html
+	modified:   firebase-config.js
+	modified:   index.html
+	modified:   profile.html
+	modified:   refund.html
+	modified:   subsidy.html
+	modified:   terms.html
+	modified:   vacancies.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	git_status_out2.txt
+	git_status_out3.txt
+	git_status_out4.txt
+	grep_helpline.txt
+	log.txt
+	notice-loader.js
+	notice.html
+	push_output.txt
+	push_output2.txt
+	status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")

@@ -1,0 +1,44 @@
+apply.html:                        <span>Sales Helpline:</span>
+apply.html-                        <strong>+91-999-999-9999</strong>
+apply.html-                    </div>
+apply.html-                </div>
+--
+blog.html:                        <span>Sales Helpline:</span>
+blog.html-                        <strong>+91 9250 885 885</strong>
+blog.html-                    </div>
+blog.html-                </div>
+--
+contact.html:                        <span>Sales Helpline:</span>
+contact.html-                        <strong>+91 91200 77139</strong>
+contact.html-                    </div>
+contact.html-                </div>
+--
+index.html:                        <span>Sales Helpline:</span>
+index.html-                        <strong>+91 91200 77139</strong>
+index.html-                    </div>
+index.html-                </div>
+--
+profile.html:                        <span>Sales Helpline:</span>
+profile.html-                        <strong>+91-999-999-9999</strong>
+profile.html-                    </div>
+profile.html-                </div>
+--
+refund.html:                        <span>Sales Helpline:</span>
+refund.html-                        <strong>+91 91200 77139</strong>
+refund.html-                    </div>
+refund.html-                </div>
+--
+subsidy.html:                    <div><span>Sales Helpline:</span><strong>+91 9250 885 885</strong></div>
+subsidy.html-                </div>
+subsidy.html-            </div>
+subsidy.html-        </div>
+--
+terms.html:                        <span>Sales Helpline:</span>
+terms.html-                        <strong>+91 91200 77139</strong>
+terms.html-                    </div>
+terms.html-                </div>
+--
+vacancies.html:                        <span>Sales Helpline:</span>
+vacancies.html-                        <strong>+91 9250 885 885</strong>
+vacancies.html-                    </div>
+vacancies.html-                </div>

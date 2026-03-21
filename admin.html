@@ -26,7 +26,7 @@
                     <i data-lucide="shield-check"></i>
                     <div>
                         <span>Admin Access:</span>
-                        <strong>BALLIA-09-VNDR</strong>
+                        <strong>INDIA-09-VNDR</strong>
                     </div>
                 </div>
             </div>
@@ -86,6 +86,11 @@
                     <div class="form-group">
                         <label style="color: #94a3b8; font-size: 0.9rem;">Full Notice Content (Opens on Click - HTML supported)</label>
                         <textarea id="noticeContent" placeholder="Enter detailed notice content here..." style="min-height: 150px; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #94a3b8; font-size: 0.9rem;">Attach PDF (Optional)</label>
+                        <input type="file" id="noticePdf" accept="application/pdf" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff;">
+                        <p id="currentPdfLabel" style="font-size: 0.8rem; color: #a3e635; margin-top: 0.25rem;"></p>
                     </div>
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
                         <input type="checkbox" id="noticeActive" style="width: auto;">
@@ -242,7 +247,7 @@
         });
 
         // --- Notification Logic ---
-        import { db, doc, getDoc, setDoc } from './firebase-config.js';
+        import { db, doc, getDoc, setDoc, storage, ref, uploadBytes, getDownloadURL } from './firebase-config.js';
 
         const noticeDocRef = doc(db, 'settings', 'notification');
 
@@ -254,6 +259,12 @@
                     document.getElementById('noticeText').value = data.text || '';
                     document.getElementById('noticeContent').value = data.content || '';
                     document.getElementById('noticeActive').checked = data.active || false;
+                    
+                    if (data.pdfUrl) {
+                        document.getElementById('currentPdfLabel').innerHTML = `Current PDF: <a href="${data.pdfUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View File</a>`;
+                    } else {
+                        document.getElementById('currentPdfLabel').textContent = 'No PDF attached.';
+                    }
                 }
             } catch (err) {
                 console.error("Error loading notification:", err);
@@ -269,17 +280,34 @@
             btn.textContent = 'Updating...';
             msg.textContent = '';
 
-            const data = {
-                text: document.getElementById('noticeText').value,
-                content: document.getElementById('noticeContent').value,
-                active: document.getElementById('noticeActive').checked,
-                updatedAt: new Date().toISOString()
-            };
+            const pdfFile = document.getElementById('noticePdf').files[0];
+            let pdfUrl = null;
 
             try {
+                if (pdfFile) {
+                    const storageRef = ref(storage, `notices/${Date.now()}_${pdfFile.name}`);
+                    const uploadSnap = await uploadBytes(storageRef, pdfFile);
+                    pdfUrl = await getDownloadURL(uploadSnap.ref);
+                }
+
+                const data = {
+                    text: document.getElementById('noticeText').value,
+                    content: document.getElementById('noticeContent').value,
+                    active: document.getElementById('noticeActive').checked,
+                    updatedAt: new Date().toISOString()
+                };
+
+                if (pdfUrl) {
+                    data.pdfUrl = pdfUrl;
+                }
+
                 await setDoc(noticeDocRef, data, { merge: true });
                 msg.style.color = '#10b981';
                 msg.textContent = 'Notification updated successfully!';
+                
+                if (pdfUrl) {
+                    document.getElementById('currentPdfLabel').innerHTML = `Current PDF: <a href="${pdfUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View File</a>`;
+                }
             } catch (err) {
                 console.error("Error saving notification:", err);
                 msg.style.color = '#ef4444';

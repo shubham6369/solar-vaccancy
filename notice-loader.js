@@ -8,7 +8,7 @@ async function loadGlobalNotification() {
         if (snap.exists()) {
             const data = snap.data();
             if (data.active && data.text) {
-                injectBanner(data.text);
+                injectBanner(data);
             }
         }
     } catch (err) {
@@ -16,7 +16,9 @@ async function loadGlobalNotification() {
     }
 }
 
-function injectBanner(text) {
+function injectBanner(data) {
+    const text = data.text;
+    const pdfUrl = data.pdfUrl;
     // 1. Inject Styles
     if (!document.getElementById('notice-banner-styles')) {
         const style = document.createElement('style');
@@ -112,6 +114,7 @@ function injectBanner(text) {
         <span style="font-size: 1.1rem;">📢</span>
         <span>${text}</span>
         <a href="notice.html" class="notice-link">View Details</a>
+        ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="notice-link" style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; border-color: rgba(244, 63, 94, 0.4);">📄 View PDF</a>` : ''}
         <button class="close-notice" aria-label="Close Notice">&times;</button>
     `;
 
@@ -122,6 +125,7 @@ function injectBanner(text) {
     footerNotice.innerHTML = `
         <span>📌 Notice: ${text}</span>
         <a href="notice.html" class="notice-link-small">Read Full Announcement</a>
+        ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="notice-link-small" style="color: #f43f5e; font-weight: 600;">| 📄 Open PDF</a>` : ''}
     `;
 
     // 4. Inject into DOM
@@ -137,7 +141,7 @@ function injectBanner(text) {
 
     // 6. Handle Click on banner
     headerBanner.addEventListener('click', (e) => {
-        if (!e.target.classList.contains('close-notice')) {
+        if (!e.target.classList.contains('close-notice') && !e.target.closest('a')) {
             window.location.href = 'notice.html';
         }
     });
