@@ -208,7 +208,7 @@
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script src="app.js"></script>
     <script type="module">
-        import { auth, db, storage, onAuthStateChanged, collection, addDoc, ref, uploadBytes, getDownloadURL } from './firebase-config.js';
+        import { auth, db, storage, onAuthStateChanged, collection, addDoc, updateDoc, doc, ref, uploadBytes, getDownloadURL } from './firebase-config.js';
 
         const FEE_MAP = {
             'solar technician': 2,
@@ -258,19 +258,18 @@
                     const statusData = await statusRes.json();
 
                     if (statusData.order_status === 'PAID') {
-                        const draft = localStorage.getItem('solar_application_draft');
-                        if (draft) {
-                            const appData = JSON.parse(draft);
-                            // Set submission button state if found
-                            const submitBtn = document.querySelector('#vacancyApplyForm button');
-                            if (submitBtn) {
-                                submitBtn.textContent = 'Saving Application...';
-                                submitBtn.disabled = true;
-                            }
-                            await saveApplicationData(cfOrderId, appData);
-                        } else {
-                            alert('Application data draft not found to restore submission.');
-                        }
+                        const appRef = doc(db, "applications", cfOrderId);
+                        await updateDoc(appRef, {
+                            paymentStatus: 'Paid',
+                            paymentId: cfOrderId,
+                            status: 'Pending'
+                        });
+
+                        let localApps = JSON.parse(localStorage.getItem('solar_applications')) || [];
+                        localApps.push({ id: cfOrderId, position: position, submittedAt: new Date().toLocaleString() });
+                        localStorage.setItem('solar_applications', JSON.stringify(localApps));
+
+                        window.location.href = 'confirmation.html?id=' + cfOrderId;
                     } else if (statusData.order_status === 'FAILED') {
                         alert('Payment Failed or Cancelled. Please try again.');
                     } else {
@@ -333,31 +332,9 @@
                 docUrl = await uploadFile(docFile, 'qualification');
                 resumeUrl = await uploadFile(resumeFile, 'resume');
 
-                submitBtn.textContent = 'Creating Secure Payment...';
+                submitBtn.textContent = 'Saving Application Draft...';
 
-                // 2. Create Cashfree Order
-                const functionUrl = '/api/createOrder'; 
-                const response = await fetch(functionUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        amount: feeAmount,
-                        customerId: email.replace(/[^a-zA-Z0-9]/g, '_'),
-                        customerPhone: mobile,
-                        customerEmail: email,
-                        orderNote: `Application Fee for ${position}`,
-                        returnUrl: `${window.location.origin}${window.location.pathname}?cf_order_id={order_id}`
-                    })
-                });
-
-                const data = await response.json();
-                if (!response.ok || !data.payment_session_id) {
-                     throw new Error(data.details || 'Failed to initialize payment session.');
-                }
-
-                submitBtn.textContent = 'Opening Secure Checkout...';
-
-                // 3. Save application draft with file URLs to localStorage
+                // 2. Build Application Data for Firestore
                 const applicationData = {
                     position: document.getElementById('applyPosition').value,
                     name: name,
@@ -374,12 +351,43 @@
                     photoUrl: photoUrl,
                     aadharUrl: aadharUrl,
                     docUrl: docUrl,
-                    resumeUrl: resumeUrl
+                    resumeUrl: resumeUrl,
+                    paymentStatus: 'Pending', 
+                    submittedAt: new Date().toISOString(),
+                    userUid: auth.currentUser ? auth.currentUser.uid : 'guest'
                 };
-                localStorage.setItem('solar_application_draft', JSON.stringify(applicationData));
 
-                // 4. Open Cashfree Checkout Modal
-                const cashfree = Cashfree({ mode: "production" }); 
+                // 3. Save to Firestore to get Document ID
+                const docRef = await addDoc(collection(db, "applications"), applicationData);
+
+                submitBtn.textContent = 'Creating Secure Payment...';
+
+                // 4. Create Cashfree Order with passed orderId = docRef.id
+                const functionUrl = '/api/createOrder'; 
+                const response = await fetch(functionUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: feeAmount,
+                        customerId: email.replace(/[^a-zA-Z0-9]/g, '_'),
+                        customerPhone: mobile,
+                        customerEmail: email,
+                        orderNote: `Application Fee for ${position}`,
+                        orderId: docRef.id,
+                        returnUrl: `${window.location.origin}${window.location.pathname}?cf_order_id={order_id}`
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok || !data.payment_session_id) {
+                     throw new Error(data.details || 'Failed to initialize payment session.');
+                }
+
+                submitBtn.textContent = 'Opening Secure Checkout...';
+
+                // 5. Open Cashfree Checkout Modal
+                const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const cashfree = Cashfree({ mode: isLocal ? "sandbox" : "production" }); 
                 cashfree.checkout({
                     paymentSessionId: data.payment_session_id
                 });
@@ -392,52 +400,7 @@
             }
         });
 
-        async function saveApplicationData(paymentId, appData = null) {
-            const user = auth.currentUser;
-            const submitBtn = document.querySelector('#vacancyApplyForm button');
-            
-            const finalData = appData || {
-                position: document.getElementById('applyPosition').value,
-                name: document.getElementById('applName').value,
-                dob: document.getElementById('applDob').value,
-                address: document.getElementById('applAddress').value,
-                state: document.getElementById('applState').value,
-                district: document.getElementById('applDistrict').value,
-                education: document.getElementById('applEdu').value,
-                aadhar: document.getElementById('applAadhar').value,
-                mobile: document.getElementById('applMobile').value,
-                email: document.getElementById('applEmail').value,
-                status: 'Pending',
-                paymentAmount: feeAmount
-            };
-
-            const applicationData = {
-                ...finalData,
-                paymentId: paymentId,
-                submittedAt: new Date().toISOString(),
-                userUid: user ? user.uid : 'guest'
-            };
-
-            try {
-                const docRef = await addDoc(collection(db, "applications"), applicationData);
-                console.log("Application submitted with ID: ", docRef.id);
-
-                let applications = JSON.parse(localStorage.getItem('solar_applications')) || [];
-                applications.push({ ...applicationData, id: docRef.id, submittedAt: new Date().toLocaleString() });
-                localStorage.setItem('solar_applications', JSON.stringify(applications));
-
-                localStorage.removeItem('solar_application_draft'); 
-
-                window.location.href = 'confirmation.html?id=' + docRef.id;
-            } catch (error) {
-                console.error("Error adding document: ", error);
-                alert('Submission failed saving. Contact support with payment ID: ' + paymentId);
-                if (submitBtn) {
-                     submitBtn.textContent = 'Submit Application';
-                     submitBtn.disabled = false;
-                }
-            }
-        }
+        // end of dead code cleanup
     </script>
 
     <footer class="earthlights-footer">

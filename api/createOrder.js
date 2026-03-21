@@ -19,8 +19,8 @@ module.exports = async (req, res) => {
         return res.status(405).json({ error: 'Method Not Allowed' });
     }
 
-    const { amount, customerId, customerPhone, customerEmail, orderNote, returnUrl } = req.body;
-
+    const { amount, customerId, customerPhone, customerEmail, orderNote, returnUrl, orderId } = req.body;
+    
     // Validate inputs
     if (!amount || !customerId || !customerPhone || !customerEmail) {
         return res.status(400).json({ error: 'Missing required payment details.' });
@@ -35,6 +35,7 @@ module.exports = async (req, res) => {
 
     try {
         const orderData = {
+            order_id: orderId || `ORD_${Date.now()}`,
             order_amount: parseFloat(amount).toFixed(2),
             order_currency: "INR",
             customer_details: {

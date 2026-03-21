@@ -214,11 +214,14 @@ async function renderAdminApplications() {
         const querySnapshot = await getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc")));
         const applications = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         
-        // Calculate Stats
-        const stats = { Total: applications.length, Selected: 0, Pending: 0, Rejected: 0 };
+        // Calculate Stats (only for Paid applications)
+        const stats = { Total: 0, Selected: 0, Pending: 0, Rejected: 0 };
         applications.forEach(app => {
-            const status = app.status || 'Pending';
-            if (stats[status] !== undefined) stats[status]++;
+            if (app.paymentId) {
+                stats.Total++;
+                const status = app.status || 'Pending';
+                if (stats[status] !== undefined) stats[status]++;
+            }
         });
 
         // Update Stats DOM
