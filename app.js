@@ -294,20 +294,30 @@ window.deleteApplication = deleteApplication;
 function viewApplication(id) {
     const app = window._latestApplications?.find(a => a.id === id);
     if (app) {
-        alert(`
-            FULL APPLICATION DETAILS:
-            --------------------------------
-            Name: ${app.name}
-            DOB: ${app.dob}
-            Position: ${app.position}
-            Education: ${app.education}
-            Aadhar: ${app.aadhar}
-            Mobile: ${app.mobile}
-            Email: ${app.email}
-            Address: ${app.address}
-            Submitted: ${new Date(app.submittedAt).toLocaleString()}
-            User UID: ${app.userUid}
-        `);
+        const content = `
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div><strong style="color: #94a3b8;">Name:</strong> <br>${app.name || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">DOB:</strong> <br>${app.dob || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Position:</strong> <br>${app.position || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Mobile:</strong> <br>${app.mobile || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Email:</strong> <br>${app.email || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Education:</strong> <br>${app.education || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Aadhar:</strong> <br>${app.aadhar || 'N/A'}</div>
+                <div style="grid-column: 1 / -1;"><strong style="color: #94a3b8;">Address:</strong> <br>${app.address || 'N/A'}, ${app.district || 'N/A'}, ${app.state || 'N/A'}</div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div><strong style="color: #94a3b8;">Submitted:</strong> <br>${app.submittedAt ? new Date(app.submittedAt).toLocaleString() : 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Status:</strong> <br>${app.status || 'Pending'}</div>
+                <div><strong style="color: #94a3b8;">Payment Amount:</strong> <br>₹${app.paymentAmount || 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Payment ID:</strong> <br>${app.paymentId ? `<span style="color:#10b981; font-family: monospace; font-size: 1.05rem;">${app.paymentId}</span>` : `<span style="color:#ef4444;">Unpaid</span>`}</div>
+            </div>
+        `;
+        const modalContent = document.getElementById('appDetailsContent');
+        if(modalContent) {
+            modalContent.innerHTML = content;
+            document.getElementById('applicationModal').style.display = 'block';
+        }
     }
 }
 window.viewApplication = viewApplication;

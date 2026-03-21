@@ -145,6 +145,17 @@
         </div>
     </main>
 
+    <!-- Application Details Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content glass-modal" style="max-width: 600px;">
+            <span class="close" onclick="closeApplicationModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: #38bdf8;">Application Details</h2>
+            <div id="appDetailsContent" style="display: flex; flex-direction: column; gap: 0.8rem; color: #e2e8f0; font-size: 0.95rem; text-align: left;">
+                <!-- Populated by app.js -->
+            </div>
+        </div>
+    </div>
+
     <!-- Vacancy Modal (Add/Edit) -->
     <div id="vacancyModal" class="modal">
         <div class="modal-content glass-modal">
@@ -195,6 +206,10 @@
 
         window.closeVacancyModal = function() {
             document.getElementById('vacancyModal').style.display = 'none';
+        }
+
+        window.closeApplicationModal = function() {
+            document.getElementById('applicationModal').style.display = 'none';
         }
 
         window.editVacancy = function(id) {
