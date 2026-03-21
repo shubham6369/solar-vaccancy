@@ -74,6 +74,29 @@
             </div>
 
             <div class="admin-header">
+                <h1>Manage Notification</h1>
+            </div>
+
+            <div class="glass-panel admin-panel" style="margin-bottom: 4rem;">
+                <form id="noticeForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="form-group">
+                        <label style="color: #94a3b8; font-size: 0.9rem;">Banner Text (Visible in Header/Footer)</label>
+                        <input type="text" id="noticeText" required placeholder="e.g., Notice: New documents uploaded!" style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #94a3b8; font-size: 0.9rem;">Full Notice Content (Opens on Click - HTML supported)</label>
+                        <textarea id="noticeContent" placeholder="Enter detailed notice content here..." style="min-height: 150px; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff;"></textarea>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                        <input type="checkbox" id="noticeActive" style="width: auto;">
+                        <label for="noticeActive" style="margin: 0; color: #fff;">Active Notification</label>
+                    </div>
+                    <button type="submit" class="btn-glow" id="saveNoticeBtn" style="margin-top: 1rem;">Update Notification</button>
+                    <p id="noticeMsg" style="text-align: center; font-size: 0.9rem; margin-top: 0.5rem;"></p>
+                </form>
+            </div>
+
+            <div class="admin-header">
                 <h1>Applications Received</h1>
             </div>
 
@@ -217,6 +240,58 @@
             btn.disabled = false;
             btn.textContent = 'Save Vacancy';
         });
+
+        // --- Notification Logic ---
+        import { db, doc, getDoc, setDoc } from './firebase-config.js';
+
+        const noticeDocRef = doc(db, 'settings', 'notification');
+
+        async function loadNotification() {
+            try {
+                const snap = await getDoc(noticeDocRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    document.getElementById('noticeText').value = data.text || '';
+                    document.getElementById('noticeContent').value = data.content || '';
+                    document.getElementById('noticeActive').checked = data.active || false;
+                }
+            } catch (err) {
+                console.error("Error loading notification:", err);
+            }
+        }
+
+        document.getElementById('noticeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveNoticeBtn');
+            const msg = document.getElementById('noticeMsg');
+            
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+            msg.textContent = '';
+
+            const data = {
+                text: document.getElementById('noticeText').value,
+                content: document.getElementById('noticeContent').value,
+                active: document.getElementById('noticeActive').checked,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                await setDoc(noticeDocRef, data, { merge: true });
+                msg.style.color = '#10b981';
+                msg.textContent = 'Notification updated successfully!';
+            } catch (err) {
+                console.error("Error saving notification:", err);
+                msg.style.color = '#ef4444';
+                msg.textContent = 'Failed to update notification.';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Update Notification';
+            }
+        });
+
+        // Load on load
+        loadNotification();
     </script>
 
     <footer class="earthlights-footer">

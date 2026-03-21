@@ -1,0 +1,156 @@
+import { db, doc, getDoc } from './firebase-config.js';
+
+async function loadGlobalNotification() {
+    try {
+        const noticeDocRef = doc(db, 'settings', 'notification');
+        const snap = await getDoc(noticeDocRef);
+        
+        if (snap.exists()) {
+            const data = snap.data();
+            if (data.active && data.text) {
+                injectBanner(data.text);
+            }
+        }
+    } catch (err) {
+        console.error("Error loading notification:", err);
+    }
+}
+
+function injectBanner(text) {
+    // 1. Inject Styles
+    if (!document.getElementById('notice-banner-styles')) {
+        const style = document.createElement('style');
+        style.id = 'notice-banner-styles';
+        style.textContent = `
+            .global-notice-banner {
+                background: linear-gradient(135deg, #1e1b4b 0%, #311b92 50%, #1e1b4b 100%);
+                color: #fff;
+                text-align: center;
+                padding: 12px 1.5rem;
+                font-size: 0.95rem;
+                font-weight: 500;
+                position: relative;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+                border-bottom: 2px solid #38bdf8;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            .global-notice-banner:hover {
+                filter: brightness(1.1);
+            }
+            .global-notice-banner .notice-link {
+                color: #38bdf8;
+                text-decoration: none;
+                font-weight: 600;
+                padding: 4px 8px;
+                background: rgba(56, 189, 248, 0.1);
+                border-radius: 4px;
+                border: 1px solid rgba(56, 189, 248, 0.3);
+                font-size: 0.85rem;
+                transition: all 0.2s;
+            }
+            .global-notice-banner .notice-link:hover {
+                background: #38bdf8;
+                color: #0f172a;
+            }
+            .global-notice-banner .close-notice {
+                position: absolute;
+                right: 1.5rem;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                color: #94a3b8;
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: color 0.2s;
+                padding: 4px;
+            }
+            .global-notice-banner .close-notice:hover {
+                color: #fff;
+            }
+            
+            /* Footer notice styling */
+            .global-notice-footer {
+                background: rgba(15, 23, 42, 0.9);
+                backdrop-filter: blur(10px);
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                color: #94a3b8;
+                text-align: center;
+                padding: 10px;
+                font-size: 0.85rem;
+                width: 100%;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                margin-top: 2rem;
+            }
+            .global-notice-footer .notice-link-small {
+                color: #38bdf8;
+                text-decoration: none;
+                font-weight: 500;
+            }
+            .global-notice-footer .notice-link-small:hover {
+                text-decoration: underline;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // 2. Create Header Banner
+    const headerBanner = document.createElement('div');
+    headerBanner.className = 'global-notice-banner';
+    headerBanner.id = 'globalHeaderNotice';
+    headerBanner.innerHTML = `
+        <span style="font-size: 1.1rem;">📢</span>
+        <span>${text}</span>
+        <a href="notice.html" class="notice-link">View Details</a>
+        <button class="close-notice" aria-label="Close Notice">&times;</button>
+    `;
+
+    // 3. Create Footer Notice
+    const footerNotice = document.createElement('div');
+    footerNotice.className = 'global-notice-footer';
+    footerNotice.id = 'globalFooterNotice';
+    footerNotice.innerHTML = `
+        <span>📌 Notice: ${text}</span>
+        <a href="notice.html" class="notice-link-small">Read Full Announcement</a>
+    `;
+
+    // 4. Inject into DOM
+    document.body.prepend(headerBanner); // Header
+    document.body.appendChild(footerNotice); // Footer
+
+    // 5. Handle Close
+    headerBanner.querySelector('.close-notice').addEventListener('click', (e) => {
+        e.stopPropagation();
+        headerBanner.style.display = 'none';
+        sessionStorage.setItem('notice_closed', 'true');
+    });
+
+    // 6. Handle Click on banner
+    headerBanner.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('close-notice')) {
+            window.location.href = 'notice.html';
+        }
+    });
+
+    // Don't show header if closed in session
+    if (sessionStorage.getItem('notice_closed') === 'true') {
+        headerBanner.style.display = 'none';
+    }
+}
+
+// Run
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadGlobalNotification);
+} else {
+    loadGlobalNotification();
+}
