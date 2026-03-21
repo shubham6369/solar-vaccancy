@@ -114,14 +114,10 @@
         </div>
     </main>
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-        <script src="app.js"></script>
-        <script type="module">
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <script src="app.js"></script>
+    <script type="module">
         import { auth, db, onAuthStateChanged, collection, addDoc } from './firebase-config.js';
-
-        // --- Razorpay Setup ---
-        // REPLACE THIS with your Razorpay Key ID from dashboard setting (starts with rzp_live_ or rzp_test_)
-        const RAZORPAY_KEY = 'rzp_test_ST3OJgunsRI6xI'; 
 
         const FEE_MAP = {
             'solar technician': 250,
@@ -140,7 +136,7 @@
 
         // Render Fee Panel dynamically
         const normPos = position.trim().toLowerCase();
-        const feeAmount = FEE_MAP[normPos] || 250; // default 250 fallback
+        const feeAmount = FEE_MAP[normPos] || 250; 
 
         const breakdown = document.createElement('div');
         breakdown.id = "feeBreakdown";
@@ -154,11 +150,27 @@
                 <div style="font-size: 1.5rem; font-weight: 800; color: #ef4444;">₹ ${feeAmount}</div>
             </div>
             <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 0.8rem;">
-                * Secure payment processed independently via Razorpay.
+                * Secure payment processed independently via Cashfree.
             </div>
         `;
         const form = document.getElementById('vacancyApplyForm');
         form.insertBefore(breakdown, form.querySelector('div[style*="margin-top: 2rem"]'));
+
+        // Check for Payment Return (fallback safety for external redirects)
+        const paymentStatus = urlParams.get('txStatus') || urlParams.get('payment_status') || urlParams.get('cf_status');
+        const paymentId = urlParams.get('orderId') || urlParams.get('cf_order_id') || 'cashfree_pay';
+
+        window.addEventListener('load', async () => {
+            if (paymentStatus && (paymentStatus.toUpperCase() === 'SUCCESS' || paymentStatus.toUpperCase() === 'PAID')) {
+                const draft = localStorage.getItem('solar_application_draft');
+                if (draft) {
+                    const appData = JSON.parse(draft);
+                    await saveApplicationData(paymentId, appData);
+                }
+            } else if (paymentStatus && paymentStatus.toUpperCase() === 'FAILED') {
+                alert('Payment Failed or Cancelled. Please try again.');
+            }
+        });
 
         // Auto-fill email if logged in
         onAuthStateChanged(auth, (user) => {
@@ -176,59 +188,74 @@
             e.target.value = v;
         });
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
             
             const submitBtn = e.target.querySelector('button');
-            submitBtn.textContent = 'Opening Payment...';
+            submitBtn.textContent = 'Creating Secure Payment...';
             submitBtn.disabled = true;
 
             const name = document.getElementById('applName').value;
             const mobile = document.getElementById('applMobile').value;
             const email = document.getElementById('applEmail').value;
 
-            // Trigger Razorpay Modal
-            var options = {
-                "key": RAZORPAY_KEY, 
-                "amount": feeAmount * 100, // Amount is in currency subunits
-                "currency": "INR",
-                "name": "Earth Light Solar",
-                "description": `Application Fee for ${position}`,
-                "image": "images/logo.png",
-                "handler": async function (response) {
-                    submitBtn.textContent = 'Saving Application...';
-                    await saveApplicationData(response.razorpay_payment_id);
-                },
-                "prefill": {
-                    "name": name,
-                    "email": email,
-                    "contact": mobile
-                },
-                "theme": { "color": "#0ea5e9" }, // Match template blue accents
-                "modal": {
-                    "ondismiss": function() {
-                         submitBtn.textContent = 'Submit Application';
-                         submitBtn.disabled = false;
-                    }
-                }
-            };
+            try {
+                // Adjust Firebase Region if needed in deploy step (default us-central1)
+                const functionUrl = 'https://us-central1-earth-lights.cloudfunctions.net/createCashfreeOrder'; 
+                
+                const response = await fetch(functionUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: feeAmount,
+                        customerId: email.replace(/[^a-zA-Z0-9]/g, '_'),
+                        customerPhone: mobile,
+                        customerEmail: email,
+                        orderNote: `Application Fee for ${position}`
+                    })
+                });
 
-            if (RAZORPAY_KEY === 'YOUR_RAZORPAY_KEY') {
-                alert('Razorpay Payment Key has not been set up yet. Please provide a valid Key ID to trigger payments.');
+                const data = await response.json();
+                if (!response.ok || !data.payment_session_id) {
+                     throw new Error(data.details || 'Failed to initialize payment session.');
+                }
+
+                submitBtn.textContent = 'Opening Secure Checkout...';
+
+                // Save application draft to localStorage fallbacks just in case
+                const applicationData = {
+                    position: document.getElementById('applyPosition').value,
+                    name: name,
+                    dob: document.getElementById('applDob').value,
+                    address: document.getElementById('applAddress').value,
+                    education: document.getElementById('applEdu').value,
+                    aadhar: document.getElementById('applAadhar').value,
+                    mobile: mobile,
+                    email: email,
+                    status: 'Pending',
+                    paymentAmount: feeAmount
+                };
+                localStorage.setItem('solar_application_draft', JSON.stringify(applicationData));
+
+                // Open Cashfree Checkout Modal
+                const cashfree = Cashfree({ mode: "production" }); 
+                cashfree.checkout({
+                    paymentSessionId: data.payment_session_id
+                });
+
+            } catch (error) {
+                console.error("Order Creation Error:", error);
+                alert("Payment initiation failed. Please ensure Firebase Functions are deployed and priced plan is Blaze. Error: " + error.message);
                 submitBtn.textContent = 'Submit Application';
                 submitBtn.disabled = false;
-                return;
             }
-
-            var rzp1 = new Razorpay(options);
-            rzp1.open();
         });
 
-        async function saveApplicationData(paymentId) {
+        async function saveApplicationData(paymentId, appData = null) {
             const user = auth.currentUser;
             const submitBtn = document.querySelector('#vacancyApplyForm button');
             
-            const applicationData = {
+            const finalData = appData || {
                 position: document.getElementById('applyPosition').value,
                 name: document.getElementById('applName').value,
                 dob: document.getElementById('applDob').value,
@@ -238,8 +265,12 @@
                 mobile: document.getElementById('applMobile').value,
                 email: document.getElementById('applEmail').value,
                 status: 'Pending',
+                paymentAmount: feeAmount
+            };
+
+            const applicationData = {
+                ...finalData,
                 paymentId: paymentId,
-                paymentAmount: feeAmount,
                 submittedAt: new Date().toISOString(),
                 userUid: user ? user.uid : 'guest'
             };
@@ -252,13 +283,17 @@
                 applications.push({ ...applicationData, id: docRef.id, submittedAt: new Date().toLocaleString() });
                 localStorage.setItem('solar_applications', JSON.stringify(applications));
 
+                localStorage.removeItem('solar_application_draft'); 
+
                 alert('Application & Payment submitted successfully!');
                 window.location.href = 'index.html';
             } catch (error) {
                 console.error("Error adding document: ", error);
                 alert('Submission failed saving. Contact support with payment ID: ' + paymentId);
-                submitBtn.textContent = 'Submit Application';
-                submitBtn.disabled = false;
+                if (submitBtn) {
+                     submitBtn.textContent = 'Submit Application';
+                     submitBtn.disabled = false;
+                }
             }
         }
     </script>
