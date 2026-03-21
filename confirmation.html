@@ -106,6 +106,30 @@
                     <span class="value" id="rName">-</span>
                 </div>
                 <div class="receipt-row">
+                    <span class="label">Date of Birth:</span>
+                    <span class="value" id="rDob">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Mobile Number:</span>
+                    <span class="value" id="rMobile">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Email ID:</span>
+                    <span class="value" id="rEmail">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Aadhar Number:</span>
+                    <span class="value" id="rAadhar">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Education:</span>
+                    <span class="value" id="rEdu">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="label">Address:</span>
+                    <span class="value" id="rAddress">-</span>
+                </div>
+                <div class="receipt-row">
                     <span class="label">Position:</span>
                     <span class="value" id="rPos">-</span>
                 </div>
@@ -149,6 +173,16 @@
                 document.getElementById('rCode').textContent = currentApp.id || 'N/A';
                 document.getElementById('rDate').textContent = currentApp.submittedAt || new Date().toLocaleString();
                 document.getElementById('rName').textContent = currentApp.name || '-';
+                document.getElementById('rDob').textContent = currentApp.dob || '-';
+                document.getElementById('rMobile').textContent = currentApp.mobile || '-';
+                document.getElementById('rEmail').textContent = currentApp.email || '-';
+                
+                // Mask Aadhar for privacy in receipt
+                const aadhar = currentApp.aadhar;
+                document.getElementById('rAadhar').textContent = aadhar ? 'xxxx-xxxx-' + aadhar.slice(-4) : '-';
+                
+                document.getElementById('rEdu').textContent = currentApp.education || '-';
+                document.getElementById('rAddress').textContent = `${currentApp.address || ''}, ${currentApp.district || ''}, ${currentApp.state || ''}`.replace(/^,\s*|,\s*$/g, '').replace(/,\s*,/g, ', ') || '-';
                 document.getElementById('rPos').textContent = currentApp.position || '-';
                 document.getElementById('rTxn').textContent = currentApp.paymentId || 'N/A';
                 document.getElementById('rAmount').textContent = `₹ ${currentApp.paymentAmount || '250'}`;
