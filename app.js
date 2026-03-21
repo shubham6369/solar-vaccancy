@@ -307,6 +307,13 @@ function viewApplication(id) {
             </div>
             <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div><strong style="color: #94a3b8;">Photo:</strong> <br>${app.photoUrl ? `<a href="${app.photoUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Photo</a>` : 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Aadhar Card:</strong> <br>${app.aadharUrl ? `<a href="${app.aadharUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Aadhar</a>` : 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Qualification:</strong> <br>${app.docUrl ? `<a href="${app.docUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Doc</a>` : 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Resume:</strong> <br>${app.resumeUrl ? `<a href="${app.resumeUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Resume</a>` : 'N/A'}</div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div><strong style="color: #94a3b8;">Submitted:</strong> <br>${app.submittedAt ? new Date(app.submittedAt).toLocaleString() : 'N/A'}</div>
                 <div><strong style="color: #94a3b8;">Status:</strong> <br>${app.status || 'Pending'}</div>
                 <div><strong style="color: #94a3b8;">Payment Amount:</strong> <br>₹${app.paymentAmount || 'N/A'}</div>

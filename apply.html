@@ -208,7 +208,7 @@
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <script src="app.js"></script>
     <script type="module">
-        import { auth, db, onAuthStateChanged, collection, addDoc } from './firebase-config.js';
+        import { auth, db, storage, onAuthStateChanged, collection, addDoc, ref, uploadBytes, getDownloadURL } from './firebase-config.js';
 
         const FEE_MAP = {
             'solar technician': 2,
@@ -248,18 +248,38 @@
         form.insertBefore(breakdown, form.querySelector('div[style*="margin-top: 2rem"]'));
 
         // Check for Payment Return (fallback safety for external redirects)
-        const paymentStatus = urlParams.get('txStatus') || urlParams.get('payment_status') || urlParams.get('cf_status');
-        const paymentId = urlParams.get('orderId') || urlParams.get('cf_order_id') || 'cashfree_pay';
+        const cfOrderId = urlParams.get('cf_order_id');
 
         window.addEventListener('load', async () => {
-            if (paymentStatus && (paymentStatus.toUpperCase() === 'SUCCESS' || paymentStatus.toUpperCase() === 'PAID')) {
-                const draft = localStorage.getItem('solar_application_draft');
-                if (draft) {
-                    const appData = JSON.parse(draft);
-                    await saveApplicationData(paymentId, appData);
+            if (cfOrderId) {
+                try {
+                    const statusRes = await fetch(`/api/getOrderStatus?orderId=${cfOrderId}`);
+                    if (!statusRes.ok) throw new Error('Status verification failed.');
+                    const statusData = await statusRes.json();
+
+                    if (statusData.order_status === 'PAID') {
+                        const draft = localStorage.getItem('solar_application_draft');
+                        if (draft) {
+                            const appData = JSON.parse(draft);
+                            // Set submission button state if found
+                            const submitBtn = document.querySelector('#vacancyApplyForm button');
+                            if (submitBtn) {
+                                submitBtn.textContent = 'Saving Application...';
+                                submitBtn.disabled = true;
+                            }
+                            await saveApplicationData(cfOrderId, appData);
+                        } else {
+                            alert('Application data draft not found to restore submission.');
+                        }
+                    } else if (statusData.order_status === 'FAILED') {
+                        alert('Payment Failed or Cancelled. Please try again.');
+                    } else {
+                        alert(`Payment Status: ${statusData.order_status || 'Unknown'}. Please contact support if money was deducted.`);
+                    }
+                } catch (err) {
+                    console.error('Verification error:', err);
+                    alert('Error verifying payment status. Please try refreshing or contact support.');
                 }
-            } else if (paymentStatus && paymentStatus.toUpperCase() === 'FAILED') {
-                alert('Payment Failed or Cancelled. Please try again.');
             }
         });
 
@@ -283,7 +303,7 @@
             e.preventDefault();
             
             const submitBtn = e.target.querySelector('button');
-            submitBtn.textContent = 'Creating Secure Payment...';
+            submitBtn.textContent = 'Uploading Documents...';
             submitBtn.disabled = true;
 
             const name = document.getElementById('applName').value;
@@ -291,9 +311,32 @@
             const email = document.getElementById('applEmail').value;
 
             try {
-                // Adjust Firebase Region if needed in deploy step (default us-central1)
+                // 1. Upload Files to Firebase Storage First
+                const photoFile = document.getElementById('applPhoto').files[0];
+                const aadharFile = document.getElementById('applAadharImg').files[0];
+                const docFile = document.getElementById('applDoc').files[0];
+                const resumeFile = document.getElementById('applResume').files[0];
+
+                let photoUrl = '', aadharUrl = '', docUrl = '', resumeUrl = '';
+
+                const uploadFile = async (file, type) => {
+                    if (!file) return '';
+                    const timestamp = Date.now();
+                    const cleanEmail = email.replace(/[^a-zA-Z0-9]/g, '_');
+                    const storageRef = ref(storage, `applications/${cleanEmail}_${timestamp}/${type}_${file.name}`);
+                    const snapshot = await uploadBytes(storageRef, file);
+                    return await getDownloadURL(snapshot.ref);
+                };
+
+                photoUrl = await uploadFile(photoFile, 'photo');
+                aadharUrl = await uploadFile(aadharFile, 'aadhar');
+                docUrl = await uploadFile(docFile, 'qualification');
+                resumeUrl = await uploadFile(resumeFile, 'resume');
+
+                submitBtn.textContent = 'Creating Secure Payment...';
+
+                // 2. Create Cashfree Order
                 const functionUrl = '/api/createOrder'; 
-                
                 const response = await fetch(functionUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -302,7 +345,8 @@
                         customerId: email.replace(/[^a-zA-Z0-9]/g, '_'),
                         customerPhone: mobile,
                         customerEmail: email,
-                        orderNote: `Application Fee for ${position}`
+                        orderNote: `Application Fee for ${position}`,
+                        returnUrl: `${window.location.origin}${window.location.pathname}?cf_order_id={order_id}`
                     })
                 });
 
@@ -313,7 +357,7 @@
 
                 submitBtn.textContent = 'Opening Secure Checkout...';
 
-                // Save application draft to localStorage fallbacks just in case
+                // 3. Save application draft with file URLs to localStorage
                 const applicationData = {
                     position: document.getElementById('applyPosition').value,
                     name: name,
@@ -326,19 +370,23 @@
                     mobile: mobile,
                     email: email,
                     status: 'Pending',
-                    paymentAmount: feeAmount
+                    paymentAmount: feeAmount,
+                    photoUrl: photoUrl,
+                    aadharUrl: aadharUrl,
+                    docUrl: docUrl,
+                    resumeUrl: resumeUrl
                 };
                 localStorage.setItem('solar_application_draft', JSON.stringify(applicationData));
 
-                // Open Cashfree Checkout Modal
+                // 4. Open Cashfree Checkout Modal
                 const cashfree = Cashfree({ mode: "production" }); 
                 cashfree.checkout({
                     paymentSessionId: data.payment_session_id
                 });
 
             } catch (error) {
-                console.error("Order Creation Error:", error);
-                alert("Payment initiation failed. Please ensure Firebase Functions are deployed and priced plan is Blaze. Error: " + error.message);
+                console.error("Order Creation / Upload Error:", error);
+                alert("Submission failed. Error: " + error.message);
                 submitBtn.textContent = 'Submit Application';
                 submitBtn.disabled = false;
             }

@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
         return res.status(405).json({ error: 'Method Not Allowed' });
     }
 
-    const { amount, customerId, customerPhone, customerEmail, orderNote } = req.body;
+    const { amount, customerId, customerPhone, customerEmail, orderNote, returnUrl } = req.body;
 
     // Validate inputs
     if (!amount || !customerId || !customerPhone || !customerEmail) {
@@ -42,7 +42,10 @@ module.exports = async (req, res) => {
                 customer_phone: customerPhone,
                 customer_email: customerEmail
             },
-            order_note: orderNote || "Application Fee"
+            order_note: orderNote || "Application Fee",
+            order_meta: {
+                return_url: returnUrl || "http://localhost:3000/apply.html?cf_order_id={order_id}"
+            }
         };
 
         const response = await axios.post(url, orderData, {
