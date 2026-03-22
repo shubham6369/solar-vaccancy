@@ -17,7 +17,7 @@
         <h2>Welcome Back</h2>
         <p>Please enter your credentials to access the dashboard.</p>
         
-        <form id="loginForm">
+        <form id="loginForm" onsubmit="event.preventDefault();">
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" required placeholder="admin@example.com">
@@ -30,7 +30,7 @@
                     <label for="showPassword" style="color: #cbd5e1; cursor: pointer;">Show Password</label>
                 </div>
             </div>
-            <button type="submit" class="btn-glow">Login to Dashboard</button>
+            <button type="button" class="btn-glow" onclick="handleLogin()">Login to Dashboard</button>
         </form>
         <div class="login-footer">
             <a href="index.html">← Back to Website</a>
@@ -40,27 +40,33 @@
     <script type="module">
         import { auth, signInWithEmailAndPassword } from './firebase-config.js';
 
-        lucide.createIcons();
+        try {
+            lucide.createIcons();
 
-        // Toggle Password Visibility
-        document.getElementById('showPassword').addEventListener('change', function() {
-            const passInput = document.getElementById('password');
-            passInput.type = this.checked ? 'text' : 'password';
-        });
+            // Toggle Password Visibility
+            const showPass = document.getElementById('showPassword');
+            if (showPass) {
+                showPass.addEventListener('change', function() {
+                    const passInput = document.getElementById('password');
+                    passInput.type = this.checked ? 'text' : 'password';
+                });
+            }
+        } catch (err) {
+            console.warn("Lucide or non-critical setup failed:", err);
+        }
         
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
+        window.handleLogin = async function() {
             const email = document.getElementById('email').value.trim();
             const pass = document.getElementById('password').value.trim();
             
-            const btn = e.target.querySelector('button');
+            const btn = document.querySelector('.btn-glow');
             const originalText = btn.textContent;
             btn.textContent = 'Logging in...';
             btn.disabled = true;
 
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
-                sessionStorage.setItem('isLoggedIn', 'true'); // maintain compatibility with existing admin.html guard
+                sessionStorage.setItem('isLoggedIn', 'true');
                 window.location.href = 'admin.html';
             } catch (error) {
                 console.error("Login Error:", error);
@@ -69,6 +75,12 @@
                 btn.textContent = originalText;
                 btn.disabled = false;
             }
+        };
+
+        // Handle Enter key and Form Submit events
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.handleLogin();
         });
     </script>
 </body>
