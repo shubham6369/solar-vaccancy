@@ -292,6 +292,39 @@ async function deleteApplication(id) {
 }
 window.deleteApplication = deleteApplication;
 
+function renderDocLink(url, label) {
+    if (!url) return '<span style="color: #64748b;">N/A</span>';
+    if (url.startsWith('data:image')) {
+        return `<div style="margin-top: 0.4rem;"><img src="${url}" style="max-height: 80px; max-width: 100px; border-radius: 6px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);" onclick="window.openDoc('${url}', '${label}')" alt="${label}"></div>`;
+    }
+    if (url.startsWith('data:')) {  // Handles PDFs or general Base64
+        return `<button onclick="window.downloadBase64('${url}', '${label.replace(/\s+/g, '_')}.pdf')" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; margin-top: 0.4rem; display: flex; align-items: center; gap: 4px;"><i data-lucide="download" style="width: 14px; height: 14px;"></i> Download</button>`;
+    }
+    return `<a href="${url}" target="_blank" style="color: #38bdf8; text-decoration: underline; font-size: 0.9rem;">View ${label}</a>`;
+}
+
+window.downloadBase64 = (base64, filename) => {
+    try {
+        const a = document.createElement('a');
+        a.href = base64;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    } catch (e) {
+        alert("Failed to download file. It might be corrupt or blocked.");
+    }
+};
+
+window.openDoc = (url, label) => {
+    const win = window.open();
+    if(win) {
+        win.document.write(`<title>${label}</title><body style="margin:0; background:#0f172a; display:flex; align-items:center; justify-content:center; height:100vh;"><img src="${url}" style="max-height:100%; max-width:100%; object-fit:contain;"></body>`);
+    } else {
+        alert("Pop-up blocked! Please allow pop-ups to view photos.");
+    }
+};
+
 function viewApplication(id) {
     const app = window._latestApplications?.find(a => a.id === id);
     if (app) {
@@ -308,10 +341,10 @@ function viewApplication(id) {
             </div>
             <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div><strong style="color: #94a3b8;">Photo:</strong> <br>${app.photoUrl ? `<a href="${app.photoUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Photo</a>` : 'N/A'}</div>
-                <div><strong style="color: #94a3b8;">Aadhar Card:</strong> <br>${app.aadharUrl ? `<a href="${app.aadharUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Aadhar</a>` : 'N/A'}</div>
-                <div><strong style="color: #94a3b8;">Qualification:</strong> <br>${app.docUrl ? `<a href="${app.docUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Doc</a>` : 'N/A'}</div>
-                <div><strong style="color: #94a3b8;">Resume:</strong> <br>${app.resumeUrl ? `<a href="${app.resumeUrl}" target="_blank" style="color: #38bdf8; text-decoration: underline;">View Resume</a>` : 'N/A'}</div>
+                <div><strong style="color: #94a3b8;">Photo:</strong> <br>${renderDocLink(app.photoUrl, 'Photo')}</div>
+                <div><strong style="color: #94a3b8;">Aadhar Card:</strong> <br>${renderDocLink(app.aadharUrl, 'Aadhar Card')}</div>
+                <div><strong style="color: #94a3b8;">Qualification:</strong> <br>${renderDocLink(app.docUrl, 'Qualification')}</div>
+                <div><strong style="color: #94a3b8;">Resume:</strong> <br>${renderDocLink(app.resumeUrl, 'Resume')}</div>
             </div>
             <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
