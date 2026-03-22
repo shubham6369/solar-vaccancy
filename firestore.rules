@@ -19,7 +19,8 @@ service cloud.firestore {
     // 2. APPLICATIONS: Anyone can APPLY, but ONLY the Admin should READ
     match /applications/{applicationId} {
       allow create: if true;
-      allow read: if isAdmin();
+      allow get: if true; // Allowed for receipt single document ID lookup
+      allow list: if isAdmin(); // Only admin can list/query all applications
       allow update: if isAdmin() || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus', 'paymentId']));
       allow delete: if false; 
     }
