@@ -1,0 +1,42 @@
+﻿File: admin.html - Footers found: 1
+  f-links divs found: 1
+    Links found in div: 1
+File: application-detail.html - Footers found: 0
+File: apply.html - Footers found: 1
+  f-links divs found: 1
+    Links found in div: 6
+File: blog.html - Footers found: 1
+  f-links divs found: 0
+File: confirmation.html - Footers found: 0
+File: contact.html - Footers found: 1
+  f-links divs found: 0
+File: google-login.html - Footers found: 0
+File: index.html - Footers found: 1
+  f-links divs found: 3
+    Links found in div: 3
+    Links found in div: 3
+      Found subsidy.html!
+    Links found in div: 4
+File: login.html - Footers found: 0
+File: notice.html - Footers found: 1
+  f-links divs found: 3
+    Links found in div: 3
+    Links found in div: 3
+      Found subsidy.html!
+    Links found in div: 4
+File: refund.html - Footers found: 1
+  f-links divs found: 0
+File: subsidy.html - Footers found: 1
+  f-links divs found: 2
+    Links found in div: 3
+    Links found in div: 3
+      Found subsidy.html!
+File: terms.html - Footers found: 1
+  f-links divs found: 0
+File: vacancies.html - Footers found: 1
+  f-links divs found: 3
+    Links found in div: 3
+    Links found in div: 3
+      Found subsidy.html!
+    Links found in div: 4
+All Done

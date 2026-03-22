@@ -1,0 +1,7 @@
+﻿Updated footer in apply.html
+Updated footer in subsidy.html
+Updated footer in vacancies.html
+Updated footer in notice.html
+Updated footer in admin.html
+Updated footer in blog.html
+All Done
