@@ -214,7 +214,10 @@ async function renderAdminApplications() {
         const q = query(collection(db, "applications"), orderBy("submittedAt", "desc"));
         
         onSnapshot(q, (snapshot) => {
-            const applications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const allApplications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            // Only show paid applications in the admin panel
+            const applications = allApplications.filter(app => app.paymentStatus === 'Paid');
             
             // Calculate Stats (only for Paid applications)
             const stats = { Total: 0, Selected: 0, Pending: 0, Rejected: 0 };
@@ -231,7 +234,7 @@ async function renderAdminApplications() {
             if (document.getElementById('statRejected')) document.getElementById('statRejected').innerText = stats.Rejected;
 
             if (applications.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications received yet.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No paid applications received yet.</td></tr>';
                 return;
             }
 
