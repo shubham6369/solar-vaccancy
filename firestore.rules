@@ -6,7 +6,7 @@ service cloud.firestore {
     }
 
     match /admins/{adminId} {
-      allow read, write: if true;
+      allow read, write: if isAdmin();
     }
 
     // 1. VACANCIES: Visitors can read job postings, only Admin can edit
@@ -19,15 +19,16 @@ service cloud.firestore {
     // 2. APPLICATIONS: Anyone can APPLY, but ONLY the Admin should READ
     match /applications/{applicationId} {
       allow create: if true;
-      allow get: if true; // Allowed for receipt single document ID lookup
-      allow list: if isAdmin(); // Only admin can list/query all applications
+      allow list: if isAdmin(); 
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == resource.data.userUid);
       allow update: if isAdmin() || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus', 'paymentId']));
       allow delete: if false; 
     }
 
     // 3. SETTINGS: Public can read and write (Required for Client-Side Admin Panel)
     match /settings/notification {
-      allow read, write: if true;
+      allow read: if true;
+      allow write: if isAdmin();
     }
   }
 }
