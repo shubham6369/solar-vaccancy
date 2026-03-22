@@ -256,6 +256,14 @@ async function renderAdminApplications() {
                             <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
                         </select>
                     </td>
+                    <td>
+                        <div style="display:flex; gap:0.6rem; justify-content: flex-start; align-items: center;">
+                            ${renderTableDocLink(app.photoUrl, 'Photo', 'image')}
+                            ${renderTableDocLink(app.aadharUrl, 'Aadhar Card', 'credit-card')}
+                            ${renderTableDocLink(app.docUrl, 'Qualification', 'graduation-cap')}
+                            ${renderTableDocLink(app.resumeUrl, 'Resume', 'file-text')}
+                        </div>
+                    </td>
                     <td class="actions">
                         <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
                         <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
@@ -307,6 +315,17 @@ function renderDocLink(url, label) {
         return `<button onclick="window.downloadBase64('${url}', '${label.replace(/\s+/g, '_')}.pdf')" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; margin-top: 0.4rem; display: flex; align-items: center; gap: 4px;"><i data-lucide="download" style="width: 14px; height: 14px;"></i> Download</button>`;
     }
     return `<a href="${url}" target="_blank" style="color: #38bdf8; text-decoration: underline; font-size: 0.9rem;">View ${label}</a>`;
+}
+
+function renderTableDocLink(url, label, icon) {
+    if (!url) return '';
+    if (url.startsWith('data:image')) {
+        return `<i data-lucide="${icon}" style="cursor: pointer; color: #38bdf8; width: 18px; height: 18px;" onclick="window.openDoc('${url}', '${label}')" title="View ${label}"></i>`;
+    }
+    if (url.startsWith('data:')) {
+        return `<i data-lucide="${icon}" style="cursor: pointer; color: #10b981; width: 18px; height: 18px;" onclick="window.downloadBase64('${url}', '${label.replace(/\s+/g, '_')}.pdf')" title="Download ${label}"></i>`;
+    }
+    return `<a href="${url}" target="_blank" title="View ${label}"><i data-lucide="${icon}" style="color: #f59e0b; width: 18px; height: 18px;"></i></a>`;
 }
 
 window.downloadBase64 = (base64, filename) => {
