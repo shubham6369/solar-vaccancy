@@ -1142,7 +1142,7 @@ footer {
 .trust-item p { opacity: 0.9; font-weight: 600; }
 
 /* Footer */
-.earthlights-footer { background: var(--navy); color: #fff; padding: 6rem 0 2rem; }
+.earthlights-footer { background: var(--navy); color: #fff; padding: 3.5rem 0 2.1rem !important; }
 .footer-flex { display: flex; justify-content: space-between; margin-bottom: 5rem; }
 .f-info h3 { font-size: 2rem; font-weight: 900; color: var(--primary); margin-bottom: 1.5rem; }
 .f-info p { opacity: 0.7; margin-bottom: 0.5rem; font-size: 1rem; }
@@ -1331,9 +1331,9 @@ footer {
         gap: 2.5rem;
     }
     
-    .earthlights-footer {
-         padding: 3rem 0;
-    }
+     .earthlights-footer {
+          padding: 2.1rem 0 !important;
+     }
     
     .f-links {
          align-items: center;
