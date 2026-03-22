@@ -420,8 +420,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navUserLink) {
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                navUserLink.textContent = 'My Profile';
-                navUserLink.href = 'profile.html';
+                navUserLink.textContent = user.displayName || user.email;
+                navUserLink.href = '#';
                 // Optional: Sync legacy localStorage for consistency
                 localStorage.setItem('isUserLoggedIn', 'true');
                 localStorage.setItem('userEmail', user.email);
