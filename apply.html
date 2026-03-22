@@ -383,15 +383,22 @@
                     try {
                         console.log(`Starting upload for ${type}:`, file.name);
                         const compressedFile = await compressImage(file);
-                        const timestamp = Date.now();
-                        const cleanEmail = email.replace(/[^a-zA-Z0-9]/g, '_');
-                        const storageRef = ref(storage, `applications/${cleanEmail}_${timestamp}/${type}_${file.name}`);
-                        
-                        console.log(`Pushing bytes for ${type}...`);
-                        const snapshot = await uploadBytes(storageRef, compressedFile);
-                        const url = await getDownloadURL(snapshot.ref);
-                        console.log(`Upload complete for ${type}:`, url);
-                        return url;
+                        console.log(`Converting ${type} to Base64 for Firestore...`);
+                        return new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                const base64String = e.target.result;
+                                // Safeguard: Base64 string inflated size check
+                                if (base64String.length > 270000) {
+                                    alert(`The file for '${type}' is too large to save without Firebase Storage. Please use a file under 150KB or enable Firebase Storage in console.`);
+                                    reject(new Error(`File ${type} exceeds Base64 capacity`));
+                                    return;
+                                }
+                                resolve(base64String);
+                            };
+                            reader.onerror = (err) => reject(err);
+                            reader.readAsDataURL(compressedFile);
+                        });
                     } catch (err) {
                         console.error(`Error uploading ${type}:`, err);
                         throw err; // propagates to Promise.all
