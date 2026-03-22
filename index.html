@@ -411,6 +411,43 @@
 <a class="whatsapp-btn" href="https://wa.me/919120077139?text=I%20am%20interested%20in%20Solar%20Installation" target="_blank">
 <i data-lucide="message-circle" style="width: 30px; height: 30px;"></i>
 </a>
+<!-- Hiring Popup Modal -->
+<div id="hiringPopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(4px);">
+<div style="background: #fff; padding: 2.5rem 2rem; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); animation: popupSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+<span id="closeHiringPopup" style="position: absolute; top: 15px; right: 20px; font-size: 1.8rem; font-weight: 300; cursor: pointer; color: #94a3b8; transition: color 0.2s;">&times;</span>
+<div style="background: #fef2f2; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;">
+<i data-lucide="briefcase" style="color: #e31e24; width: 32px; height: 32px;"></i>
+</div>
+<h2 style="color: var(--navy); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.8rem;">We Are Hiring!</h2>
+<p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.8rem; line-height: 1.6;">Apply for premium posts in solar energy and start your career today. Limited vacancies available.</p>
+<button onclick="window.location.href='apply.html'" style="background: #e31e24; color: white; border: none; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1rem; width: 100%; cursor: pointer; box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">Apply Now <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i></button>
+</div>
+</div>
+<style>
+@keyframes popupSlide {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+#closeHiringPopup:hover { color: #e11d48; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+        if (!sessionStorage.getItem('hiringPopupSeen')) {
+            const popup = document.getElementById('hiringPopup');
+            if (popup) popup.style.display = 'flex';
+        }
+    }, 1500);
+
+    const closeBtn = document.getElementById('closeHiringPopup');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+            document.getElementById('hiringPopup').style.display = 'none';
+            sessionStorage.setItem('hiringPopupSeen', 'true');
+        });
+    }
+});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="app.js" type="module"></script>
 <script>
