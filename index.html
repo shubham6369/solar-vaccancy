@@ -101,6 +101,7 @@
                     <li><a href="subsidy.html" class="badge red" style="background: #e31e24; color: #fff; padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: 600;">Subsidy</a></li>
                     <li><a href="#product-range">Products</a></li>
                     <li><a href="blog.html">Blog</a></li>
+                    <li><a href="notice.html">Notifications</a></li>
                     <li><a href="apply.html">Installation</a></li>
                     <li><a href="#about">About Us</a></li>
                     <li style="margin-left: auto; position: relative;">
@@ -116,7 +117,7 @@
 
 
         <section id="hero" class="earthlights-hero">
-            <div class="hero-banner-notice" onclick="openNotifyModal()">
+            <div class="hero-banner-notice" onclick="window.location.href='notice.html'">
                 <i data-lucide="bell"></i>
                 <div class="text">
                     <h4>Special Announcements</h4>
@@ -339,32 +340,6 @@
         </section>
     </main>
 
-    <!-- Notification Announcements Modal -->
-    <div id="notifyModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeNotifyModal()">&times;</span>
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <div class="icon-circle" style="background: #ef4444; color: white; margin-bottom: 1rem;">
-                    <i data-lucide="bell"></i>
-                </div>
-                <h2>Announcements & Updates</h2>
-                <p>Stay updated with our latest offers & solar schemes</p>
-            </div>
-            <div class="notify-list" style="margin-top: 1.5rem;">
-                <div class="notify-item" style="padding: 1.2rem; border-bottom: 1px solid #f1f5f9;">
-                    <span class="date" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">MARCH 20, 2026</span>
-                    <h4 style="margin: 0.4rem 0 0.2rem; color: var(--navy); font-size: 1rem;">PM Surya Ghar Muft Bijli Yojana</h4>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.5;">Get up to ₹78,000 Subsidy on 3kW Solar Plant layouts instantly today safely.</p>
-                </div>
-                <div class="notify-item" style="padding: 1.2rem;">
-                    <span class="date" style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">MARCH 15, 2026</span>
-                    <h4 style="margin: 0.4rem 0 0.2rem; color: var(--navy); font-size: 1rem;">Special Discounts Ongoing</h4>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.5;">Get flat 10% off on hybrid inverter deployments before vacancy updates deadline logs.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <footer class="earthlights-footer" style="padding: 5rem 0 3rem; background: #000000; color: #fff; border-top: 4px solid var(--primary);">
         <div class="container footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: left;">
             <div class="f-info">
@@ -389,6 +364,7 @@
                 <a href="terms.html" style="display:block; color:rgba(255,255,255,0.7); margin-bottom: 0.6rem; text-decoration: none; font-size: 0.95rem;">Terms & Conditions</a>
                 <a href="refund.html" style="display:block; color:rgba(255,255,255,0.7); margin-bottom: 0.6rem; text-decoration: none; font-size: 0.95rem;">Refund Policy</a>
                 <a href="contact.html" style="display:block; color:rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem;">Contact Us</a>
+                <a href="notice.html" style="display:block; color:rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem;">Notifications</a>
             </div>
 
 
@@ -476,12 +452,6 @@
     <script type="module" src="app.js"></script>
     <script>
         lucide.createIcons();
-        function openNotifyModal() {
-            document.getElementById('notifyModal').style.display = "block";
-        }
-        function closeNotifyModal() {
-            document.getElementById('notifyModal').style.display = "none";
-        }
     </script>
 </body>
 </html>
