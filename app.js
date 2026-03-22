@@ -1,11 +1,11 @@
-﻿import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, auth, onAuthStateChanged, setDoc } from './firebase-config.js';
+import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, auth, onAuthStateChanged, setDoc } from './firebase-config.js';
 
 // Vacancy Management Logic (Firebase Integrated)
 const DEFAULT_VACANCIES = [
-    { title: 'Solar Technician', qualification: '10th + ITI or NCVT/SCVT', posts: '572', salary: 'â‚¹19,600 / month', icon: 'wrench' },
-    { title: 'Solar Supervisor', qualification: 'Intermediate', posts: '276', salary: 'â‚¹19,000 / month', icon: 'users' },
-    { title: 'Solar Engineer', qualification: 'Diploma', posts: '143', salary: 'â‚¹27,000 / month', icon: 'hard-hat' },
-    { title: 'District Coordinator', qualification: 'Bachelor\'s Degree', posts: 'District-wise per Client', salary: 'â‚¹26,500 / month', icon: 'map-pin' }
+    { title: 'Solar Technician', qualification: 'ITI (Any Stream)', posts: '572', salary: '₹19,600 / month', fee: '₹250', icon: 'wrench' },
+    { title: 'Solar Supervisor', qualification: '12th Pass', posts: '276', salary: '₹19,000 / month', fee: '₹250', icon: 'users' },
+    { title: 'Solar Engineer', qualification: 'Diploma in Related Field', posts: '143', salary: '₹27,000 / month', fee: '₹350', icon: 'hard-hat' },
+    { title: 'District Coordinator', qualification: 'Bachelor\'s Degree', posts: 'District-wise per Client', salary: '₹26,500 / month', fee: '₹350', icon: 'map-pin' }
 ];
 
 class VacancyManager {
@@ -86,15 +86,32 @@ async function renderLandingVacancies() {
 
     await manager.init();
 
-    grid.innerHTML = manager.getVacancies().map(v => `
+    grid.innerHTML = manager.getVacancies().map(v => {
+        const fees = { 'Solar Technician': '₹250', 'Solar Supervisor': '₹250', 'Solar Engineer': '₹350', 'District Coordinator': '₹350' };
+        const qualifications = { 
+            'Solar Technician': 'ITI (Any Stream)', 
+            'Solar Supervisor': '12th Pass', 
+            'Solar Engineer': 'Diploma in Related Field', 
+            'District Coordinator': 'Bachelor\'s Degree' 
+        };
+        
+        const fee = v.fee || fees[v.title] || '₹250';
+        const qualification = qualifications[v.title] || v.qualification || 'NA';
+        
+        return `
         <div class="vacancy-card swiper-slide" data-aos="fade-up">
-            <div class="card-header">
+            <div class="card-header" style="margin-bottom: 1rem;">
                 <i data-lucide="${v.icon || 'sun'}"></i>
                 <h3>${v.title}</h3>
             </div>
-            <button class="btn-apply" onclick="openModal('${v.title}')">Apply Now</button>
+            <div class="card-content" style="margin-bottom: 2rem; text-align: left; padding: 0.8rem 1rem; background: rgba(0,0,0,0.02); border-radius: 12px; width: 100%;">
+                <p style="font-size: 0.85rem; color: #4b5563; margin-bottom: 0.5rem; display: flex; justify-content: space-between; gap: 0.5rem;"><strong>Eligibility:</strong> <span style="text-align: right; color: var(--navy);">${qualification}</span></p>
+                <p style="font-size: 0.85rem; color: #4b5563; margin-bottom: 0.5rem; display: flex; justify-content: space-between; gap: 0.5rem;"><strong>Salary:</strong> <span style="font-weight: 600; color: #059669; text-align: right;">${v.salary || 'norms'}</span></p>
+                <p style="font-size: 0.85rem; color: #4b5563; display: flex; justify-content: space-between; gap: 0.5rem;"><strong>Form Price:</strong> <span style="font-weight: 600; color: #dc2626; text-align: right;">${fee}</span></p>
+            </div>
+            <button class="btn-apply" onclick="openModal('${v.title}')" style="width: 100%; justify-content: center;">Apply Now</button>
         </div>
-    `).join('');
+    `}).join('');
 
     if (window.lucide) lucide.createIcons();
 
