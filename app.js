@@ -1,4 +1,4 @@
-import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy } from './firebase-config.js';
+import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot } from './firebase-config.js';
 
 // Vacancy Management Logic (Firebase Integrated)
 const DEFAULT_VACANCIES = [
@@ -211,59 +211,62 @@ async function renderAdminApplications() {
     if (!tbody) return;
 
     try {
-        const querySnapshot = await getDocs(query(collection(db, "applications"), orderBy("submittedAt", "desc")));
-        const applications = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        const q = query(collection(db, "applications"), orderBy("submittedAt", "desc"));
         
-        // Calculate Stats (only for Paid applications)
-        const stats = { Total: 0, Selected: 0, Pending: 0, Rejected: 0 };
-        applications.forEach(app => {
-            stats.Total++;
-            const status = app.status || 'Pending';
-            if (stats[status] !== undefined) stats[status]++;
+        onSnapshot(q, (snapshot) => {
+            const applications = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            
+            // Calculate Stats (only for Paid applications)
+            const stats = { Total: 0, Selected: 0, Pending: 0, Rejected: 0 };
+            applications.forEach(app => {
+                stats.Total++;
+                const status = app.status || 'Pending';
+                if (stats[status] !== undefined) stats[status]++;
+            });
+
+            // Update Stats DOM
+            if (document.getElementById('statTotal')) document.getElementById('statTotal').innerText = stats.Total;
+            if (document.getElementById('statSelected')) document.getElementById('statSelected').innerText = stats.Selected;
+            if (document.getElementById('statPending')) document.getElementById('statPending').innerText = stats.Pending;
+            if (document.getElementById('statRejected')) document.getElementById('statRejected').innerText = stats.Rejected;
+
+            if (applications.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications received yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = applications.map(app => `
+                <tr>
+                    <td>
+                        <div style="font-weight:700;">${app.name}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted);">DOB: ${app.dob}</div>
+                    </td>
+                    <td>${app.position}</td>
+                    <td>${app.mobile}</td>
+                    <td>${app.education}</td>
+                    <td><span style="color: ${app.paymentStatus === 'Paid' ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentStatus || 'Pending'}</span></td>
+                    <td>
+                        <select onchange="updateAppStatus('${app.id}', this.value)" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: #1e293b; color: #fff; font-size: 0.85rem;">
+                            <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>Pending</option>
+                            <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+                            <option value="Selected" ${app.status === 'Selected' ? 'selected' : ''}>Selected</option>
+                            <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                        </select>
+                    </td>
+                    <td class="actions">
+                        <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
+                        <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Store globally for viewApplication to work
+            window._latestApplications = applications;
+
+            if (window.lucide) lucide.createIcons();
         });
-
-        // Update Stats DOM
-        if (document.getElementById('statTotal')) document.getElementById('statTotal').innerText = stats.Total;
-        if (document.getElementById('statSelected')) document.getElementById('statSelected').innerText = stats.Selected;
-        if (document.getElementById('statPending')) document.getElementById('statPending').innerText = stats.Pending;
-        if (document.getElementById('statRejected')) document.getElementById('statRejected').innerText = stats.Rejected;
-
-        if (applications.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No applications received yet.</td></tr>';
-            return;
-        }
-
-        tbody.innerHTML = applications.map(app => `
-            <tr>
-                <td>
-                    <div style="font-weight:700;">${app.name}</div>
-                    <div style="font-size:0.8rem; color:var(--text-muted);">DOB: ${app.dob}</div>
-                </td>
-                <td>${app.position}</td>
-                <td>${app.mobile}</td>
-                <td>${app.education}</td>
-                <td><span style="color: ${app.paymentStatus === 'Paid' ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentStatus || 'Pending'}</span></td>
-                <td>
-                    <select onchange="updateAppStatus('${app.id}', this.value)" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: #1e293b; color: #fff; font-size: 0.85rem;">
-                        <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>Pending</option>
-                        <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
-                        <option value="Selected" ${app.status === 'Selected' ? 'selected' : ''}>Selected</option>
-                        <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
-                    </select>
-                </td>
-                <td class="actions">
-                    <button onclick="viewApplication('${app.id}')" class="btn-edit" title="View Details"><i data-lucide="eye"></i></button>
-                    <button onclick="deleteApplication('${app.id}')" class="btn-delete" title="Delete"><i data-lucide="trash-2"></i></button>
-                </td>
-            </tr>
-        `).join('');
-
-        // Store globally for viewApplication to work
-        window._latestApplications = applications;
-
-        if (window.lucide) lucide.createIcons();
     } catch (e) {
-        console.error("Error loading applications:", e);
+        console.error("Error supporting live applications listener:", e);
     }
 }
 window.renderAdminApplications = renderAdminApplications;
