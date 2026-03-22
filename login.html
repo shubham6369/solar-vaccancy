@@ -54,7 +54,7 @@
                 window.location.href = 'admin.html';
             } catch (error) {
                 console.error("Login Error:", error);
-                alert('Login failed. Please verify your Email and Password.');
+                alert('Login failed: ' + error.message);
             } finally {
                 btn.textContent = originalText;
                 btn.disabled = false;
