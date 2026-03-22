@@ -1,11 +1,11 @@
-import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, auth, onAuthStateChanged, setDoc } from './firebase-config.js';
+﻿import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, auth, onAuthStateChanged, setDoc } from './firebase-config.js';
 
 // Vacancy Management Logic (Firebase Integrated)
 const DEFAULT_VACANCIES = [
-    { title: 'Solar Technician', qualification: '10th + ITI or NCVT/SCVT', posts: '572', salary: '₹19,600 / month', icon: 'wrench' },
-    { title: 'Solar Supervisor', qualification: 'Intermediate', posts: '276', salary: '₹19,000 / month', icon: 'users' },
-    { title: 'Solar Engineer', qualification: 'Diploma', posts: '143', salary: '₹27,000 / month', icon: 'hard-hat' },
-    { title: 'District Coordinator', qualification: 'Bachelor\'s Degree', posts: 'District-wise per Client', salary: '₹26,500 / month', icon: 'map-pin' }
+    { title: 'Solar Technician', qualification: '10th + ITI or NCVT/SCVT', posts: '572', salary: 'â‚¹19,600 / month', icon: 'wrench' },
+    { title: 'Solar Supervisor', qualification: 'Intermediate', posts: '276', salary: 'â‚¹19,000 / month', icon: 'users' },
+    { title: 'Solar Engineer', qualification: 'Diploma', posts: '143', salary: 'â‚¹27,000 / month', icon: 'hard-hat' },
+    { title: 'District Coordinator', qualification: 'Bachelor\'s Degree', posts: 'District-wise per Client', salary: 'â‚¹26,500 / month', icon: 'map-pin' }
 ];
 
 class VacancyManager {
@@ -168,9 +168,9 @@ window.calculateSubsidy = () => {
 
     const netCost = totalCost - subsidy;
 
-    document.getElementById('totalCost').innerText = `₹${totalCost.toLocaleString()}`;
-    document.getElementById('subsidyAmt').innerText = `₹${subsidy.toLocaleString()}`;
-    document.getElementById('netCost').innerText = `₹${netCost.toLocaleString()}`;
+    document.getElementById('totalCost').innerText = `â‚¹${totalCost.toLocaleString()}`;
+    document.getElementById('subsidyAmt').innerText = `â‚¹${subsidy.toLocaleString()}`;
+    document.getElementById('netCost').innerText = `â‚¹${netCost.toLocaleString()}`;
     document.getElementById('calcResults').style.display = 'block';
 };
 
@@ -351,167 +351,7 @@ window.openDoc = (url, label) => {
 };
 
 function viewApplication(id) {
-    const app = window._latestApplications?.find(a => a.id === id);
-    if (!app) return;
-
-    const statusColor = { Pending: '#f59e0b', Shortlisted: '#38bdf8', Selected: '#10b981', Rejected: '#ef4444' };
-    const payColor = app.paymentStatus === 'Paid' ? '#10b981' : '#ef4444';
-    const sColor = statusColor[app.status] || '#f59e0b';
-
-    const content = `
-        <!-- Candidate Banner -->
-        <div style="background: linear-gradient(135deg, rgba(56,189,248,0.08) 0%, rgba(16,185,129,0.08) 100%); border: 1px solid rgba(56,189,248,0.15); border-radius: 14px; padding: 1.4rem 1.6rem; display: flex; align-items: center; gap: 1.2rem;">
-            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #38bdf8, #0ea5e9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; color: #fff; flex-shrink: 0; text-transform: uppercase;">
-                ${(app.name || 'A').charAt(0)}
-            </div>
-            <div style="flex: 1;">
-                <div style="font-size: 1.25rem; font-weight: 700; color: #f1f5f9;">${app.name || 'N/A'}</div>
-                <div style="font-size: 0.88rem; color: #94a3b8; margin-top: 0.2rem;">${app.email || ''}</div>
-                <div style="display: flex; gap: 0.6rem; margin-top: 0.6rem; flex-wrap: wrap;">
-                    <span style="background: rgba(56,189,248,0.12); color: #38bdf8; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.2);">📋 ${app.position || 'N/A'}</span>
-                    <span style="background: rgba(${payColor === '#10b981' ? '16,185,129' : '239,68,68'},0.1); color: ${payColor}; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; border: 1px solid ${payColor}33;">💳 ${app.paymentStatus || 'Pending'}</span>
-                    <span style="background: rgba(245,158,11,0.1); color: ${sColor}; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; border: 1px solid ${sColor}33;">🔖 ${app.status || 'Pending'}</span>
-                </div>
-            </div>
-            <div style="text-align: right; flex-shrink: 0;">
-                <div style="font-size: 0.75rem; color: #64748b;">Application ID</div>
-                <div style="font-family: monospace; font-size: 0.8rem; color: #38bdf8; word-break: break-all; max-width: 160px;">${app.id}</div>
-            </div>
-        </div>
-
-        <!-- Section: Personal Information -->
-        <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
-                <div style="width: 28px; height: 28px; background: rgba(56,189,248,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="user" style="width:15px;height:15px;color:#38bdf8;"></i></div>
-                <span style="font-size: 0.9rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">Personal Information</span>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Full Name</div>
-                    <div style="font-weight: 600; color: #f1f5f9;">${app.name || 'N/A'}</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Date of Birth</div>
-                    <div style="font-weight: 600; color: #f1f5f9;">${app.dob || 'N/A'}</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Aadhar Number</div>
-                    <div style="font-weight: 600; color: #f1f5f9; font-family: monospace;">${app.aadhar ? app.aadhar.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3') : 'N/A'}</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Mobile</div>
-                    <div style="font-weight: 600; color: #f1f5f9;">📞 ${app.mobile || 'N/A'}</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Education</div>
-                    <div style="font-weight: 600; color: #f1f5f9;">🎓 ${app.education || 'N/A'}</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.9rem 1rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Applied Position</div>
-                    <div style="font-weight: 600; color: #38bdf8;">${app.position || 'N/A'}</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section: Contact & Address -->
-        <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
-                <div style="width: 28px; height: 28px; background: rgba(16,185,129,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="map-pin" style="width:15px;height:15px;color:#10b981;"></i></div>
-                <span style="font-size: 0.9rem; font-weight: 700; color: #10b981; text-transform: uppercase; letter-spacing: 0.05em;">Contact & Address</span>
-            </div>
-            <div style="background: rgba(16,185,129,0.04); border: 1px solid rgba(16,185,129,0.12); border-radius: 10px; padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Email Address</div>
-                    <div style="font-weight: 500; color: #f1f5f9; word-break: break-all;">${app.email || 'N/A'}</div>
-                </div>
-                <div>
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">District / State</div>
-                    <div style="font-weight: 500; color: #f1f5f9;">${app.district || 'N/A'}, ${app.state || 'N/A'}</div>
-                </div>
-                <div style="grid-column: 1 / -1;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Full Address</div>
-                    <div style="font-weight: 500; color: #f1f5f9; line-height: 1.5;">${app.address || 'N/A'}</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section: Documents -->
-        <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
-                <div style="width: 28px; height: 28px; background: rgba(245,158,11,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="paperclip" style="width:15px;height:15px;color:#f59e0b;"></i></div>
-                <span style="font-size: 0.9rem; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.05em;">Uploaded Documents</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem;">
-                ${[
-                    { label: 'Passport Photo', url: app.photoUrl, icon: 'image' },
-                    { label: 'Aadhar Card', url: app.aadharUrl, icon: 'credit-card' },
-                    { label: 'Qualification', url: app.docUrl, icon: 'graduation-cap' },
-                    { label: 'Resume / CV', url: app.resumeUrl, icon: 'file-text' }
-                ].map(doc => `
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
-                        <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">${doc.label}</div>
-                        ${doc.url ? (
-                            doc.url.startsWith('data:image') ? `
-                                <img src="${doc.url}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid rgba(56,189,248,0.3);" onclick="window.openDoc('${doc.url}', '${doc.label}')" alt="${doc.label}">
-                                <span style="font-size: 0.7rem; color: #38bdf8; cursor: pointer;" onclick="window.openDoc('${doc.url}', '${doc.label}')">View Full</span>
-                            ` : `
-                                <div style="width: 50px; height: 50px; background: rgba(16,185,129,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="${doc.icon}" style="width:22px;height:22px;color:#10b981;"></i></div>
-                                <button onclick="window.downloadBase64('${doc.url}', '${doc.label.replace(/\s+/g,'_')}.pdf')" style="background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">Download</button>
-                            `
-                        ) : `
-                            <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i data-lucide="${doc.icon}" style="width:22px;height:22px;color:#334155;"></i></div>
-                            <span style="font-size: 0.72rem; color: #475569;">Not Uploaded</span>
-                        `}
-                    </div>
-                `).join('')}
-            </div>
-        </div>
-
-        <!-- Section: Payment & Status -->
-        <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
-                <div style="width: 28px; height: 28px; background: rgba(139,92,246,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i data-lucide="credit-card" style="width:15px;height:15px;color:#8b5cf6;"></i></div>
-                <span style="font-size: 0.9rem; font-weight: 700; color: #8b5cf6; text-transform: uppercase; letter-spacing: 0.05em;">Payment & Status</span>
-            </div>
-            <div style="background: rgba(139,92,246,0.04); border: 1px solid rgba(139,92,246,0.12); border-radius: 10px; padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; align-items: start;">
-                <div>
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Amount Paid</div>
-                    <div style="font-size: 1.5rem; font-weight: 800; color: #10b981;">₹${app.paymentAmount || 'N/A'}</div>
-                </div>
-                <div>
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Payment Status</div>
-                    <span style="background: rgba(${payColor === '#10b981' ? '16,185,129' : '239,68,68'},0.12); color: ${payColor}; padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; border: 1px solid ${payColor}33;">${app.paymentStatus || 'Pending'}</span>
-                </div>
-                <div>
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem;">Application Status</div>
-                    <select onchange="updateAppStatus('${app.id}', this.value); document.getElementById('applicationModal').style.display='none';" style="width:100%; padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: #1e293b; color: #fff; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
-                        <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>⏳ Pending</option>
-                        <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>🔵 Shortlisted</option>
-                        <option value="Selected" ${app.status === 'Selected' ? 'selected' : ''}>✅ Selected</option>
-                        <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>❌ Rejected</option>
-                    </select>
-                </div>
-                ${app.paymentId ? `
-                <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.8rem;">
-                    <div style="font-size: 0.73rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;">Transaction / Order ID</div>
-                    <div style="font-family: monospace; color: #10b981; font-size: 0.95rem; font-weight: 600; word-break: break-all;">${app.paymentId}</div>
-                </div>` : ''}
-            </div>
-        </div>
-
-        <!-- Section: Timestamps -->
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #475569;">
-            <span>🕐 Submitted: <strong style="color: #94a3b8;">${app.submittedAt ? new Date(app.submittedAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A'}</strong></span>
-            <span>🆔 UID: <strong style="color: #94a3b8; font-family: monospace;">${app.userUid || 'guest'}</strong></span>
-        </div>
-    `;
-
-    const modalContent = document.getElementById('appDetailsContent');
-    if (modalContent) {
-        modalContent.innerHTML = content;
-        document.getElementById('applicationModal').style.display = 'block';
-        if (window.lucide) lucide.createIcons();
-    }
+    window.location.href = `application-detail.html?id=${id}`;
 }
 window.viewApplication = viewApplication;
 
@@ -555,3 +395,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+

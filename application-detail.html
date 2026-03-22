@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Detail - Bihar Solar Vacancy</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #121b2d;
+            --bg-tertiary: #1a2438;
+            --accent-primary: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+        }
+
+        /* Navbar / Header */
+        .header {
+            background: rgba(18, 27, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: rgba(255,255,255,0.03);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .back-btn:hover {
+            color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.05);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateX(-3px);
+        }
+
+        .nav-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Banner Card */
+        .banner-card {
+            background: linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(16,185,129,0.05) 100%);
+            border: 1px solid rgba(56,189,248,0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(56,189,248,0.03) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        .app-avatar {
+            width: 76px;
+            height: 76px;
+            background: linear-gradient(135deg, var(--accent-primary), #0ea5e9);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            box-shadow: 0 8px 16px rgba(56, 189, 248, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .app-email {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .badge-position { background: rgba(56,189,248,0.12); color: #38bdf8; border-color: rgba(56,189,248,0.2); }
+        .badge-paid { background: rgba(16,185,129,0.1); color: var(--success); border-color: rgba(16,185,129,0.2); }
+        .badge-unpaid { background: rgba(239,68,68,0.1); color: var(--danger); border-color: rgba(239,68,68,0.2); }
+        .badge-status { background: rgba(245,158,11,0.1); color: var(--warning); border-color: rgba(245,158,11,0.2); }
+
+        /* Section Styling */
+        .section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .info-box:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        /* Documents Grid */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .doc-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .doc-card:hover {
+            border-color: rgba(56, 189, 248, 0.2);
+            background: rgba(255,255,255,0.04);
+            transform: translateY(-3px);
+        }
+
+        .doc-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .doc-preview-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .doc-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid rgba(56,189,248,0.2);
+            cursor: pointer;
+        }
+
+        .doc-btn {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .doc-btn:hover {
+            background: var(--accent-primary);
+            color: #111;
+        }
+
+        /* Status Controls */
+        .status-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .select-status {
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--bg-tertiary);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 0.3s;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(56, 189, 248, 0.1);
+            border-top: 4px solid var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Modal for Doc viewing */
+        .img-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .img-modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Updates button styling */
+        .action-btn {
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-update {
+            background: var(--accent-primary);
+            color: #000;
+        }
+
+        .btn-update:hover {
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div style="margin-top: 1rem; color: var(--accent-primary); font-weight: 600;">Loading Application...</div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <a href="admin.html" class="back-btn"><i data-lucide="arrow-left" style="width:16px;"></i> Back to Dashboard</a>
+        <div class="nav-title">Candidate Profile</div>
+        <div class="actions-bar" id="topActions">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- Banner -->
+        <div class="banner-card">
+            <div class="app-avatar" id="avatarBox">A</div>
+            <div class="app-info">
+                <div class="app-name" id="appName">Loading...</div>
+                <div class="app-email" id="appEmail">email@example.com</div>
+                <div class="badge-group" id="badgeGroup">
+                    <!-- Badges -->
+                </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0; position: relative; z-index: 1;">
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Application ID</div>
+                <div style="font-family: monospace; font-size: 0.85rem; color: var(--accent-primary);" id="appId">...</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Personal -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon" style="background: rgba(56,189,248,0.1);"><i data-lucide="user" style="color:#38bdf8; width:18px;"></i></div>
+                <div class="section-title" style="color: #38bdf8;">Personal Information</div>
+            </div>
+            <div class="grid-3">
+                <div class="info-box"><div class="info-label">Full Name</div><div class="info-value" id="boxName">-</div></div>
+                <div class="info-box"><div class="info-label">Date of Birth</div><div class="info-value" id="boxDob">-</div></div>
+                <div class="info-box"><div class="info-label">Aadhar Number</div><div class="info-value" id="boxAadhar" style="font-family: monospace;">-</div></div>
+                <div class="info-box"><div class="info-label">Education</div><div class="info-value" id="boxEdu">-</div></div>
+                <div class="info-box"><div class="info-label">Mobile</div><div class="info-value" id="boxMobile">-</div></div>
+                <div class="info-box"><div class="info-label">Applied Position</div><div class="info-value" id="boxPosition" style="color: var(--accent-primary);">-</div></div>
+            </div>
+        </div>
+
+        <!-- Section 2: Address -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon" style="background: rgba(16,185,129,0.1);"><i data-lucide="map-pin" style="color:#10b981; width:18px;"></i></div>
+                <div class="section-title" style="color: #10b981;">Contact & Address</div>
+            </div>
+            <div class="grid-2">
+                <div class="info-box"><div class="info-label">Email</div><div class="info-value" id="boxEmail" style="word-break: break-all;">-</div></div>
+                <div class="info-box"><div class="info-label">District / State</div><div class="info-value" id="boxLocation">-</div></div>
+                <div class="info-box" style="grid-column: 1 / -1;"><div class="info-label">Full Address</div><div class="info-value" id="boxAddress">-</div></div>
+            </div>
+        </div>
+
+        <!-- Section 3: Documents -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon" style="background: rgba(245,158,11,0.1);"><i data-lucide="paperclip" style="color:#f59e0b; width:18px;"></i></div>
+                <div class="section-title" style="color: #f59e0b;">Documents</div>
+            </div>
+            <div class="docs-grid" id="docsGrid">
+                <!-- Populated Dynamically -->
+            </div>
+        </div>
+
+        <!-- Section 4: Payment -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon" style="background: rgba(139,92,246,0.1);"><i data-lucide="credit-card" style="color:#8b5cf6; width:18px;"></i></div>
+                <div class="section-title" style="color: #8b5cf6;">Payment & Status</div>
+            </div>
+            <div class="grid-3">
+                <div class="info-box"><div class="info-label">Amount Paid</div><div class="info-value" id="boxAmount" style="color: var(--success); font-size: 1.4rem; font-weight: 800;">₹0</div></div>
+                <div class="info-box"><div class="info-label">Payment Status</div><div class="info-value" id="boxPayStatus">-</div></div>
+                <div class="info-box"><div class="info-label">Transaction ID</div><div class="info-value" id="boxTxn" style="font-family: monospace; font-size: 0.9rem; color: var(--success); word-break: break-all;">-</div></div>
+            </div>
+            <div class="status-ctrl">
+                <div style="font-weight: 600; color: var(--text-muted);">Change Application Status:</div>
+                <select id="updateStatusSelect" class="select-status">
+                    <option value="Pending">⏳ Pending</option>
+                    <option value="Shortlisted">🔵 Shortlisted</option>
+                    <option value="Selected">✅ Selected</option>
+                    <option value="Rejected">❌ Rejected</option>
+                </select>
+                <button class="action-btn btn-update" onclick="submitStatusUpdate()"><i data-lucide="save" style="width:16px;"></i> Save Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div class="img-modal" id="imgModal" onclick="this.style.display='none'">
+        <img class="img-modal-content" id="modalImg" src="">
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { db, doc, getDoc, updateDoc } from './firebase-config.js';
+
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const appId = urlParams.get('id');
+
+        if (!appId) {
+            alert('No Application ID found.');
+            window.location.href = 'admin.html';
+        }
+
+        let currentApp = null;
+
+        async function loadApplication() {
+            try {
+                const docRef = doc(db, 'applications', appId);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    currentApp = { id: docSnap.id, ...docSnap.data() };
+                    renderDetails(currentApp);
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'flex';
+                } else {
+                    alert('Application not found.');
+                    window.location.href = 'admin.html';
+                }
+            } catch (error) {
+                console.error("Error loading application:", error);
+                alert("Error loading details. Use console to debug.");
+            }
+        }
+
+        function renderDetails(app) {
+            const statusColor = { Pending: '#f59e0b', Shortlisted: '#38bdf8', Selected: '#10b981', Rejected: '#ef4444' };
+            const sColor = statusColor[app.status] || '#f59e0b';
+            const payStatusColor = app.paymentStatus === 'Paid' ? '#10b981' : '#ef4444';
+
+            // Top Info
+            document.getElementById('appName').innerText = app.name || 'N/A';
+            document.getElementById('appEmail').innerText = app.email || '';
+            document.getElementById('avatarBox').innerText = (app.name || 'A').charAt(0);
+            document.getElementById('appId').innerText = app.id;
+
+            // Badges
+            document.getElementById('badgeGroup').innerHTML = `
+                <span class="badge badge-position"><i data-lucide="briefcase" style="width:12px;"></i> ${app.position || 'N/A'}</span>
+                <span class="badge" style="background: rgba(${app.paymentStatus==='Paid'?'16,185,129':'239,68,68'},0.1); color: ${payStatusColor}; border-color: ${payStatusColor}33;"><i data-lucide="credit-card" style="width:12px;"></i> ${app.paymentStatus || 'Pending'}</span>
+                <span class="badge" style="background: rgba(245,158,11,0.1); color: ${sColor}; border-color: ${sColor}33;"><i data-lucide="tag" style="width:12px;"></i> ${app.status || 'Pending'}</span>
+            `;
+
+            // Personal Info
+            document.getElementById('boxName').innerText = app.name || 'N/A';
+            document.getElementById('boxDob').innerText = app.dob || 'N/A';
+            document.getElementById('boxAadhar').innerText = app.aadhar ? app.aadhar.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3') : 'N/A';
+            document.getElementById('boxEdu').innerText = app.education || 'N/A';
+            document.getElementById('boxMobile').innerText = app.mobile || 'N/A';
+            document.getElementById('boxPosition').innerText = app.position || 'N/A';
+
+            // Address
+            document.getElementById('boxEmail').innerText = app.email || 'N/A';
+            document.getElementById('boxLocation').innerText = `${app.district || 'N/A'}, ${app.state || 'N/A'}`;
+            document.getElementById('boxAddress').innerText = app.address || 'N/A';
+
+            // Payment
+            document.getElementById('boxAmount').innerText = `₹${app.paymentAmount || 'N/A'}`;
+            document.getElementById('boxPayStatus').innerHTML = `<span style="color: ${payStatusColor}; font-weight:700;">${app.paymentStatus || 'Pending'}</span>`;
+            document.getElementById('boxTxn').innerText = app.paymentId || 'N/A';
+
+            // Select Dropdown set
+            document.getElementById('updateStatusSelect').value = app.status || 'Pending';
+
+            // Documents
+            const docs = [
+                { label: 'Passport Photo', url: app.photoUrl, icon: 'image' },
+                { label: 'Aadhar Card', url: app.aadharUrl, icon: 'credit-card' },
+                { label: 'Qualification', url: app.docUrl, icon: 'graduation-cap' },
+                { label: 'Resume / CV', url: app.resumeUrl, icon: 'file-text' }
+            ];
+
+            const docsGrid = document.getElementById('docsGrid');
+            docsGrid.innerHTML = docs.map(doc => {
+                const isImage = doc.url && doc.url.startsWith('data:image');
+                return `
+                    <div class="doc-card">
+                        <div class="doc-label">${doc.label}</div>
+                        <div class="doc-preview-box">
+                            ${doc.url ? (
+                                isImage ? `
+                                    <img src="${doc.url}" class="doc-img" onclick="openDoc('${doc.url}')" alt="${doc.label}">
+                                ` : `
+                                    <i data-lucide="${doc.icon}" style="color:#10b981; width:28px; height:28px;"></i>
+                                `
+                            ) : `
+                                <i data-lucide="${doc.icon}" style="color:#334155; width:28px; height:28px;"></i>
+                            `}
+                        </div>
+                        ${doc.url ? (
+                            isImage ? `
+                                <button class="doc-btn" onclick="openDoc('${doc.url}')">View Full</button>
+                            ` : `
+                                <button class="doc-btn" onclick="downloadBase64('${doc.url}', '${doc.label.replace(/\s+/g,'_')}.pdf')">Download</button>
+                            `
+                        ) : `
+                            <span style="font-size: 0.75rem; color: #475569;">Not Uploaded</span>
+                        `}
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.openDoc = function(url) {
+            document.getElementById('modalImg').src = url;
+            document.getElementById('imgModal').style.display = 'flex';
+        }
+
+        window.downloadBase64 = function(base64, filename) {
+            const link = document.createElement('a');
+            link.href = base64;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        window.submitStatusUpdate = async function() {
+            const newStatus = document.getElementById('updateStatusSelect').value;
+            if (!currentApp) return;
+
+            try {
+                const docRef = doc(db, 'applications', appId);
+                await updateDoc(docRef, { status: newStatus });
+                alert(`Status updated to ${newStatus} successfully!`);
+                // Reload in case there are visual states
+                loadApplication();
+            } catch (error) {
+                console.error("Error updating status:", error);
+                alert("Failed to update status.");
+            }
+        }
+
+        // Trigger load
+        loadApplication();
+    </script>
+
+</body>
+</html>
