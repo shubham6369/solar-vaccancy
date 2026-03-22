@@ -1,4 +1,4 @@
-import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot } from './firebase-config.js';
+import { db, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, auth, onAuthStateChanged, setDoc } from './firebase-config.js';
 
 // Vacancy Management Logic (Firebase Integrated)
 const DEFAULT_VACANCIES = [
@@ -411,4 +411,5 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
 });

@@ -6,7 +6,7 @@ service cloud.firestore {
     }
 
     match /admins/{adminId} {
-      allow read, write: if false;
+      allow read, write: if true;
     }
 
     // 1. VACANCIES: Visitors can read job postings, only Admin can edit
