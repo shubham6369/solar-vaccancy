@@ -1,0 +1,5 @@
+﻿commit 7b6dfb1ad9e6a4de2eee3c93e39fc6df4a5ad97e
+Author: shubham6369 <shubham6369@users.noreply.github.com>
+Date:   Sun Mar 22 15:15:32 2026 +0530
+
+    Create dedicated application detail page and update viewApplication redirect
