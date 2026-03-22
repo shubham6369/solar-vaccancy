@@ -25,6 +25,10 @@
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" required placeholder="••••••••" maxlength="12">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.82rem; color: #94a3b8;">
+                    <input type="checkbox" id="showPassword" style="width: auto; margin-right: 4px; cursor: pointer;">
+                    <label for="showPassword" style="color: #cbd5e1; cursor: pointer;">Show Password</label>
+                </div>
             </div>
             <button type="submit" class="btn-glow">Login to Dashboard</button>
         </form>
@@ -37,6 +41,12 @@
         import { auth, signInWithEmailAndPassword } from './firebase-config.js';
 
         lucide.createIcons();
+
+        // Toggle Password Visibility
+        document.getElementById('showPassword').addEventListener('change', function() {
+            const passInput = document.getElementById('password');
+            passInput.type = this.checked ? 'text' : 'password';
+        });
         
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
