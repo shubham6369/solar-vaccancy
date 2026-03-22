@@ -202,22 +202,37 @@
 
         window.downloadReceipt = function() {
              const element = document.getElementById('receiptContent'); 
-             const buttons = document.getElementById('actionButtons');
              
-             // Hide buttons temporarily for the PDF layout
-             buttons.style.display = 'none';
+             // Create a safe clone to avoid animation/transform rendering bugs
+             const clone = element.cloneNode(true);
+             clone.style.position = 'fixed';
+             clone.style.left = '-9999px';
+             clone.style.top = '0';
+             clone.style.width = '600px';
+             clone.style.background = '#ffffff';
+             clone.style.transform = 'none';
+             clone.style.animation = 'none';
+             clone.style.boxShadow = 'none';
+             
+             // Hide buttons in the clone if they exist
+             const buttons = clone.querySelector('#actionButtons');
+             if (buttons) buttons.style.display = 'none';
+             
+             document.body.appendChild(clone);
              
              const opt = {
                  margin:       [0.5, 0.5, 0.5, 0.5],
                  filename:     'Earthlights_Application_Receipt.pdf',
-                 image:        { type: 'jpeg', quality: 0.98 },
-                 html2canvas:  { scale: 2 },
+                 image:        { type: 'jpeg', quality: 1.0 },
+                 html2canvas:  { scale: 2, useCORS: true, logging: false },
                  jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
              };
              
-             html2pdf().from(element).set(opt).save().then(() => {
-                 // Restore buttons after generating PDF
-                 buttons.style.display = 'flex';
+             html2pdf().from(clone).set(opt).save().then(() => {
+                 document.body.removeChild(clone);
+             }).catch(err => {
+                 console.error("PDF generation error:", err);
+                 document.body.removeChild(clone);
              });
         }
     </script>
