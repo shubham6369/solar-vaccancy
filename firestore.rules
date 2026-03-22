@@ -1,6 +1,13 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
 
     // 1. VACANCIES: Visitors can read job postings, only Admin can edit
     match /vacancies/{vacancyId} {
@@ -11,13 +18,10 @@ service cloud.firestore {
 
     // 2. APPLICATIONS: Anyone can APPLY, but ONLY the Admin should READ
     match /applications/{applicationId} {
-      // Allow applicants to submit application forms
       allow create: if true;
-      
-      // Allow authenticated users to read their own applications based on email or uid
-      allow read: if request.auth != null && (resource.data.email == request.auth.token.email || resource.data.userUid == request.auth.uid);
-      
-      allow update, delete: if false; 
+      allow read: if isAdmin();
+      allow update: if isAdmin() || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus', 'paymentId']));
+      allow delete: if false; 
     }
 
     // 3. SETTINGS: Public can read and write (Required for Client-Side Admin Panel)

@@ -217,11 +217,9 @@ async function renderAdminApplications() {
         // Calculate Stats (only for Paid applications)
         const stats = { Total: 0, Selected: 0, Pending: 0, Rejected: 0 };
         applications.forEach(app => {
-            if (app.paymentId) {
-                stats.Total++;
-                const status = app.status || 'Pending';
-                if (stats[status] !== undefined) stats[status]++;
-            }
+            stats.Total++;
+            const status = app.status || 'Pending';
+            if (stats[status] !== undefined) stats[status]++;
         });
 
         // Update Stats DOM
@@ -244,7 +242,7 @@ async function renderAdminApplications() {
                 <td>${app.position}</td>
                 <td>${app.mobile}</td>
                 <td>${app.education}</td>
-                <td><span style="color: ${app.paymentId ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentId ? 'Paid' : 'Unpaid'}</span></td>
+                <td><span style="color: ${app.paymentStatus === 'Paid' ? '#10b981' : '#ef4444'}; font-weight: 700; font-size: 0.9rem;">${app.paymentStatus || 'Pending'}</span></td>
                 <td>
                     <select onchange="updateAppStatus('${app.id}', this.value)" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: #1e293b; color: #fff; font-size: 0.85rem;">
                         <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>Pending</option>
@@ -318,7 +316,14 @@ function viewApplication(id) {
             <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 0.5rem 0;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div><strong style="color: #94a3b8;">Submitted:</strong> <br>${app.submittedAt ? new Date(app.submittedAt).toLocaleString() : 'N/A'}</div>
-                <div><strong style="color: #94a3b8;">Status:</strong> <br>${app.status || 'Pending'}</div>
+                <div><strong style="color: #94a3b8;">Status:</strong> <br>
+                    <select onchange="updateAppStatus('${app.id}', this.value); document.getElementById('applicationModal').style.display='none';" style="padding: 0.3rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: #1e293b; color: #fff; font-size: 0.85rem; width: 100%; margin-top: 0.3rem;">
+                        <option value="Pending" ${app.status === 'Pending' || !app.status ? 'selected' : ''}>Pending</option>
+                        <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+                        <option value="Selected" ${app.status === 'Selected' ? 'selected' : ''}>Selected</option>
+                        <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                    </select>
+                </div>
                 <div><strong style="color: #94a3b8;">Payment Amount:</strong> <br>₹${app.paymentAmount || 'N/A'}</div>
                 <div><strong style="color: #94a3b8;">Payment ID:</strong> <br>${app.paymentId ? `<span style="color:#10b981; font-family: monospace; font-size: 1.05rem;">${app.paymentId}</span>` : `<span style="color:#ef4444;">Unpaid</span>`}</div>
             </div>
