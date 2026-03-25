@@ -1508,3 +1508,68 @@ footer {
 .delay-2 { transition-delay: 0.3s; }
 .delay-3 { transition-delay: 0.45s; }
 .delay-4 { transition-delay: 0.6s; }
+
+/* === ADVERTISEMENT MARQUEE === */
+.adv-marquee-container {
+    width: 100%;
+    background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+    color: #f8fafc;
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 10001;
+    border-bottom: 3px solid #f59e0b; /* Amber/Gold accent */
+    display: flex;
+    align-items: center;
+}
+
+.footer-adv-marquee {
+    border-bottom: none;
+    border-top: 3px solid #f59e0b;
+    margin-top: 3rem;
+}
+
+.adv-marquee-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee-scroll 60s linear infinite;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.adv-marquee-content b {
+    color: #fbbf24; /* Gold */
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.adv-marquee-content span.highlight {
+    background: #e31e24;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin: 0 5px;
+}
+
+.adv-marquee-content .separator {
+    margin: 0 40px;
+    color: #475569;
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+.adv-marquee-container:hover .adv-marquee-content {
+    animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+    .adv-marquee-content {
+        font-size: 0.85rem;
+        animation-duration: 45s;
+    }
+}

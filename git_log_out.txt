@@ -1,29 +1,5 @@
-commit bc82891f7a31592462b93d0b5a951188685c3eed
+commit eb849082ee1800e7e38dbb0562d10228e1dff7ad
 Author: shubham6369 <shubham6369@users.noreply.github.com>
-Date:   Sat Mar 21 08:35:28 2026 +0530
+Date:   Sun Mar 22 19:05:13 2026 +0530
 
-    Replace Razorpay with Secure Cashfree Integration
-
-commit 776ef8b1c4828b2db7060a0a1445e010f7178ac2
-Author: shubham6369 <shubham6369@users.noreply.github.com>
-Date:   Fri Mar 20 21:13:02 2026 +0530
-
-    Update navbar glass opacity to 30 percent transparency
-
-commit d06f3adf4be97961af1591b2dd2a51681f550f46
-Author: shubham6369 <shubham6369@users.noreply.github.com>
-Date:   Fri Mar 20 19:25:26 2026 +0530
-
-    Update layout, add notification banner modal, and shift theme to blue
-
-commit 406bdd497003cd62b94a1549bf6568811c78dc7d
-Author: shubham6369 <shubham6369@users.noreply.github.com>
-Date:   Fri Mar 20 03:55:15 2026 +0530
-
-    Admin panel enhancements and address updates
-
-commit cf816ed575e9653944e6a6995303b5a4160475d2
-Author: shubham6369 <shubham6369@users.noreply.github.com>
-Date:   Thu Mar 19 16:10:04 2026 +0530
-
-    Integrated Razorpay payment gateway to Application Form
+    Fix hiring popup redirect to vacancies.html

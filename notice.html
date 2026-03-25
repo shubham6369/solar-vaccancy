@@ -6,7 +6,9 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Official Announcement | Earth Light Solar</title>
 <link href="style.css" rel="stylesheet"/>
+<script src="notice-loader.js" type="module"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
         .notice-container {
@@ -190,9 +192,6 @@
                             pdfBtn.style.cssText = 'display: inline-flex; align-items: center; gap: 0.5rem; background: #f43f5e; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 2rem; justify-content: center;';
                             pdfBtn.innerHTML = '<i data-lucide="file-text"></i> Download PDF Attachment';
                             document.getElementById('pageNoticeBody').appendChild(pdfBtn);
-                            
-                            // Re-trigger icon creation for the new element
-                            if (window.lucide) lucide.createIcons();
                         }
 
                         if (data.updatedAt) {
@@ -203,10 +202,66 @@
                         }
 
                         contentArea.style.display = 'block';
+                        if (window.lucide) lucide.createIcons();
                         return;
                     }
                 }
-                noNotice.style.display = 'block';
+                
+                // Default fallback to the recruitment advertisement
+                document.getElementById('pageNoticeTitle').textContent = "Recruitment Notification 2026";
+                document.getElementById('pageNoticeDate').textContent = "Published on: 11 March 2026";
+                document.getElementById('pageNoticeBody').innerHTML = `
+                    <div style="background: #eff6ff; padding: 1.5rem; border-radius: 12px; border-left: 5px solid #3b82f6; margin-bottom: 2rem;">
+                        <p style="font-weight: 600; color: #1e40af;">Ref No: 2026/2014/003</p>
+                        <p>Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh.</p>
+                    </div>
+                    <p>To provide employment opportunities to the youth in every district, online applications are invited starting from 11-03-2026 to 12/04/2026.</p>
+                    
+                    <h3>Available Vacancies</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                            <thead>
+                                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                    <th style="padding: 12px; text-align: left;">Post Name</th>
+                                    <th style="padding: 12px; text-align: left;">Eligibility</th>
+                                    <th style="padding: 12px; text-align: left;">Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <td style="padding: 12px;">Solar Technician</td>
+                                    <td style="padding: 12px;">ITI (Electrical Stream)</td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: 700;">₹ 250</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <td style="padding: 12px;">Solar Engineer</td>
+                                    <td style="padding: 12px;">Diploma in Electric</td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: 700;">₹ 350</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #f1f5f9;">
+                                    <td style="padding: 12px;">Supervisor</td>
+                                    <td style="padding: 12px;">12th Pass</td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: 700;">₹ 250</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px;">Dist. Coordinator</td>
+                                    <td style="padding: 12px;">Bachelor's Degree</td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: 700;">₹ 350</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3>Selection Process</h3>
+                    <ul>
+                        <li>Merit Based Selection</li>
+                        <li>Skill & Document Verification</li>
+                        <li>Medical Fitness Test</li>
+                    </ul>
+                    <p style="margin-top: 2rem; font-weight: 600;">Interested candidates may apply via the online portal. Ensure all educational documents are scanned and ready for upload.</p>
+                `;
+                contentArea.style.display = 'block';
+
             } catch (err) {
                 console.error("Error loading notice:", err);
                 loading.style.display = 'none';

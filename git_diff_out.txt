@@ -1,0 +1,13 @@
+diff --git a/index.html b/index.html
+index 332e2b3..b887e73 100644
+--- a/index.html
++++ b/index.html
+@@ -420,7 +420,7 @@
+ </div>
+ <h2 style="color: var(--navy); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.8rem;">We Are Hiring!</h2>
+ <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.8rem; line-height: 1.6;">Apply for premium posts in solar energy and start your career today. Limited vacancies available.</p>
+-<button onclick="window.location.href='apply.html'" style="background: #e31e24; color: white; border: none; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1rem; width: 100%; cursor: pointer; box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">Apply Now <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i></button>
++<button onclick="window.location.href='vacancies.html'" style="background: #e31e24; color: white; border: none; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1rem; width: 100%; cursor: pointer; box-shadow: 0 4px 12px rgba(227, 30, 36, 0.25); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">Apply Now <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i></button>
+ </div>
+ </div>
+ <style>

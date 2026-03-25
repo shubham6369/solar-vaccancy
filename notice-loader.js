@@ -152,9 +152,49 @@ function injectBanner(data) {
     }
 }
 
-// Run
+
+const AD_TEXT = `
+    <b>EARTH LIGHT</b> <span class="separator">|</span> 
+    <b>Ref No:</b> 2026/2014/003 <span class="separator">|</span> 
+    <b>Date:</b> 11-03-2026 <span class="separator">|</span> 
+    <span class="highlight">ADVERTISEMENT</span> <span class="separator">|</span> 
+    Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 11-03-2026 to 12/04/2026. <span class="separator">|</span> 
+    <b>POST DETAILS:</b> 1. Solar Technician (ITI Electrical Stream) ₹250 <span class="separator">|</span> 2. Solar Engineer (Diploma) ₹350 <span class="separator">|</span> 3. Supervisor (12th) ₹250 <span class="separator">|</span> 4. Dist. Coordinator (Degree) ₹350 <span class="separator">|</span> 
+    <b>SELECTION:</b> Merit Based, Skill Test, Doc Verification, Medical Fitness, Final Selection <span class="separator">|</span> 
+    <b>REGISTRATION:</b> Apply via online portal starting March 11, 2026. Ensure documents are ready.
+`;
+
+function injectAdMarquee() {
+    if (document.getElementById('ad-marquee-header')) return;
+
+    const headerMarquee = document.createElement('div');
+    headerMarquee.className = 'adv-marquee-container';
+    headerMarquee.id = 'ad-marquee-header';
+    headerMarquee.innerHTML = `<div class="adv-marquee-content">${AD_TEXT} ${AD_TEXT}</div>`;
+    
+    const footerMarquee = document.createElement('div');
+    footerMarquee.className = 'adv-marquee-container footer-adv-marquee';
+    footerMarquee.id = 'ad-marquee-footer';
+    footerMarquee.innerHTML = `<div class="adv-marquee-content">${AD_TEXT} ${AD_TEXT}</div>`;
+
+    document.body.prepend(headerMarquee);
+    
+    const footer = document.querySelector('footer');
+    if (footer) {
+        footer.appendChild(footerMarquee);
+    } else {
+        document.body.appendChild(footerMarquee);
+    }
+}
+
+// Run (Moved to bottom to avoid ReferenceError with AD_TEXT)
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadGlobalNotification);
+    document.addEventListener('DOMContentLoaded', () => {
+        loadGlobalNotification();
+        injectAdMarquee();
+    });
 } else {
     loadGlobalNotification();
+    injectAdMarquee();
 }
+
