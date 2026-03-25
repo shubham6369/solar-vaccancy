@@ -155,7 +155,7 @@ function injectBanner(data) {
 
 const AD_TEXT = `
     <b>EARTH LIGHT</b> <span class="separator">|</span> 
-    <b>Ref No:</b> 2026/2014/003 <span class="separator">|</span> 
+    <b>Ref No:</b> 2026/2004/003 <span class="separator">|</span> 
     <b>Date:</b> 11-03-2026 <span class="separator">|</span> 
     <span class="highlight">ADVERTISEMENT</span> <span class="separator">|</span> 
     Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 11-03-2026 to 12/04/2026. <span class="separator">|</span> 
