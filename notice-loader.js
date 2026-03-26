@@ -102,6 +102,26 @@ function injectBanner(data) {
             .global-notice-footer .notice-link-small:hover {
                 text-decoration: underline;
             }
+            .notice-reg-btn {
+                background: #ef4444;
+                color: #fff !important;
+                text-decoration: none;
+                font-weight: 700;
+                padding: 6px 15px;
+                border-radius: 6px;
+                border: 2px solid #dc2626;
+                font-size: 0.9rem;
+                transition: all 0.2s;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+            }
+            .notice-reg-btn:hover {
+                background: #dc2626;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+            }
         `;
         document.head.appendChild(style);
     }
@@ -114,6 +134,7 @@ function injectBanner(data) {
         <span style="font-size: 1.1rem;">📢</span>
         <span>${text}</span>
         <a href="notice.html" class="notice-link">View Details</a>
+        <a href="vacancies.html" class="notice-reg-btn">Register Now</a>
         ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="notice-link" style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; border-color: rgba(244, 63, 94, 0.4);">📄 View PDF</a>` : ''}
         <button class="close-notice" aria-label="Close Notice">&times;</button>
     `;
@@ -125,6 +146,7 @@ function injectBanner(data) {
     footerNotice.innerHTML = `
         <span>📌 Notice: ${text}</span>
         <a href="notice.html" class="notice-link-small">Read Full Announcement</a>
+        <a href="vacancies.html" class="notice-reg-btn" style="padding: 4px 10px; font-size: 0.75rem; margin-left: 10px;">Register Now</a>
         ${pdfUrl ? `<a href="${pdfUrl}" target="_blank" class="notice-link-small" style="color: #f43f5e; font-weight: 600;">| 📄 Open PDF</a>` : ''}
     `;
 
@@ -156,12 +178,13 @@ function injectBanner(data) {
 const AD_TEXT = `
     <b>EARTH LIGHT</b> <span class="separator">|</span> 
     <b>Ref No:</b> 2026/2004/003 <span class="separator">|</span> 
-    <b>Date:</b> 11-03-2026 <span class="separator">|</span> 
+    <b>Date:</b> 17-03-2026 <span class="separator">|</span> 
     <span class="highlight">ADVERTISEMENT</span> <span class="separator">|</span> 
-    Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 11-03-2026 to 12/04/2026. <span class="separator">|</span> 
+    Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 17/03/2026 to 18/04/2026. <span class="separator">|</span> 
     <b>POST DETAILS:</b> 1. Solar Technician (ITI Electrical Stream) ₹250 <span class="separator">|</span> 2. Solar Engineer (Diploma) ₹350 <span class="separator">|</span> 3. Supervisor (12th) ₹250 <span class="separator">|</span> 4. Dist. Coordinator (Degree) ₹350 <span class="separator">|</span> 
     <b>SELECTION:</b> Merit Based, Skill Test, Doc Verification, Medical Fitness, Final Selection <span class="separator">|</span> 
-    <b>REGISTRATION:</b> Apply via online portal starting March 11, 2026. Ensure documents are ready.
+    <a href="vacancies.html" style="color: #ff4d4d; font-weight: 800; text-decoration: underline;">REGISTER NOW</a> <span class="separator">|</span>
+    <b>REGISTRATION:</b> Apply via online portal starting March 17, 2026. Ensure documents are ready.
 `;
 
 function injectAdMarquee() {
