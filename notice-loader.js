@@ -178,13 +178,13 @@ function injectBanner(data) {
 const AD_TEXT = `
     <b>EARTH LIGHT</b> <span class="separator">|</span> 
     <b>Ref No:</b> 2026/2004/003 <span class="separator">|</span> 
-    <b>Date:</b> 17-03-2026 <span class="separator">|</span> 
+    <b>Date:</b> 01-05-2026 <span class="separator">|</span> 
     <span class="highlight">ADVERTISEMENT</span> <span class="separator">|</span> 
-    Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 17/03/2026 to 18/04/2026. <span class="separator">|</span> 
+    Issued by the State Employment and Self-Employment Guidance Centre, Uttar Pradesh. To provide employment opportunities to the youth in every district, online applications are invited starting from 01/05/2026 to 01/06/2026. <span class="separator">|</span> 
     <b>POST DETAILS:</b> 1. Solar Technician (ITI Electrical Stream) ₹250 <span class="separator">|</span> 2. Solar Engineer (Diploma) ₹350 <span class="separator">|</span> 3. Supervisor (12th) ₹250 <span class="separator">|</span> 4. Dist. Coordinator (Degree) ₹350 <span class="separator">|</span> 
     <b>SELECTION:</b> Merit Based, Skill Test, Doc Verification, Medical Fitness, Final Selection <span class="separator">|</span> 
     <a href="vacancies.html" style="color: #ff4d4d; font-weight: 800; text-decoration: underline;">REGISTER NOW</a> <span class="separator">|</span>
-    <b>REGISTRATION:</b> Apply via online portal starting March 17, 2026. Ensure documents are ready.
+    <b>REGISTRATION:</b> Apply via online portal starting May 01, 2026. Ensure documents are ready.
 `;
 
 function injectAdMarquee() {
